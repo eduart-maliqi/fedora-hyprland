@@ -7,13 +7,15 @@ import Quickshell.Io
 // Termine fürs Kontrollzentrum: hypr/scripts/kalender.py liest alle Kalender aus der Evolution-Datenbank
 // (das Google-Konto steckt dort über die GNOME-Online-Konten). Abgerufen wird beim Start und beim Öffnen des
 // Kontrollzentrums (frühestens alle 60 s), danach alle 10 Minuten, solange es offen ist.
+// add()/remove() legen Termine im Google-Kalender an bzw. löschen sie und laden danach neu.
 Singleton {
     id: svc
 
-    property var events: []             // [{ title, start: Date, end: Date, startMs, endMs, allDay, cal }] nach Beginn sortiert
+    property var events: []             // [{ title, start: Date, end: Date, startMs, endMs, allDay, cal, src, uid, rid, readonly }]
     property var byDay: ({})            // Tages-Schlüssel (JJJJMMTT) → Termine, die an diesem Tag stattfinden
     property bool loaded: false
     property string error: ""
+    property string editError: ""       // Fehler beim Anlegen/Löschen
     property real fetched: 0            // Date.now() des letzten erfolgreichen Abrufs
     readonly property string script: Theme.home + "/.config/hypr/scripts/kalender.py"
 
@@ -30,6 +32,16 @@ Singleton {
         if (proc.running) return
         if (!force && Date.now() - fetched < 60000) return
         proc.running = true
+    }
+
+    // start/end im Format von kalender.py ("JJJJ-MM-TT" ganztägig, sonst "JJJJ-MM-TTTHH:MM")
+    function add(title, start, end) { run(["neu", title, start, end]) }
+    function remove(ev) { run(["loeschen", ev.src, ev.uid].concat(ev.rid ? [ev.rid] : [])) }
+
+    function run(args) {
+        if (edit.running) return
+        edit.command = ["python3", svc.script].concat(args)
+        edit.running = true
     }
 
     function apply(text) {
@@ -50,7 +62,7 @@ Singleton {
             // ganztägig: end ist der letzte Tag (inklusive) → Ende = Mitternacht danach
             const endAt = e.allDay ? new Date(end.getFullYear(), end.getMonth(), end.getDate() + 1) : end
             const ev = { title: e.title, start: start, end: endAt, startMs: start.getTime(), endMs: endAt.getTime(),
-                         allDay: e.allDay, cal: e.cal }
+                         allDay: e.allDay, cal: e.cal, src: e.src, uid: e.uid, rid: e.rid, readonly: e.readonly }
             evs.push(ev)
             // ein Termin über mehrere Tage steht an jedem seiner Tage (höchstens 62, falls einer ewig dauert)
             let d = new Date(start.getFullYear(), start.getMonth(), start.getDate())
@@ -70,6 +82,16 @@ Singleton {
         id: proc
         command: ["python3", svc.script, "45"]
         stdout: StdioCollector { onStreamFinished: svc.apply(text) }
+    }
+
+    Process {
+        id: edit
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try { svc.editError = JSON.parse(text).error ?? "" } catch (e) { svc.editError = "keine Antwort vom Kalender" }
+                if (svc.editError === "") svc.refresh(true)
+            }
+        }
     }
 
     Timer {

@@ -103,7 +103,7 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 │   ├── iphone-hid.py      ← Bluetooth-LE-Maus/Tastatur (HID over GATT, BlueZ-D-Bus) fürs iPhone, Dienst `iphone-hid.service`
 │   ├── iphone-le.sh       ← (root via pkexec) Bluetooth nur LE + LE-Privacy, solange das Steuerfenster offen ist
 │   ├── iphone-steuern.py  ← unsichtbares SDL-Fenster über dem Spiegelbild: Maus/Tastatur → iphone-hid.py (Unix-Socket)
-│   ├── kalender.py        ← Termine der nächsten 45 Tage als JSON (Evolution-Datenbank, Google-Konto über GNOME-Online-Konten) → docs/quickshell.md
+│   ├── kalender.py        ← Termine der nächsten 45 Tage als JSON + `neu`/`loeschen` (Evolution-Datenbank, Google-Konto über GNOME-Online-Konten) → docs/quickshell.md
 │   ├── nowplaying.sh      ← aktueller Song als Text (für hyprlock)
 │   ├── powermenu.sh       ← Power-Menü (rofi): sperren, Bereitschaft, abmelden, Neustart, aus
 │   ├── claude-sessions.py ← Claude-Code-Sitzungen: welche sind fertig und ungesehen? (liest ~/.claude/sessions, für die Leiste) → docs/quickshell.md
@@ -139,7 +139,7 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 ├── ControlCenter.qml      ← aufklappbares Kontrollzentrum oben rechts (mit Kalender)
 ├── AirdropPanel.qml       ← AirDrop-Fenster (Kapsel 󰀃 in der Leiste): Dateien hineinziehen, an iPhone/Mac senden
 ├── Airdrop.qml            ← Singleton: AirDrop-Zustand + Befehle (ruft die omdrop-CLI auf) → docs/system.md
-├── CalendarView.qml       ← Kalender im Kontrollzentrum: heute + 1 Monat, Termine als Punkte + Liste
+├── CalendarView.qml       ← Kalender im Kontrollzentrum: heute + 1 Monat, Termine als Punkte + Liste, anlegen/löschen
 ├── CalendarService.qml    ← Singleton: Termine (ruft scripts/kalender.py auf)
 ├── WifiList.qml           ← WLAN-Liste (im Kontrollzentrum)
 ├── BluetoothList.qml      ← Bluetooth-Geräteliste (im Kontrollzentrum)

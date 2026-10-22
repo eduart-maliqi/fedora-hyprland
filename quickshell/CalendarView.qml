@@ -3,6 +3,8 @@ import QtQuick
 // Kalender im Kontrollzentrum: rollende Ansicht ab dieser Woche bis heute + 1 Monat (keine feste Monatsseite).
 //   Punkte unter der Zahl = Termine (bis zu 3), gefüllter Kreis = heute, Monatsname am 1. des Monats
 //   Tag anklicken → seine Termine, nochmal anklicken → wieder „nächste termine“
+//   Feld „+ termin“: „14:30 zahnarzt“ (1 h), „14:30-16 training“ oder nur „ferien“ (ganztägig) → am gewählten Tag, sonst heute
+//   ✕ beim Überfahren eines Termins löscht ihn (bei Serien nur dieses Vorkommen)
 // Daten kommen aus CalendarService.qml.
 Column {
     id: view
@@ -38,6 +40,30 @@ Column {
     }
     function timeLabel(e) {
         return e.allDay ? "ganztag" : Qt.formatTime(e.start, "HH:mm")
+    }
+
+    function pad(n) { return (n < 10 ? "0" : "") + n }
+    function stamp(d, h, m) {
+        const day = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate())
+        return h === undefined ? day : day + "T" + pad(h) + ":" + pad(m)
+    }
+
+    // "14:30 titel", "14-16:15 titel", "titel" (ganztägig); false, wenn nichts Brauchbares drinsteht
+    function addFromText(text) {
+        const day = selected > 0 ? new Date(Math.floor(selected / 10000), Math.floor(selected / 100) % 100 - 1, selected % 100)
+                                 : midnight
+        const m = text.trim().match(/^(\d{1,2})(?:[:.](\d{2}))?(?:\s*-\s*(\d{1,2})(?:[:.](\d{2}))?)?\s+(.+)$/)
+        if (m && +m[1] < 24) {
+            const h1 = +m[1], m1 = +(m[2] ?? 0)
+            const h2 = m[3] !== undefined ? +m[3] : h1 + 1, m2 = m[3] !== undefined ? +(m[4] ?? 0) : m1
+            if (h2 * 60 + m2 <= h1 * 60 + m1 || h2 > 24) return false
+            const end = h2 === 24 ? stamp(addDays(day, 1), 0, 0) : stamp(day, h2, m2)
+            CalendarService.add(m[5], stamp(day, h1, m1), end)
+            return true
+        }
+        if (text.trim() === "") return false
+        CalendarService.add(text.trim(), stamp(day), stamp(day))
+        return true
     }
 
     // Liste unter dem Raster: Auswahl = Termine des Tages, sonst die nächsten bis heute + 1 Monat
@@ -194,6 +220,40 @@ Column {
         leftPadding: 2
     }
 
+    Rectangle {
+        width: parent.width
+        height: 28
+        radius: 7
+        color: Qt.rgba(0, 0, 0, 0.25)
+        border.width: 1
+        border.color: CalendarService.editError !== "" ? Theme.red
+                    : (newInput.activeFocus ? Theme.accentA(0.6) : Theme.hairline)
+
+        TextInput {
+            id: newInput
+            anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
+            verticalAlignment: TextInput.AlignVCenter
+            color: Theme.cream
+            selectionColor: Theme.accentDeep
+            font.family: Theme.mono
+            font.pixelSize: 12
+            clip: true
+            onTextChanged: CalendarService.editError = ""
+            onAccepted: if (view.addFromText(text)) text = ""
+            Keys.onEscapePressed: { text = ""; focus = false }
+
+            Text {
+                visible: newInput.text === ""
+                anchors.verticalCenter: parent.verticalCenter
+                width: parent.width
+                elide: Text.ElideRight
+                text: CalendarService.editError !== "" ? CalendarService.editError : "+ termin  (14:30 zahnarzt)"
+                color: CalendarService.editError !== "" ? Theme.red : Theme.faint
+                font: newInput.font
+            }
+        }
+    }
+
     Text {
         visible: view.agenda.length === 0
         width: parent.width
@@ -210,9 +270,12 @@ Column {
         model: view.agenda
 
         Item {
+            id: row
             required property var modelData
             width: view.width
             height: 26
+
+            HoverHandler { id: rowHover }
 
             Row {
                 anchors { fill: parent; leftMargin: 2 }
@@ -238,13 +301,30 @@ Column {
                     font.bold: true
                 }
                 Text {
-                    width: parent.width - x
+                    width: parent.width - x - (delBtn.visible ? delBtn.width + 4 : 0)
                     anchors.verticalCenter: parent.verticalCenter
                     text: modelData.title
                     color: Theme.cream
                     font.family: Theme.mono
                     font.pixelSize: 12
                     elide: Text.ElideRight
+                }
+            }
+
+            Text {
+                id: delBtn
+                visible: rowHover.hovered && !row.modelData.readonly
+                anchors { right: parent.right; rightMargin: 4; verticalCenter: parent.verticalCenter }
+                text: "󰅖"
+                color: delMouse.containsMouse ? Theme.red : Theme.muted
+                font.family: Theme.icons
+                font.pixelSize: 13
+                MouseArea {
+                    id: delMouse
+                    anchors { fill: parent; margins: -4 }
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: CalendarService.remove(row.modelData)
                 }
             }
         }

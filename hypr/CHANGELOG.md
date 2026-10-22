@@ -3,6 +3,7 @@
 Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änderung wichtig ist (z. B. Fehlersuche).
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
+- **2026-10-22** – Kalender im Kontrollzentrum: Termine anlegen (Feld „+ termin“) und löschen (󰅖), `kalender.py neu|loeschen`, schreibt in den Google-Kalender (`CalendarView.qml`, `CalendarService.qml`) – Wunsch des Benutzers, nicht mehr extra die Kalender-App öffnen.
 - **2026-10-22** – Songtext-Bildschirm (Super+Shift+M) kann seine Farben aus dem Cover nehmen (`LyricsScreen.qml`, `Ui.qml`, Schalter in `WallpaperStudio.qml`) – Wunsch des Benutzers.
 - **2026-10-22** – README + `screenshots/` neu (linker Bildschirm), neues Bild `wallpaper-app.jpg`, Themen-/AirDrop-Zeilen ergänzt – Repo auf Stand gebracht.
 - **2026-10-21** – `XDG_DOWNLOAD_DIR` war `$HOME/` → Programme legten immer wieder `~/Downloads` an; jetzt `$HOME/downloads`, `~/Downloads` gelöscht (Inhalt verschoben) – Fehler.
