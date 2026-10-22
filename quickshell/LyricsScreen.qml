@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import Quickshell
+import Quickshell.Io
 import Quickshell.Wayland
 
 // Songtext-Bildschirm (Stil Apple Music): füllt einen ganzen Bildschirm – links Cover, Titel, Fortschritt,
@@ -10,6 +11,7 @@ import Quickshell.Wayland
 //   fluss – Farben fließen wie Flüssigkeit, mit Wallpaper (shaders/fluss.frag),
 //   flecken – verschwommenes Wallpaper + wandernde Kreise.
 // Umschalten: `qs ipc call lyrics style seide|fluss|flecken`.
+// Farben: Thema oder – Ui.lyricsCoverColors, Schalter in der App „Wallpaper“ – aus dem Cover (thema-bauen.py vorschlag).
 // Öffnen/Schließen: SUPER+SHIFT+M (Bildschirm unter der Maus), Esc schließt (erst nach Klick hinein – nimmt den
 // anderen Fenstern die Tastatur nicht weg). IPC: `qs ipc call lyrics screenOn <bildschirm>`.
 PanelWindow {
@@ -19,7 +21,7 @@ PanelWindow {
     readonly property bool shown: Ui.lyricsScreen !== "" && Ui.lyricsScreen === (modelData?.name ?? "")
 
     property bool lingering: false
-    onShownChanged: if (!shown) { lingering = true; linger.restart() }
+    onShownChanged: if (!shown) { lingering = true; linger.restart() } else fetchPal()
     Timer { id: linger; interval: 450; onTriggered: win.lingering = false }
 
     anchors { top: true; bottom: true; left: true; right: true }
@@ -29,6 +31,44 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Overlay
     WlrLayershell.namespace: "golden-lyricsscreen"
     WlrLayershell.keyboardFocus: shown ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+
+    // Brave liefert übers MPRIS nur 150 px → wenn möglich das 640-px-Cover von Spotify
+    readonly property string coverSrc: Media.title === "" ? ""
+          : Spotify.item?.name === Media.title && Spotify.itemImage !== "" ? Spotify.itemImage
+          : Media.artUrl
+
+    property var coverPal: null             // {accent, ink} aus dem Cover, null = Thema
+    readonly property bool useCover: Ui.lyricsCoverColors && coverPal !== null
+    function mix(a, b, t) { return Qt.rgba(a.r + (b.r - a.r) * t, a.g + (b.g - a.g) * t, a.b + (b.b - a.b) * t, 1) }
+    property color cAccent: useCover ? coverPal.accent : Theme.accent
+    property color cDeep: useCover ? mix(Qt.color(coverPal.accent), Qt.color("black"), 0.3) : Theme.accentDeep
+    property color cSoft: useCover ? mix(Qt.color(coverPal.accent), Qt.color("white"), 0.45) : Theme.accentSoft
+    property color cInk: useCover ? coverPal.ink : Theme.ink
+    Behavior on cAccent { ColorAnimation { duration: 1100; easing.type: Easing.InOutQuad } }
+    Behavior on cDeep { ColorAnimation { duration: 1100; easing.type: Easing.InOutQuad } }
+    Behavior on cSoft { ColorAnimation { duration: 1100; easing.type: Easing.InOutQuad } }
+    Behavior on cInk { ColorAnimation { duration: 1100; easing.type: Easing.InOutQuad } }
+
+    onCoverSrcChanged: fetchPal()
+    Connections { target: Ui; function onLyricsCoverColorsChanged() { win.fetchPal() } }
+    function fetchPal() {
+        // läuft schon → onExited holt danach das neue Cover
+        if (!Ui.lyricsCoverColors || !shown || coverSrc === palProc.src || palProc.running) return
+        palProc.src = coverSrc
+        palProc.command = ["sh", "-c", 'f="${XDG_RUNTIME_DIR:-/tmp}/8155-cover"; curl -sfL "$1" -o "$f" && python3 "$2" vorschlag "$f"',
+                           "sh", coverSrc, Theme.home + "/.config/hypr/scripts/thema-bauen.py"]
+        palProc.running = true
+    }
+    Process {
+        id: palProc
+        property string src
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try { win.coverPal = JSON.parse(text) } catch (e) { win.coverPal = null }
+            }
+        }
+        onExited: Qt.callLater(win.fetchPal)
+    }
 
     readonly property real fs: Math.round(height * 0.05)       // Schriftgröße Songtext (1200 px → 60)
 
@@ -41,7 +81,7 @@ PanelWindow {
         opacity: win.shown ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: 400; easing.type: Easing.OutCubic } }
 
-        Rectangle { anchors.fill: parent; color: Theme.ink }
+        Rectangle { anchors.fill: parent; color: win.cInk }
 
         // Hintergrund: Ui.lyricsScreenStyle = "seide" / "fluss" (Shader) oder "flecken" (wandernde Farbkreise)
         Loader {
@@ -62,9 +102,9 @@ PanelWindow {
                     anchors.fill: parent
                     property real phase: 0
                     property real aspect: width / Math.max(1, height)
-                    property color deep: Theme.accentDeep
-                    property color mid: Theme.accent
-                    property color soft: Theme.accentSoft
+                    property color deep: win.cDeep
+                    property color mid: win.cAccent
+                    property color soft: win.cSoft
                     fragmentShader: Qt.resolvedUrl("shaders/seide.frag.qsb")
                     NumberAnimation on phase {
                         from: 0; to: Math.PI * 2; duration: 60000
@@ -84,7 +124,7 @@ PanelWindow {
 
                 Image {
                     id: wallSrc
-                    source: Ui.wallpaper
+                    source: win.useCover ? win.coverSrc : Ui.wallpaper
                     sourceSize.width: 48   // klein = nur Farbflächen, keine Details
                     asynchronous: true
                     visible: false
@@ -95,10 +135,10 @@ PanelWindow {
                     property var source: wallSrc
                     property real phase: 0
                     property real aspect: width / Math.max(1, height)
-                    property color c1: Qt.darker(Theme.accentDeep, 2.2)
-                    property color c2: Theme.accentDeep
-                    property color c3: Theme.accent
-                    property color c4: Theme.accentSoft
+                    property color c1: Qt.darker(win.cDeep, 2.2)
+                    property color c2: win.cDeep
+                    property color c3: win.cAccent
+                    property color c4: win.cSoft
                     fragmentShader: Qt.resolvedUrl("shaders/fluss.frag.qsb")
                     NumberAnimation on phase {
                         from: 0; to: Math.PI * 2; duration: 36000
@@ -144,7 +184,7 @@ PanelWindow {
                     anchors.centerIn: parent
                     width: Math.max(parent.width, parent.height) * 1.5
                     height: width
-                    source: Ui.wallpaper
+                    source: win.useCover ? win.coverSrc : Ui.wallpaper
                     sourceSize.width: 256
                     fillMode: Image.PreserveAspectCrop
                     asynchronous: true
@@ -155,11 +195,11 @@ PanelWindow {
                 // ganzzahlige Frequenzen (fx, fy) → nach einer Runde von t steht alles wieder am Anfang, kein Sprung
                 Repeater {
                     model: [
-                        { c: Theme.accent,     cx: 0.25, cy: 0.30, fx: 1, fy: 2, ph: 0.0, s: 0.75, o: 0.95 },
-                        { c: Theme.accentDeep, cx: 0.75, cy: 0.70, fx: 2, fy: 1, ph: 2.1, s: 0.90, o: 0.95 },
-                        { c: Theme.accentSoft, cx: 0.65, cy: 0.25, fx: 1, fy: 3, ph: 4.2, s: 0.50, o: 0.80 },
-                        { c: Theme.accentDeep, cx: 0.20, cy: 0.80, fx: 3, fy: 1, ph: 1.0, s: 0.70, o: 0.90 },
-                        { c: Theme.accent,     cx: 0.55, cy: 0.55, fx: 2, fy: 3, ph: 3.3, s: 0.55, o: 0.85 },
+                        { c: win.cAccent,     cx: 0.25, cy: 0.30, fx: 1, fy: 2, ph: 0.0, s: 0.75, o: 0.95 },
+                        { c: win.cDeep, cx: 0.75, cy: 0.70, fx: 2, fy: 1, ph: 2.1, s: 0.90, o: 0.95 },
+                        { c: win.cSoft, cx: 0.65, cy: 0.25, fx: 1, fy: 3, ph: 4.2, s: 0.50, o: 0.80 },
+                        { c: win.cDeep, cx: 0.20, cy: 0.80, fx: 3, fy: 1, ph: 1.0, s: 0.70, o: 0.90 },
+                        { c: win.cAccent,     cx: 0.55, cy: 0.55, fx: 2, fy: 3, ph: 3.3, s: 0.55, o: 0.85 },
                     ]
                     Rectangle {
                         required property var modelData
@@ -177,7 +217,7 @@ PanelWindow {
         }
 
         // abdunkeln, damit weißer Text auch auf hellen Wallpapern lesbar bleibt
-        Rectangle { anchors.fill: parent; color: Theme.alpha(Theme.ink, 0.22) }
+        Rectangle { anchors.fill: parent; color: Theme.alpha(win.cInk, 0.22) }
 
         // links: Cover, Titel, Interpret, Fortschritt
         Column {
@@ -217,10 +257,7 @@ PanelWindow {
                 Image {
                     id: cover
                     anchors.fill: parent
-                    // Brave liefert übers MPRIS nur 150 px → wenn möglich das 640-px-Cover von Spotify
-                    source: Media.title === "" ? ""
-                          : Spotify.item?.name === Media.title && Spotify.itemImage !== "" ? Spotify.itemImage
-                          : Media.artUrl
+                    source: win.coverSrc
                     fillMode: Image.PreserveAspectCrop
                     asynchronous: true
                 }
@@ -333,7 +370,7 @@ PanelWindow {
                 layer.enabled: true
                 layer.effect: MultiEffect {
                     shadowEnabled: true
-                    shadowColor: Theme.accentSoft
+                    shadowColor: win.cSoft
                     shadowOpacity: 0.55
                     shadowBlur: 0.7
                     blurMax: 32

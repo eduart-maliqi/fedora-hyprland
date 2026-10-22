@@ -665,6 +665,33 @@ FloatingWindow {
                     onClicked: root.deleteWall()
                 }
             }
+
+            Item { width: 1; height: 12 }
+            Text { text: "songtext-bildschirm (super+shift+m) · farben"; color: Theme.muted; font.family: Theme.mono; font.pixelSize: 12 }
+            Row {
+                spacing: 0
+                Repeater {
+                    model: [[false, "wie wallpaper"], [true, "wie cover"]]
+                    Rectangle {
+                        required property var modelData
+                        width: 140; height: 30
+                        radius: 8
+                        color: Ui.lyricsCoverColors === modelData[0] ? Theme.accent : Theme.glassA(0.5)
+                        border.width: 1; border.color: Theme.hairline
+                        Text {
+                            anchors.centerIn: parent
+                            text: parent.modelData[1]
+                            color: Ui.lyricsCoverColors === parent.modelData[0] ? Theme.ink : Theme.cream
+                            font.family: Theme.mono; font.pixelSize: 13
+                        }
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: Ui.lyricsCoverColors = parent.modelData[0]
+                        }
+                    }
+                }
+            }
         }
     }
 

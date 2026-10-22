@@ -97,6 +97,10 @@ Fenster/Ebenen und `Ui.qml`-Zustand: `docs/quickshell.md`.
   Leuchten in `Theme.accentSoft`, nächste Zeilen 42 % → blasser, vorherige 15 % → weg. Ohne Text: „suche songtext …“ usw.
   **Hintergrund** (passt sich dem Wallpaper an), drei Varianten, Wahl in `Ui.lyricsScreenStyle` (Vorgabe `seide`), umschalten mit
   `qs ipc call lyrics style seide|fluss|flecken` (nicht gespeichert – dauerhaft: Vorgabe in `Ui.qml` ändern):
+  - **Farben: „wie wallpaper“ oder „wie cover“** – Schalter in der App „Wallpaper“ (Mitte unten), `Ui.lyricsCoverColors`, gespeichert
+    in `~/.local/state/8155/wallpaper.json` (`lyricsCover`). „wie cover“: beim Liedwechsel (nur bei offenem Bildschirm) `curl` lädt
+    das Cover nach `$XDG_RUNTIME_DIR/8155-cover`, `thema-bauen.py vorschlag` liefert accent + ink, soft/deep wie `derive()`
+    (45 % Weiß / 30 % Schwarz); fluss/flecken nehmen dann das Cover statt des Wallpapers. Farben blenden 1,1 s über; Fehler → Thema.
   - **seide** (Standard, nach einem Beispielvideo des Benutzers): Shader `shaders/seide.frag(.qsb)` – glänzende 3D-Seide. Höhe =
     5× verzerrte Sinuswellen, Normale aus der Steigung, Licht von oben links + Glanzpunkt; Helligkeit → Verlauf fast schwarz →
     `accentDeep` → `accent` → `accentSoft` → fast weiß, Sättigung ×1.5, alles ×0.82 und Glanz gedämpft (sonst verschluckt Weiß den

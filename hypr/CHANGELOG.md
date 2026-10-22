@@ -3,6 +3,7 @@
 Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änderung wichtig ist (z. B. Fehlersuche).
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
+- **2026-10-22** – Songtext-Bildschirm (Super+Shift+M) kann seine Farben aus dem Cover nehmen (`LyricsScreen.qml`, `Ui.qml`, Schalter in `WallpaperStudio.qml`) – Wunsch des Benutzers.
 - **2026-10-22** – README + `screenshots/` neu (linker Bildschirm), neues Bild `wallpaper-app.jpg`, Themen-/AirDrop-Zeilen ergänzt – Repo auf Stand gebracht.
 - **2026-10-21** – `XDG_DOWNLOAD_DIR` war `$HOME/` → Programme legten immer wieder `~/Downloads` an; jetzt `$HOME/downloads`, `~/Downloads` gelöscht (Inhalt verschoben) – Fehler.
 - **2026-10-21** – App „Wallpaper“ (`WallpaperStudio.qml`, `ThemePreview.qml`, `ColorField.qml`, rofi-Starter): Bilder hinzufügen/löschen/Thema zuordnen, Farbthemen erstellen/bearbeiten mit Mini-Desktop-Vorschau; Themenfarben jetzt nur in `themen/<name>/farben.json`, Rest erzeugt `thema-bauen.py` (Theme.qml, hyprland.lua, seide-standbild.py lesen daraus) – Wunsch des Benutzers, vorher 4 Stellen von Hand.
@@ -202,7 +203,7 @@ Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höc
   (`hyprland.lua.bak-clawd`, tar.gz) und der Name der Spotify-App im Dashboard. Sicherung davor: `vor-8155-20261007-1101.tar.gz`.
 
 - **2026-10-07** – Windows-Partition: `/etc/fstab` + `hide_hid_files` (Sicherung `/etc/fstab.vor-hide-<datum>`) – Wunsch: Windows-
-  Systemdateien wie `desktop.ini` und liegengebliebene Office-Sperrdateien `~$…` (u. a. 13 Stück in Documents/Downloads/Noseryoung)
+  Systemdateien wie `desktop.ini` und liegengebliebene Office-Sperrdateien `~$…` (u. a. 13 Stück in Documents/Downloads/Arbeitsordner)
   sollen wie unter Windows unsichtbar sein. Geprüft: weg aus den Listen, `AppData` per Pfad weiter erreichbar.
 
 - **2026-10-07** – Explorer-Modus: Lesezeichen „windows (c:)“ → „windows“ = `~/Windows/Users/eduar`, „eduar“ entfernt,
@@ -303,8 +304,8 @@ Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höc
   MokManager beim nächsten Neustart) – Laptop am Dock zeigte nichts auf den Monitoren (DisplayLink braucht eigenen
   Treiber; die DP/HDMI-Ausgänge des Laptops blieben „disconnected“). Keine Änderung an hyprland.lua/Quickshell.
 
-- **2026-10-06** – **Outlook für die Noser-Young-Mail**: Desktop-Eintrag `~/.local/share/applications/outlook-noseryoung.desktop`
-  (Brave `--app` mit eigenem Profil `~/.local/share/outlook-noseryoung`), siehe „Weitere Programme“ – die Mail ging bisher nur
+- **2026-10-06** – **Outlook für die Arbeits-Mail**: Desktop-Eintrag `~/.local/share/applications/outlook-arbeit.desktop`
+  (Brave `--app` mit eigenem Profil `~/.local/share/outlook-arbeit`), siehe „Weitere Programme“ – die Mail ging bisher nur
   unter Windows, für jede Bestätigungs-Mail war ein Neustart nötig. Keine Änderung an hyprland.lua/Quickshell.
 
 - **2026-10-06** – **Musik-Panel wie ein kleines Spotify** (ersetzt die Musik-Karte): neu `MusicPanel.qml` (Inhalt),

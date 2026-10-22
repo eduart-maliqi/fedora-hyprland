@@ -24,6 +24,7 @@ Fensterregel `float-wallpaper-studio` (schwebend, mittig, 82 % × 84 %) in `hypr
   rötlicher Akzent → `red` orange). Modus **alle farben**: alle 16 Felder einzeln (Farbkreis klappt den Wähler auf, Hex-Feld + Enter).
   **speichern** → `thema-bauen.py speichern <name>` (prüft Felder + Name, schreibt `farben.json`, baut die Dateien); aktives Thema →
   `thema.sh <name>` (Desktop färbt um), sonst `qs ipc call theme reload`.
+- **songtext-bildschirm · farben** (unter den Knöpfen der Mitte): „wie wallpaper“ / „wie cover“ für Super+Shift+M → docs/musik.md
 - Alle Befehle laufen über **einen** `Process` (Ausgabe + `::<rückgabewert>` in der letzten Zeile); die letzte Fehlerzeile steht oben neben dem Titel.
 - Seide: ein neues Thema erscheint erst in der Seide-Farbauswahl der Galerie, wenn `seide-standbild.py <name>` dafür gelaufen ist.
 

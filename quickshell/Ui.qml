@@ -106,6 +106,7 @@ Singleton {
     // Songtext-Bildschirm (LyricsScreen.qml): Name des Bildschirms, auf dem er offen ist, sonst ""
     property string lyricsScreen: ""
     property string lyricsScreenStyle: "seide"   // Hintergrund: seide | fluss | flecken
+    property alias lyricsCoverColors: wallpaperStore.lyricsCover   // Farben aus dem Cover statt Thema (App „Wallpaper“)
     // SUPER+SHIFT+M: auf Bildschirm `name` öffnen; dort nochmal → zu; offen woanders → dorthin wechseln
     function toggleLyricsScreen(name) {
         const target = name || Hyprland.focusedMonitor?.name || ""
@@ -146,6 +147,7 @@ Singleton {
         JsonAdapter {
             id: wallpaperStore
             property bool animated: false
+            property bool lyricsCover: false
         }
     }
 
