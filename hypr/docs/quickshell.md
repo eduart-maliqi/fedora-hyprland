@@ -130,9 +130,9 @@ Dazu die Funktion `Ui.skipWindow(t)`: `true` für Fenster, die Taskleiste, Alt+T
   - **Abruf:** beim Start, beim Öffnen (frühestens alle 60 s), solange offen alle 10 min; ~1 s. Test: `python3 scripts/kalender.py 45`
   - **Fallstrick:** `ECal.Client.connect_sync(…, 0, …)` wartet **ewig**; das Skript nimmt 1 s (Daten kommen dann aus dem Zwischenspeicher).
     Schlägt alles fehl → „kalender nicht erreichbar“.
-  - **Anlegen:** Feld „+ termin“ unter der Liste, Enter: `14:30 zahnarzt` (1 h), `14-16:15 training`, nur `ferien` = ganztägig;
-    Tag = angeklickter Tag, sonst heute. Ziel ist der erste beschreibbare Nicht-lokale Kalender (Google), damit es aufs Handy kommt
-    (`kalender.py neu <titel> <start> <ende>`). Fehler steht rot im Feld.
+  - **Anlegen:** zwei Felder unter der Liste – **uhrzeit** (`14:30` = 1 h, `14-16:15`, leer = ganztägig) und **beschreibung**, Enter
+    (Tab wechselt das Feld); Tag = angeklickter Tag, sonst heute. Ziel ist der erste beschreibbare Nicht-lokale Kalender (Google),
+    damit es aufs Handy kommt (`kalender.py neu <titel> <start> <ende>`). Fehler (auch ungültige Uhrzeit) steht rot darunter.
   - **Löschen:** Termin überfahren → 󰅖 (nur bei beschreibbaren Kalendern; bei Serien nur dieses Vorkommen, per RECURRENCE-ID)
     (`kalender.py loeschen <src> <uid> [rid]`). Bearbeiten gibt es nicht – löschen + neu anlegen.
 - **Fuß:** Akku-Details (lädt / voll in … / noch …), Knöpfe Sperren und Power-Menü

@@ -3,7 +3,7 @@ import QtQuick
 // Kalender im Kontrollzentrum: rollende Ansicht ab dieser Woche bis heute + 1 Monat (keine feste Monatsseite).
 //   Punkte unter der Zahl = Termine (bis zu 3), gefüllter Kreis = heute, Monatsname am 1. des Monats
 //   Tag anklicken → seine Termine, nochmal anklicken → wieder „nächste termine“
-//   Feld „+ termin“: „14:30 zahnarzt“ (1 h), „14:30-16 training“ oder nur „ferien“ (ganztägig) → am gewählten Tag, sonst heute
+//   neuer Termin: Feld uhrzeit („14:30“ = 1 h, „14-16:15“, leer = ganztägig) + Feld beschreibung, Enter → am gewählten Tag, sonst heute
 //   ✕ beim Überfahren eines Termins löscht ihn (bei Serien nur dieses Vorkommen)
 // Daten kommen aus CalendarService.qml.
 Column {
@@ -48,21 +48,30 @@ Column {
         return h === undefined ? day : day + "T" + pad(h) + ":" + pad(m)
     }
 
-    // "14:30 titel", "14-16:15 titel", "titel" (ganztägig); false, wenn nichts Brauchbares drinsteht
-    function addFromText(text) {
+    // time: "14:30", "14-16:15" oder leer (= ganztägig); false bei ungültiger Uhrzeit oder leerer Beschreibung
+    function addEntry(time, title) {
+        title = title.trim()
+        time = time.trim()
+        if (title === "") return false
         const day = selected > 0 ? new Date(Math.floor(selected / 10000), Math.floor(selected / 100) % 100 - 1, selected % 100)
                                  : midnight
-        const m = text.trim().match(/^(\d{1,2})(?:[:.](\d{2}))?(?:\s*-\s*(\d{1,2})(?:[:.](\d{2}))?)?\s+(.+)$/)
-        if (m && +m[1] < 24) {
-            const h1 = +m[1], m1 = +(m[2] ?? 0)
-            const h2 = m[3] !== undefined ? +m[3] : h1 + 1, m2 = m[3] !== undefined ? +(m[4] ?? 0) : m1
-            if (h2 * 60 + m2 <= h1 * 60 + m1 || h2 > 24) return false
-            const end = h2 === 24 ? stamp(addDays(day, 1), 0, 0) : stamp(day, h2, m2)
-            CalendarService.add(m[5], stamp(day, h1, m1), end)
+        if (time === "") {
+            CalendarService.add(title, stamp(day), stamp(day))
             return true
         }
-        if (text.trim() === "") return false
-        CalendarService.add(text.trim(), stamp(day), stamp(day))
+        const m = time.match(/^(\d{1,2})(?:[:.](\d{2}))?(?:\s*-\s*(\d{1,2})(?:[:.](\d{2}))?)?$/)
+        if (!m || +m[1] > 23 || +(m[2] ?? 0) > 59 || +(m[4] ?? 0) > 59) {
+            CalendarService.editError = "uhrzeit z. b. 14:30 oder 14-16"
+            return false
+        }
+        const h1 = +m[1], m1 = +(m[2] ?? 0)
+        const h2 = m[3] !== undefined ? +m[3] : h1 + 1, m2 = m[3] !== undefined ? +(m[4] ?? 0) : m1
+        if (h2 * 60 + m2 <= h1 * 60 + m1 || h2 * 60 + m2 > 24 * 60 + 59) {
+            CalendarService.editError = "ende muss nach dem beginn liegen"
+            return false
+        }
+        const end = h2 >= 24 ? stamp(addDays(day, 1), h2 - 24, m2) : stamp(day, h2, m2)
+        CalendarService.add(title, stamp(day, h1, m1), end)
         return true
     }
 
@@ -220,38 +229,98 @@ Column {
         leftPadding: 2
     }
 
-    Rectangle {
+    Row {
+        id: newRow
         width: parent.width
         height: 28
-        radius: 7
-        color: Qt.rgba(0, 0, 0, 0.25)
-        border.width: 1
-        border.color: CalendarService.editError !== "" ? Theme.red
-                    : (newInput.activeFocus ? Theme.accentA(0.6) : Theme.hairline)
+        spacing: 6
 
-        TextInput {
-            id: newInput
-            anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
-            verticalAlignment: TextInput.AlignVCenter
-            color: Theme.cream
-            selectionColor: Theme.accentDeep
-            font.family: Theme.mono
-            font.pixelSize: 12
-            clip: true
-            onTextChanged: CalendarService.editError = ""
-            onAccepted: if (view.addFromText(text)) text = ""
-            Keys.onEscapePressed: { text = ""; focus = false }
+        function submit() {
+            if (!view.addEntry(timeInput.text, titleInput.text)) return
+            timeInput.text = ""
+            titleInput.text = ""
+        }
 
-            Text {
-                visible: newInput.text === ""
-                anchors.verticalCenter: parent.verticalCenter
-                width: parent.width
-                elide: Text.ElideRight
-                text: CalendarService.editError !== "" ? CalendarService.editError : "+ termin  (14:30 zahnarzt)"
-                color: CalendarService.editError !== "" ? Theme.red : Theme.faint
-                font: newInput.font
+        Rectangle {
+            width: 92
+            height: parent.height
+            radius: 7
+            color: Qt.rgba(0, 0, 0, 0.25)
+            border.width: 1
+            border.color: CalendarService.editError !== "" ? Theme.red
+                        : (timeInput.activeFocus ? Theme.accentA(0.6) : Theme.hairline)
+
+            TextInput {
+                id: timeInput
+                anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
+                verticalAlignment: TextInput.AlignVCenter
+                color: Theme.cream
+                selectionColor: Theme.accentDeep
+                font.family: Theme.mono
+                font.pixelSize: 12
+                clip: true
+                onTextChanged: CalendarService.editError = ""
+                onAccepted: newRow.submit()
+                KeyNavigation.tab: titleInput
+                Keys.onEscapePressed: { text = ""; focus = false }
+
+                Text {
+                    visible: timeInput.text === ""
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: parent.width
+                    elide: Text.ElideRight
+                    text: "uhrzeit"
+                    color: Theme.faint
+                    font: timeInput.font
+                }
             }
         }
+
+        Rectangle {
+            width: parent.width - 92 - parent.spacing
+            height: parent.height
+            radius: 7
+            color: Qt.rgba(0, 0, 0, 0.25)
+            border.width: 1
+            border.color: CalendarService.editError !== "" ? Theme.red
+                        : (titleInput.activeFocus ? Theme.accentA(0.6) : Theme.hairline)
+
+            TextInput {
+                id: titleInput
+                anchors { fill: parent; leftMargin: 10; rightMargin: 10 }
+                verticalAlignment: TextInput.AlignVCenter
+                color: Theme.cream
+                selectionColor: Theme.accentDeep
+                font.family: Theme.mono
+                font.pixelSize: 12
+                clip: true
+                onTextChanged: CalendarService.editError = ""
+                onAccepted: newRow.submit()
+                KeyNavigation.tab: timeInput
+                Keys.onEscapePressed: { text = ""; focus = false }
+
+                Text {
+                    visible: titleInput.text === ""
+                    anchors.verticalCenter: parent.verticalCenter
+                    width: parent.width
+                    elide: Text.ElideRight
+                    text: "beschreibung"
+                    color: Theme.faint
+                    font: titleInput.font
+                }
+            }
+        }
+    }
+
+    Text {
+        visible: CalendarService.editError !== ""
+        width: parent.width
+        leftPadding: 2
+        text: CalendarService.editError
+        color: Theme.red
+        font.family: Theme.mono
+        font.pixelSize: 11
+        elide: Text.ElideRight
     }
 
     Text {
