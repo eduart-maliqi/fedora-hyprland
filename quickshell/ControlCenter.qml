@@ -579,7 +579,7 @@ PanelWindow {
             GSlider {
                 id: brightSlider
                 width: parent.width
-                icon: "󰃠"
+                icon: "󰖨"
                 value: root.brightness
                 onMoved: v => root.setBrightness(Math.max(0.01, v))
             }
