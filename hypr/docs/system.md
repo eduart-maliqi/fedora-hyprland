@@ -79,7 +79,7 @@ Die Fensterregel `clawd-on-desk-pet` und `Ui.skipWindow()` sind noch da, tun abe
 
 [github.com/zinoos/agent-control](https://github.com/zinoos/agent-control) (von einem Arbeitskollegen, MIT). GTK4-App: jeder Agent = Claude-Code-Sitzung im eigenen tmux-Server (`tmux -L agentcontrol`), als Kachel mit Terminal + Nachrichtenbox; laufen weiter, wenn das Fenster zu ist. Quelltext `~/.local/opt/agent-control` (git, `git pull` aktualisiert), `install.sh` hat nur Symlinks angelegt: `~/.local/bin/{ac,agentcontrol}`, `~/.local/share/applications/agentcontrol.desktop` (rofi). Entfernen: `install.sh --uninstall`. Ohne Skill installiert (`--skill` = Claude darf selbst Agenten starten). CLI: `ac new NAME -C DIR -p "…"`, `ac ls`, `ac send`, `ac peek`, `ac wait`, `ac attach`, `ac kill`. Projekte in `~/.config/agentcontrol/projects.json`. Braucht `~/.local/bin` im PATH von Hyprland (`hl.env("PATH", …)` in hyprland.lua), sonst startet es aus rofi nicht und findet `claude` nicht. Live-Desktops der Agenten zeigt es, weil hypr-computer daneben liegt (`~/.local/opt/hypr-computer`, wird automatisch gefunden).
 
-**Eigene lokale Änderung** (nicht upstream, kann bei `git pull` kollidieren → dann `git stash`, pullen, `git stash pop`): `src/agentcontrol/tile.py` – Fokus folgt der Maus: Fährt die Maus über das Terminal einer Kachel, bekommt es den Tastatur-Fokus (`_focus_on_hover`), ausser gerade ist ein Textfeld (Suche) fokussiert.
+**Fokus folgt der Maus** (von uns, upstream gemergt als PR #7): `src/agentcontrol/tile.py`: Fährt die Maus über das Terminal einer Kachel, bekommt es den Tastatur-Fokus (`_focus_on_hover`), ausser gerade ist ein Textfeld (Suche) fokussiert.
 
 ## hypr-computer (Computer-Use-MCP für Claude)
 
