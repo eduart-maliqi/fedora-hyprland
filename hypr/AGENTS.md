@@ -41,7 +41,7 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 | `docs/quickshell.md` | QML-Grundlagen & -Fallstricke, Fenster/Ebenen/Namespaces, `Ui.qml`, Leiste, Kontrollzentrum, Aufgabenansicht/Alt+Tab, Super+I-Übersicht, IPC-Befehle |
 | `docs/musik.md` | Musik-Panel, Spotify Web API, Songtexte (`lyrics.py`: lrclib/NetEase/KI), yt-dlp |
 | `docs/wallpaper.md` | Wallpaper-Bilder, **Galerie (Super+W)**, **Farbthemen** (`thema.sh`, `themen/`), Masken, lebendiges Wallpaper (Shader) |
-| `docs/system.md` | hypridle, hyprlock, Anmeldung (GDM-Autoanmeldung + hyprlock beim Start), mako, rofi, Ton/PipeWire, Audiotreiber, Systemuhr/chrony, Dock/DisplayLink, „Bildschirme“ (nwg-displays), Windows-Partition, Explorer-Modus, Outlook, Clawd, agentControl, hypr-computer, Pakete, Kernel-Baustelle, iPhone spiegeln, **AirDrop** (omdrop) |
+| `docs/system.md` | hypridle, hyprlock, Anmeldung (GDM-Autoanmeldung + hyprlock beim Start), mako, rofi, Ton/PipeWire, Audiotreiber, Systemuhr/chrony, Dock/DisplayLink, „Bildschirme“ (nwg-displays), Windows-Partition, Explorer-Modus, Outlook, Clawd, agentControl, hypr-computer, Pakete, Kernel-Baustelle, iPhone spiegeln, **LocalSend** |
 | `docs/grub.md` | GRUB-Bootmenü „ghost“ (Dualboot) + Plymouth-Ladebildschirm |
 | `docs/testen.md` | Shader/QML nur auf der CPU testen, Plugins im verschachtelten Test-Hyprland, Absturzspuren |
 | `CHANGELOG.md` | wann/warum etwas geändert wurde – nur bei Bedarf (z. B. Fehlersuche „seit wann ist das so?“) |
@@ -86,7 +86,6 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 ├── plugins/wobbly/        ← eigenes Hyprland-Plugin „Wackelfenster“ (Super+G): main.cpp, build.sh, wobbly.so → docs/plugins.md
 ├── shaders/               ← Fenster-Shader (GLSL) fürs Plugin HyprWindowShade, Regeln in hyprland.lua → docs/plugins.md
 ├── scripts/
-│   ├── airdrop-meldung.sh ← Meldung „Datei per AirDrop empfangen“ für omdrop (Ersatz für omarchy-notification-send) → docs/system.md
 │   ├── aufnahme.sh        ← Bildschirmaufnahme an/aus (wf-recorder + slurp), Strg+Druck → docs/system.md
 │   ├── bt-pair.sh         ← Bluetooth-Gerät koppeln + vertrauen + verbinden (Arg: MAC)
 │   ├── clipboard.sh       ← Zwischenablage-Verlauf (cliphist + rofi)
@@ -137,8 +136,6 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 ├── Pill.qml               ← Baustein: Glas-Kapsel [Symbol  Text]
 ├── Star.qml               ← Baustein: fünfzackiger Vektor-Stern
 ├── ControlCenter.qml      ← aufklappbares Kontrollzentrum oben rechts (mit Kalender)
-├── AirdropPanel.qml       ← AirDrop-Fenster (Kapsel 󰀃 in der Leiste): Dateien hineinziehen, an iPhone/Mac senden
-├── Airdrop.qml            ← Singleton: AirDrop-Zustand + Befehle (ruft die omdrop-CLI auf) → docs/system.md
 ├── CalendarView.qml       ← Kalender im Kontrollzentrum: heute + 1 Monat, Termine als Punkte + Liste, anlegen/löschen
 ├── CalendarService.qml    ← Singleton: Termine (ruft scripts/kalender.py auf)
 ├── WifiList.qml           ← WLAN-Liste (im Kontrollzentrum)
@@ -173,7 +170,6 @@ Weitere Konfigurationen im selben Stil:
 ~/.cache/golden-backups/     ← Sicherungen (tar.gz) vor größeren Änderungen
 ~/.local/opt/agent-control/  ← agentControl (git): Claude-Code-Agenten im Raster, CLI `ac` → docs/system.md
 ~/.local/opt/hypr-computer/ ← MCP-Server hypr-computer (git, venv): Claude-Agenten mit eigenem Desktop, Zuschauer auf Workspace 4–0 → docs/system.md
-~/.local/opt/omdrop-plugin/   ← AirDrop-CLI `omdrop` (git), ~/.local/opt/omdrop-owl/ ← Funk-Teil (git, gebaut als RPM → /usr/lib/omdrop) → docs/system.md
 ~/.local/state/8155/  ← gespeicherter Zustand: nachtmodus.json (an/aus + Wärme), fenstermodus.json ({"free": true|false}),
                                wallpaper.json ({"animated": true|false}, „an“ erst nach 60 s Laufzeit gespeichert),
                                wallpaper-verlauf (Pfade, zuletzt genutztes oben – für die Galerie, schreibt wallpaper.sh),
@@ -183,7 +179,6 @@ Weitere Konfigurationen im selben Stil:
                                lesezeichen-linux / lesezeichen-windows (Nautilus-Lesezeichen je Modus), explorer-modus (`linux`|`windows`)
 ~/.cache/8155/lyrics/ ← gefundene Songtexte (eine JSON pro Lied, von lyrics.py) – löschen = alles neu suchen
 ~/bildschirmfotos/           ← Ziel für Screenshots (hyprshot)
-~/airdrop/                   ← per AirDrop empfangene Dateien
 ```
 
 ---

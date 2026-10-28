@@ -45,7 +45,6 @@ ShellRoot {
 
     ControlCenter {}
 
-    AirdropPanel {}
 
     VolumeOsd {}
 
