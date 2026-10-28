@@ -104,6 +104,7 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 │   ├── kalender.py        ← Termine der nächsten 45 Tage als JSON + `neu`/`loeschen` (Evolution-Datenbank, Google-Konto über GNOME-Online-Konten) → docs/quickshell.md
 │   ├── nowplaying.sh      ← aktueller Song als Text (für hyprlock)
 │   ├── praesentation.sh   ← Präsentationsmodus: externe Bildschirme spiegeln↔erweitern (`toggle|spiegeln|erweitern`), `zoom in|out|reset` → docs/system.md
+│   ├── updates-pruefen.sh ← täglich (User-Timer): meldet neue dnf-Updates, installiert nichts; Snapper-Schnappschüsse → docs/system.md
 │   ├── powermenu.sh       ← Power-Menü (rofi): sperren, Bereitschaft, abmelden, Neustart, aus
 │   ├── claude-sessions.py ← Claude-Code-Sitzungen: welche sind fertig und ungesehen? (liest ~/.claude/sessions, für die Leiste) → docs/quickshell.md
 │   ├── spotify-auth.py    ← Spotify-Anmeldung fürs Musik-Panel (PKCE): `login [client-id]`, `token [--refresh]`, `logout`

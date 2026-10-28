@@ -230,3 +230,11 @@ Leiste → `AirdropPanel.qml` (siehe docs/quickshell.md). OpenDrop (seemoo-lab) 
 - **Super+F7** / Anzeige-Taste (`XF86Display`): `toggle` – externe Bildschirme zeigen das Laptop-Bild (`hl.monitor{ mirror = "eDP-1" }`, Auflösung `preferred`) ↔ erweitert. „Erweitern“ ist `hyprctl reload`, das liest `monitors.lua` neu (also die eigene Anordnung).
 - Gespiegelte Monitore fehlen in `hyprctl monitors`, stehen aber in `monitors all` mit `mirrorOf != "none"` – darauf prüft das Skript.
 - **Strg+1 / Strg+2**: `zoom in|out` ändert `cursor:zoom_factor` um 0,5 (1×–8×), gezoomt wird der Bildschirm unter der Maus. Die Binds überdecken Strg+1/2 in Apps (Browser-Tabs). Ein `hyprctl reload` setzt den Zoom zurück; `zoom reset` ebenso.
+
+## Schnappschüsse (Snapper) & Update-Meldung
+
+- Btrfs-Layout (Fedora-Standard): Subvolume `root` (`/`) und `home` (`/home`); `/boot` ist ext4 und **nicht** in den Schnappschüssen. Snapper-Konfigurationen `root` und `home` (`snapper list-configs`), Schnappschüsse in `/.snapshots` bzw. `/home/.snapshots`.
+- `root`: je ein Paar **pre/post vor und nach jeder dnf-Transaktion** (`/etc/dnf/libdnf5-plugins/actions.d/snapper.actions`, Paket `libdnf5-plugin-actions`), dazu stündlich 3 / täglich 3 (`snapper-timeline.timer`, Aufräumen `snapper-cleanup.timer`). `home`: stündlich 5 / täglich 7 / wöchentlich 2. Limits ändern: `snapper -c <name> set-config …`. Gelöschte grosse Dateien (Videos) belegen Platz, bis ihr Schnappschuss abläuft.
+- GUI: `btrfs-assistant`. Datei zurückholen: `/home/.snapshots/<Nr>/snapshot/…` kopieren (nur lesen). Update rückgängig: `sudo snapper -c root undochange <pre>..<post>` (Nummern aus `snapper -c root list`).
+- Energie: `tuned` + `tuned-ppd` machen das schon (Akku-Erkennung, `/etc/tuned/ppd.conf`) – kein TLP/power-profiles-daemon (kollidiert mit tuned-ppd).
+- Update-Meldung: `scripts/updates-pruefen.sh` (User-Timer `updates-pruefen.timer` in `~/.config/systemd/user`, täglich) meldet nur, installiert nichts; weist bei Hyprland/Kernel auf das Neubauen der Plugins hin.
