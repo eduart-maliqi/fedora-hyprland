@@ -222,6 +222,7 @@ Leiste → `AirdropPanel.qml` (siehe docs/quickshell.md). OpenDrop (seemoo-lab) 
   `~/.local/bin` in den PATH des Watchers (systemd-User-PATH ist nur `/usr/local/bin:/usr/bin`; Drop-ins greifen auch bei `systemd-run`-Units).
 - Firewall: nichts nötig, Zone FedoraWorkstation hat 1025–65535 offen (`omdrop firewall` ist nur für UFW).
 - `omdrop doctor` meldet fälschlich fehlende Bibliotheken (sucht `/usr/lib/libkeyutils.so.1`, Fedora hat `/usr/lib64/…`) – harmlos.
+- Meldet das Panel „funk-treiber fehlt“, ist das RPM weg (`rpm -q omdrop-owl`) → das gebaute RPM neu installieren: `pkexec dnf install ~/.local/opt/omdrop-owl/omdrop-owl-*.rpm`.
 - **Aktualisieren:** `git -C ~/.local/opt/omdrop-plugin pull` (CLI sofort aktiv); Funk-Teil: `git -C ~/.local/opt/omdrop-owl pull &&
   ~/.local/opt/omdrop-owl/tools/build-rpm.sh && pkexec dnf install ~/.local/opt/omdrop-owl/omdrop-owl-*.rpm`.
 
