@@ -3,7 +3,7 @@
 Kern-Doku des Desktop-Setups (Hyprland + Quickshell + Hilfsprogramme). Diese Datei wird **immer** geladen und enthält
 nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/` und wird **nur bei Bedarf** gelesen.
 
-**Stand:** 2026-10-23
+**Stand:** 2026-10-28
 
 ---
 
@@ -105,6 +105,7 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 │   ├── iphone-steuern.py  ← unsichtbares SDL-Fenster über dem Spiegelbild: Maus/Tastatur → iphone-hid.py (Unix-Socket)
 │   ├── kalender.py        ← Termine der nächsten 45 Tage als JSON + `neu`/`loeschen` (Evolution-Datenbank, Google-Konto über GNOME-Online-Konten) → docs/quickshell.md
 │   ├── nowplaying.sh      ← aktueller Song als Text (für hyprlock)
+│   ├── praesentation.sh   ← Präsentationsmodus: externe Bildschirme spiegeln↔erweitern (`toggle|spiegeln|erweitern`), `zoom in|out|reset` → docs/system.md
 │   ├── powermenu.sh       ← Power-Menü (rofi): sperren, Bereitschaft, abmelden, Neustart, aus
 │   ├── claude-sessions.py ← Claude-Code-Sitzungen: welche sind fertig und ungesehen? (liest ~/.claude/sessions, für die Leiste) → docs/quickshell.md
 │   ├── spotify-auth.py    ← Spotify-Anmeldung fürs Musik-Panel (PKCE): `login [client-id]`, `token [--refresh]`, `logout`
@@ -219,6 +220,8 @@ wer ein Kürzel neu anlegt, ändert oder entfernt, muss es **auch dort** nachtra
 | **Super+P** | **Phantom** (Plugin Phantomat): erster Druck = alle Fenster auf eine unendliche Fläche + rauszoomen (tippen = Fenster suchen, Enter = hin, Esc = zurück); danach rauszoomen ↔ 100 %. Siehe docs/plugins.md |
 | **Super+Strg+P** | **Phantom aus** → Fenster zurück auf ihre Workspaces (gekachelt) |
 | Super+M | Musik-Panel auf dem **Bildschirm unter der Maus** über die Fenster holen / zurück auf den Desktop; liegt es auf einem anderen Bildschirm oben → wechselt dorthin; liegt es dort schon frei sichtbar: ausblenden. Bind ist eine Lua-Funktion (`hl.get_monitor_at_cursor()` → `qs ipc call music toggleOn <name>`) |
+| **Super+F7** / Anzeige-Taste | **Präsentation**: externe Bildschirme spiegeln ↔ erweitern (wie F7 bei Windows, `scripts/praesentation.sh`) |
+| **Strg+1 / Strg+2** | Bildschirm unter der Maus **reinzoomen / rauszoomen** (0,5er-Schritte, 1×–8×; `cursor:zoom_factor`). Überdeckt Strg+1/2 in Apps (z. B. Browser-Tabs) |
 | Strg+Shift+Leertaste | Musik pausieren / weiter (`playerctl play-pause`, wie die Medientaste; auch bei gesperrtem Bildschirm) |
 | Strg+Shift+←/→ | voriges / nächstes Lied (`playerctl previous/next`) – überdeckt kitty-Tabwechsel und Wortauswahl in Textfeldern |
 | Super+Alt+←/→ | Musik 5 s zurück / vor (`playerctl position 5-/5+`, ein Druck = 5 s) |

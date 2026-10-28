@@ -77,6 +77,8 @@ PanelWindow {
                 ["super + n",              "mitteilungen schließen"],
                 ["super + l",              "bildschirm sperren"],
                 ["super + esc",            "power-menü"],
+                ["super + f7",             "präsentation: spiegeln ↔ erweitern"],
+                ["strg + 1 / 2",           "bildschirm rein- / rauszoomen"],
                 ["super + strg + shift + m", "abmelden"],
                 ["super + i",              "diese übersicht"],
             ] },

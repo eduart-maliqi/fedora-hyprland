@@ -224,3 +224,9 @@ Leiste → `AirdropPanel.qml` (siehe docs/quickshell.md). OpenDrop (seemoo-lab) 
 - `omdrop doctor` meldet fälschlich fehlende Bibliotheken (sucht `/usr/lib/libkeyutils.so.1`, Fedora hat `/usr/lib64/…`) – harmlos.
 - **Aktualisieren:** `git -C ~/.local/opt/omdrop-plugin pull` (CLI sofort aktiv); Funk-Teil: `git -C ~/.local/opt/omdrop-owl pull &&
   ~/.local/opt/omdrop-owl/tools/build-rpm.sh && pkexec dnf install ~/.local/opt/omdrop-owl/omdrop-owl-*.rpm`.
+
+## Präsentationsmodus (`scripts/praesentation.sh`)
+
+- **Super+F7** / Anzeige-Taste (`XF86Display`): `toggle` – externe Bildschirme zeigen das Laptop-Bild (`hl.monitor{ mirror = "eDP-1" }`, Auflösung `preferred`) ↔ erweitert. „Erweitern“ ist `hyprctl reload`, das liest `monitors.lua` neu (also die eigene Anordnung).
+- Gespiegelte Monitore fehlen in `hyprctl monitors`, stehen aber in `monitors all` mit `mirrorOf != "none"` – darauf prüft das Skript.
+- **Strg+1 / Strg+2**: `zoom in|out` ändert `cursor:zoom_factor` um 0,5 (1×–8×), gezoomt wird der Bildschirm unter der Maus. Die Binds überdecken Strg+1/2 in Apps (Browser-Tabs). Ein `hyprctl reload` setzt den Zoom zurück; `zoom reset` ebenso.
