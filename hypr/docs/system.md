@@ -227,7 +227,7 @@ Leiste → `AirdropPanel.qml` (siehe docs/quickshell.md). OpenDrop (seemoo-lab) 
 
 ## Präsentationsmodus (`scripts/praesentation.sh`)
 
-- **Super+F7** / Anzeige-Taste (`XF86Display`): `toggle` – externe Bildschirme zeigen das Laptop-Bild (`hl.monitor{ mirror = "eDP-1" }`, Auflösung `preferred`) ↔ erweitert. „Erweitern“ ist `hyprctl reload`, das liest `monitors.lua` neu (also die eigene Anordnung).
+- **Super+P** / Anzeige-Taste (`XF86Display`): `toggle` – externe Bildschirme zeigen das Laptop-Bild (`hl.monitor{ mirror = "eDP-1" }`, Auflösung `preferred`) ↔ erweitert. „Erweitern“ ist `hyprctl reload`, das liest `monitors.lua` neu (also die eigene Anordnung).
 - Gespiegelte Monitore fehlen in `hyprctl monitors`, stehen aber in `monitors all` mit `mirrorOf != "none"` – darauf prüft das Skript.
 - **Strg+1 / Strg+2**: `zoom in|out` ändert `cursor:zoom_factor` um 0,5 (1×–8×), gezoomt wird der Bildschirm unter der Maus. Die Binds überdecken Strg+1/2 in Apps (Browser-Tabs). Ein `hyprctl reload` setzt den Zoom zurück; `zoom reset` ebenso.
 
@@ -238,4 +238,4 @@ Leiste → `AirdropPanel.qml` (siehe docs/quickshell.md). OpenDrop (seemoo-lab) 
 - GUI: `btrfs-assistant`. Datei zurückholen: `/home/.snapshots/<Nr>/snapshot/…` kopieren (nur lesen). Update rückgängig: `sudo snapper -c root undochange <pre>..<post>` (Nummern aus `snapper -c root list`).
 - Energie: `tuned` + `tuned-ppd` machen das schon (Akku-Erkennung, `/etc/tuned/ppd.conf`) – kein TLP/power-profiles-daemon (kollidiert mit tuned-ppd).
 - Update-Meldung: `scripts/updates-pruefen.sh` (User-Timer `updates-pruefen.timer` in `~/.config/systemd/user`, täglich) meldet nur, installiert nichts; weist bei Hyprland/Kernel auf das Neubauen der Plugins hin.
-- Mauszeiger: **Super+F8** schaltet `hyprctl setcursor` zwischen 24 und 72 px (Marker in `$XDG_RUNTIME_DIR/grosser-zeiger`); nach einem Hyprland-Neustart ist er wieder klein.
+- Mauszeiger: **Super+Z** schaltet `hyprctl setcursor` zwischen 24 und 72 px (Marker in `$XDG_RUNTIME_DIR/grosser-zeiger`); nach einem Hyprland-Neustart ist er wieder klein.

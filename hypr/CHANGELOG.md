@@ -3,12 +3,12 @@
 Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änderung wichtig ist (z. B. Fehlersuche).
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
-- **2026-10-28** – Super+F8: grosser Mauszeiger an/aus (`praesentation.sh zeiger`) – beim Präsentieren sichtbarer. Docker-Build-Cache geleert (10 GB).
+- **2026-10-28** – Super+Z: grosser Mauszeiger an/aus (`praesentation.sh zeiger`) – beim Präsentieren sichtbarer. Docker-Build-Cache geleert (10 GB).
 - **2026-10-28** – Snapper (Schnappschüsse root + home, vor/nach jedem dnf-Update) und tägliche Update-Meldung `updates-pruefen.sh` – Rückweg bei kaputten Updates; Energie macht schon tuned-ppd.
 - **2026-10-28** – Greifbereich zum Größe-Ändern am Fensterrand 25 → 6 px (`hyprland.lua`, `docs/hyprland.md`) – war zu breit, Größe wird meist per Super+rechte Maus geändert.
 - **2026-10-28** – Freier Modus: Fokus folgt wieder der Maus (`follow_mouse` bleibt 1, `hyprland.lua`, `docs/hyprland.md`) – bei Klick-Fokus (2) gingen Hover-Fokus und Abdunkeln nicht.
 - **2026-10-28** – Phantom (Plugin Phantomat) komplett entfernt: Skript, Einstellungen, Quelltext, Plugin-Datei, Lua-Hilfsfunktionen, Doku – Benutzer braucht es nicht.
-- **2026-10-28** – Präsentationsmodus: Super+F7 spiegelt/erweitert die externen Bildschirme, Strg+1/2 zoomt rein/raus (`scripts/praesentation.sh`, `hyprland.lua`, `KeysHelp.qml`) – Wunsch des Benutzers, wie F7 bei Windows.
+- **2026-10-28** – Präsentationsmodus: Super+P spiegelt/erweitert die externen Bildschirme, Strg+1/2 zoomt rein/raus (`scripts/praesentation.sh`, `hyprland.lua`, `KeysHelp.qml`) – Wunsch des Benutzers, wie F7 bei Windows.
 - **2026-10-23** – agentControl: Terminal einer Kachel bekommt beim Drüberfahren den Tastatur-Fokus (`agent-control` tile.py, upstream PR #7) – vorher musste man jedes Mal reinklicken.
 - **2026-10-22** – Kontrollzentrum: Helligkeits-Symbol 󰃠 → 󰖨 (Sonne mit getrennten Strahlen, `ControlCenter.qml`) – sah klein aus wie ein Zahnrad.
 - **2026-10-22** – Kalender: neuer Termin mit getrennten Feldern uhrzeit + beschreibung statt einem Freitextfeld (`CalendarView.qml`) – verständlicher.

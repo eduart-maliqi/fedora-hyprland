@@ -261,11 +261,11 @@ hl.bind(mod .. " + N",           hl.dsp.exec_cmd("makoctl dismiss --all"))
 hl.bind(mod .. " + SHIFT + D",   hl.dsp.exec_cmd(scripts .. "/noa-start.sh"))   -- NOA-Entwicklungsumgebung hochfahren
 hl.bind(mod .. " + SHIFT + A",   hl.dsp.exec_cmd(scripts .. "/iphone.sh toggle"))   -- iPhone-Spiegelung (UxPlay) an/aus
 hl.bind(mod .. " + ALT + A",     hl.dsp.exec_cmd(scripts .. "/iphone.sh steuern"))  -- iPhone per Bluetooth mit Maus/Tastatur steuern
-hl.bind(mod .. " + F7",           hl.dsp.exec_cmd(scripts .. "/praesentation.sh toggle"))   -- Bildschirme spiegeln ↔ erweitern
+hl.bind(mod .. " + P",            hl.dsp.exec_cmd(scripts .. "/praesentation.sh toggle"))   -- Bildschirme spiegeln ↔ erweitern
 hl.bind("XF86Display",            hl.dsp.exec_cmd(scripts .. "/praesentation.sh toggle"))
 hl.bind("CTRL + 1",               hl.dsp.exec_cmd(scripts .. "/praesentation.sh zoom in"))  -- Bildschirm unter der Maus reinzoomen
 hl.bind("CTRL + 2",               hl.dsp.exec_cmd(scripts .. "/praesentation.sh zoom out"))
-hl.bind(mod .. " + F8",           hl.dsp.exec_cmd(scripts .. "/praesentation.sh zeiger"))   -- grosser Mauszeiger an/aus
+hl.bind(mod .. " + Z",            hl.dsp.exec_cmd(scripts .. "/praesentation.sh zeiger"))   -- grosser Mauszeiger an/aus
 
 -- 8155 Shell (Quickshell IPC)
 hl.bind(mod .. " + W",           hl.dsp.global("quickshell:galleryToggle"))   -- Wallpaper-Galerie (WallpaperGallery.qml)
