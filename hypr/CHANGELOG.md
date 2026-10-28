@@ -4,6 +4,7 @@ Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änd
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
 - **2026-10-28** – Snapper (Schnappschüsse root + home, vor/nach jedem dnf-Update) und tägliche Update-Meldung `updates-pruefen.sh` – Rückweg bei kaputten Updates; Energie macht schon tuned-ppd.
+- **2026-10-28** – Freier Modus: Fokus folgt wieder der Maus (`follow_mouse` bleibt 1, `hyprland.lua`, `docs/hyprland.md`) – bei Klick-Fokus (2) gingen Hover-Fokus und Abdunkeln nicht.
 - **2026-10-28** – Phantom (Plugin Phantomat) komplett entfernt: Skript, Einstellungen, Quelltext, Plugin-Datei, Lua-Hilfsfunktionen, Doku – Benutzer braucht es nicht.
 - **2026-10-28** – Präsentationsmodus: Super+F7 spiegelt/erweitert die externen Bildschirme, Strg+1/2 zoomt rein/raus (`scripts/praesentation.sh`, `hyprland.lua`, `KeysHelp.qml`) – Wunsch des Benutzers, wie F7 bei Windows.
 - **2026-10-23** – agentControl: Terminal einer Kachel bekommt beim Drüberfahren den Tastatur-Fokus (`agent-control` tile.py, upstream PR #7) – vorher musste man jedes Mal reinklicken.

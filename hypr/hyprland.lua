@@ -433,7 +433,7 @@ end)
 -- Fenstermodus (SUPER+O): „geordnet“ ↔ „frei“
 --   geordnet → Tiling wie gewohnt, neue Fenster werden automatisch angeordnet
 --   frei     → wie bei Windows: alle Fenster schweben; verschieben mit SUPER+linke Maus, Größe am Rand ziehen;
---              neue Fenster öffnen mittig (60 % × 70 %); Tastatur-Fokus erst per Klick (follow_mouse = 2)
+--              neue Fenster öffnen mittig (60 % × 70 %)
 -- Beim Umschalten bleibt jedes Fenster, wo es ist. Was der freie Modus schwebend gemacht hat, trägt den Tag
 -- „freed“ – nur diese Fenster werden beim Zurückschalten wieder eingereiht (Bild-im-Bild, kleine Tools, Clawd
 -- usw. bleiben schwebend). Der Modus steht in ~/.local/state/8155/fenstermodus.json (übersteht Neustarts);
@@ -468,7 +468,6 @@ local function xy(v) return v.x or v[1], v.y or v[2] end
 
 local function set_free_mode(free)
     golden.free_mode = free
-    hl.config({ input = { follow_mouse = free and 2 or 1 } })
     if free then
         -- erst alle Maße merken (sobald eines schwebt, rücken die anderen nach), dann an Ort und Stelle schweben lassen
         local todo = {}
@@ -517,7 +516,6 @@ hl.bind(mod .. " + O", golden.toggle_window_mode)
 -- beim Start / Neuladen der Konfiguration: gespeicherten Modus übernehmen (Fenster schweben dann schon);
 -- fehlt die Datei, anlegen – Quickshell kann nur eine vorhandene Datei beobachten
 golden.free_mode = read_free_mode()
-if golden.free_mode then hl.config({ input = { follow_mouse = 2 } }) end
 do
     local f = io.open(MODE_FILE, "r")
     if f then f:close() else write_free_mode(false) end
