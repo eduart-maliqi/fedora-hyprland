@@ -3,7 +3,7 @@
 Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änderung wichtig ist (z. B. Fehlersuche).
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
-- **2026-10-28** – Super+Z: grosser Mauszeiger an/aus (`praesentation.sh zeiger`) – beim Präsentieren sichtbarer. Docker-Build-Cache geleert (10 GB).
+- **2026-10-28** – Super+Z: Ring um den Mauszeiger (`PointerRing.qml`, `zeiger-position.py`) statt grossem Zeiger – `hyprctl setcursor` wirkte nicht. Docker-Build-Cache geleert (10 GB).
 - **2026-10-28** – Snapper (Schnappschüsse root + home, vor/nach jedem dnf-Update) und tägliche Update-Meldung `updates-pruefen.sh` – Rückweg bei kaputten Updates; Energie macht schon tuned-ppd.
 - **2026-10-28** – Greifbereich zum Größe-Ändern am Fensterrand 25 → 6 px (`hyprland.lua`, `docs/hyprland.md`) – war zu breit, Größe wird meist per Super+rechte Maus geändert.
 - **2026-10-28** – Freier Modus: Fokus folgt wieder der Maus (`follow_mouse` bleibt 1, `hyprland.lua`, `docs/hyprland.md`) – bei Klick-Fokus (2) gingen Hover-Fokus und Abdunkeln nicht.

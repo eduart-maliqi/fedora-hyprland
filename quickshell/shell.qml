@@ -51,6 +51,8 @@ ShellRoot {
 
     ModeOsd {}
 
+    PointerRing { id: pointerRing }
+
     BatteryWarning {}
 
     TaskView {}
@@ -60,6 +62,12 @@ ShellRoot {
     WallpaperGallery {}
 
     WallpaperStudio {}
+
+    // qs ipc call pointer toggle (Ring um den Mauszeiger, SUPER+Z)
+    IpcHandler {
+        target: "pointer"
+        function toggle(): void { pointerRing.active = !pointerRing.active }
+    }
 
     // qs ipc call wallpaper set /pfad/zum/bild.jpg | animate (lebendiges Wallpaper an/aus)
     IpcHandler {

@@ -79,7 +79,7 @@ PanelWindow {
                 ["super + esc",            "power-menü"],
                 ["super + p",              "präsentation: spiegeln ↔ erweitern"],
                 ["strg + 1 / 2",           "bildschirm rein- / rauszoomen"],
-                ["super + z",              "grosser mauszeiger an/aus"],
+                ["super + z",              "ring um den mauszeiger an/aus"],
                 ["super + strg + shift + m", "abmelden"],
                 ["super + i",              "diese übersicht"],
             ] },

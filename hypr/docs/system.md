@@ -238,4 +238,4 @@ Leiste → `AirdropPanel.qml` (siehe docs/quickshell.md). OpenDrop (seemoo-lab) 
 - GUI: `btrfs-assistant`. Datei zurückholen: `/home/.snapshots/<Nr>/snapshot/…` kopieren (nur lesen). Update rückgängig: `sudo snapper -c root undochange <pre>..<post>` (Nummern aus `snapper -c root list`).
 - Energie: `tuned` + `tuned-ppd` machen das schon (Akku-Erkennung, `/etc/tuned/ppd.conf`) – kein TLP/power-profiles-daemon (kollidiert mit tuned-ppd).
 - Update-Meldung: `scripts/updates-pruefen.sh` (User-Timer `updates-pruefen.timer` in `~/.config/systemd/user`, täglich) meldet nur, installiert nichts; weist bei Hyprland/Kernel auf das Neubauen der Plugins hin.
-- Mauszeiger: **Super+Z** schaltet `hyprctl setcursor` zwischen 24 und 72 px (Marker in `$XDG_RUNTIME_DIR/grosser-zeiger`); nach einem Hyprland-Neustart ist er wieder klein.
+- Mauszeiger: **Super+Z** schaltet einen farbigen Ring um den Zeiger (`PointerRing.qml`, IPC `qs ipc call pointer toggle`). `hyprctl setcursor` ging nicht (Zeigergrösse änderte sich nicht), deshalb der Ring. `zeiger-position.py` fragt den Hyprland-Socket direkt (`/cursorpos`, **mit** Schrägstrich) – nur aktiv, solange der Ring an ist.

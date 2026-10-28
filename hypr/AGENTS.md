@@ -105,6 +105,7 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 │   ├── nowplaying.sh      ← aktueller Song als Text (für hyprlock)
 │   ├── praesentation.sh   ← Präsentationsmodus: externe Bildschirme spiegeln↔erweitern (`toggle|spiegeln|erweitern`), `zoom in|out|reset` → docs/system.md
 │   ├── updates-pruefen.sh ← täglich (User-Timer): meldet neue dnf-Updates, installiert nichts; Snapper-Schnappschüsse → docs/system.md
+│   ├── zeiger-position.py ← Mausposition 60×/s aus dem Hyprland-Socket, nur solange der Ring (PointerRing.qml) an ist
 │   ├── powermenu.sh       ← Power-Menü (rofi): sperren, Bereitschaft, abmelden, Neustart, aus
 │   ├── claude-sessions.py ← Claude-Code-Sitzungen: welche sind fertig und ungesehen? (liest ~/.claude/sessions, für die Leiste) → docs/quickshell.md
 │   ├── spotify-auth.py    ← Spotify-Anmeldung fürs Musik-Panel (PKCE): `login [client-id]`, `token [--refresh]`, `logout`
@@ -153,6 +154,7 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 │                            neu kompilieren + qs neu starten!), rauschen.png → docs/wallpaper.md;
 │                            seide.frag, fluss.frag = Hintergründe des Songtext-Bildschirms → docs/musik.md
 ├── VolumeOsd.qml          ← Lautstärke-Anzeige unten in der Mitte
+├── PointerRing.qml        ← Ring um den Mauszeiger (Super+Z, IPC `pointer toggle`), Position von `hypr/scripts/zeiger-position.py`
 ├── ModeOsd.qml            ← kurzer Hinweis unten in der Mitte: Fenstermodus gewechselt / Wallpaper lebendig↔still /
 │                            Wackelfenster an↔aus (beobachtet dafür selbst wackelfenster.json)
 ├── BatteryWarning.qml     ← Akku-Warnungen: 20 %/10 % klein, 5…1 % gross (UPower)
@@ -214,7 +216,7 @@ wer ein Kürzel neu anlegt, ändert oder entfernt, muss es **auch dort** nachtra
 | **Super+G** | **Wackelfenster** an/aus (Fenster wackeln beim Verschieben wie Wackelpudding, Plugin `wobbly`) |
 | Super+M | Musik-Panel auf dem **Bildschirm unter der Maus** über die Fenster holen / zurück auf den Desktop; liegt es auf einem anderen Bildschirm oben → wechselt dorthin; liegt es dort schon frei sichtbar: ausblenden. Bind ist eine Lua-Funktion (`hl.get_monitor_at_cursor()` → `qs ipc call music toggleOn <name>`) |
 | **Super+P** / Anzeige-Taste | **Präsentation**: externe Bildschirme spiegeln ↔ erweitern (wie F7 bei Windows, `scripts/praesentation.sh`) |
-| **Super+Z** | **grosser Mauszeiger** (72 statt 24 px) an/aus – Zeiger beim Präsentieren besser sichtbar (`praesentation.sh zeiger`) |
+| **Super+Z** | **Ring um den Mauszeiger** an/aus (farbig, Themenfarbe, folgt der Maus, klick-durchlässig) – Zeiger beim Präsentieren sichtbar (`PointerRing.qml`) |
 | **Strg+1 / Strg+2** | Bildschirm unter der Maus **reinzoomen / rauszoomen** (0,5er-Schritte, 1×–8×; `cursor:zoom_factor`). Überdeckt Strg+1/2 in Apps (z. B. Browser-Tabs) |
 | Strg+Shift+Leertaste | Musik pausieren / weiter (`playerctl play-pause`, wie die Medientaste; auch bei gesperrtem Bildschirm) |
 | Strg+Shift+←/→ | voriges / nächstes Lied (`playerctl previous/next`) – überdeckt kitty-Tabwechsel und Wortauswahl in Textfeldern |
