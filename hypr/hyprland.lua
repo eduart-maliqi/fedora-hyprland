@@ -100,7 +100,7 @@ hl.config({
         },
 
         resize_on_border = true,
-        extend_border_grab_area = 25,   -- Greifbereich außerhalb des Rands zum Größe-Ändern (Standard 15 px)
+        extend_border_grab_area = 6,    -- Greifbereich außerhalb des Rands zum Größe-Ändern (Standard 15 px); klein, Größe ändert der Benutzer meist per Super+rechte Maus
         allow_tearing    = false,
         layout           = "dwindle",
     },

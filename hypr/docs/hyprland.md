@@ -73,7 +73,7 @@ Prüfen: `systemctl --user show-environment`, bzw. `/proc/$(pgrep -x nautilus)/e
 ## Fenstermodus (Super+O): „geordnet“ ↔ „frei“
 - **geordnet** (Standard): Tiling (dwindle), neue Fenster werden automatisch angeordnet, `input.follow_mouse = 1`.
 - **frei**: wie bei Windows – alle Fenster schweben. Verschieben mit Super+linke Maus, Größe am Rand ziehen
-  (`resize_on_border`, Greifbereich `extend_border_grab_area = 25` px außerhalb des Rands). Neue Fenster öffnen schwebend, mittig, 60 % × 70 % (`hl.on("window.open", …)`).
+  (`resize_on_border`, Greifbereich `extend_border_grab_area = 6` px außerhalb des Rands). Neue Fenster öffnen schwebend, mittig, 60 % × 70 % (`hl.on("window.open", …)`).
   Fokus folgt wie im geordneten Modus der Maus (`follow_mouse = 1`; bis 2026-10-28 nur per Klick mit `follow_mouse = 2` – dann gingen Hover-Fokus und das Abdunkeln inaktiver Fenster nicht).
 - Umschalten lässt jedes Fenster an Ort und Stelle (Maße werden vorher gemerkt und nach dem Schweben wieder gesetzt).
 - Fenster, die der Modus schwebend gemacht hat, bekommen den Hyprland-Tag **`freed`**. Beim Zurückschalten werden nur
