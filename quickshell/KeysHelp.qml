@@ -86,8 +86,6 @@ PanelWindow {
                 ["super + w",              "wallpaper-galerie"],
                 ["super + shift + w",      "lebendiges wallpaper"],
                 ["super + g",              "wackelfenster an/aus"],
-                ["super + p",              "phantom: fläche / zoom"],
-                ["super + strg + p",       "phantom aus"],
                 ["super + m",              "musik-panel"],
                 ["super + shift + m",      "songtext-bildschirm"],
                 ["strg + shift + leer",    "musik pause / weiter"],

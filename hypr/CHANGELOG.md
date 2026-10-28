@@ -3,6 +3,7 @@
 Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änderung wichtig ist (z. B. Fehlersuche).
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
+- **2026-10-28** – Phantom (Plugin Phantomat) komplett entfernt: Skript, Einstellungen, Quelltext, Plugin-Datei, Lua-Hilfsfunktionen, Doku – Benutzer braucht es nicht.
 - **2026-10-28** – Präsentationsmodus: Super+F7 spiegelt/erweitert die externen Bildschirme, Strg+1/2 zoomt rein/raus (`scripts/praesentation.sh`, `hyprland.lua`, `KeysHelp.qml`) – Wunsch des Benutzers, wie F7 bei Windows.
 - **2026-10-23** – agentControl: Terminal einer Kachel bekommt beim Drüberfahren den Tastatur-Fokus (`agent-control` tile.py, upstream PR #7) – vorher musste man jedes Mal reinklicken.
 - **2026-10-22** – Kontrollzentrum: Helligkeits-Symbol 󰃠 → 󰖨 (Sonne mit getrennten Strahlen, `ControlCenter.qml`) – sah klein aus wie ein Zahnrad.

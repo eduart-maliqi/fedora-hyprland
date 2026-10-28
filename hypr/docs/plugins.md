@@ -1,9 +1,9 @@
-# Hyprland-Plugins: Wackelfenster, Phantom, HyprWindowShade
+# Hyprland-Plugins: Wackelfenster, HyprWindowShade
 
 > Teil der 8155-Doku. Kern (Regeln, Tastenkürzel, Dateistruktur): `~/.config/hypr/AGENTS.md`.
 
-Alle drei hängen an der genauen Hyprland-Version → **nach jedem Hyprland-Update neu bauen**:
-`~/.config/hypr/plugins/wobbly/build.sh`, `scripts/phantomat.sh build`, `scripts/windowshade.sh build`
+Beide hängen an der genauen Hyprland-Version → **nach jedem Hyprland-Update neu bauen**:
+`~/.config/hypr/plugins/wobbly/build.sh`, `scripts/windowshade.sh build`
 (`hyprland-devel` muss dieselbe Version wie `hyprland` haben: `rpm -q hyprland hyprland-devel`).
 
 ## Wackelfenster (Super+G) – eigenes Plugin `wobbly`
@@ -52,53 +52,6 @@ Quelltext `~/.config/hypr/plugins/wobbly/main.cpp`.
   Pfaden gleichzeitig laden: die zweite Kopie bekommt ihre Einstellungen nicht registriert (Namenskollision) und tut nichts.
   Erst im **verschachtelten Test-Hyprland** ausprobieren (siehe `docs/testen.md`) – ein Absturz dort trifft den Desktop nicht.
 
-## Phantom (Super+P) – Plugin Phantomat, unendliche Arbeitsfläche
-Fremdes Plugin [Phantomat](https://github.com/kaolti/phantomat) (kaolti, BSD-3, gebaut auf Hyprland 0.56 + Lua-Konfig, Fork von
-hyprland-scroll-overview). Statt Workspaces liegen alle Fenster schwebend auf **einer** endlosen Fläche; die Bildschirme zeigen
-nebeneinanderliegende Teile davon (wie auf dem Tisch angeordnet) und wandern zusammen. Rausgezoomt: gewölbte Linse, Punkteraster,
-Minikarte unten rechts, Suchfeld (Anzeige englisch, Großbuchstaben, Akzent Amber).
-- **Bedienung:** Super+P (erstes Mal: Fläche anlegen + rauszoomen, danach rauszoomen ↔ 100 %), Super+Strg+P = ganz aus.
-  Rausgezoomt: tippen = Fenster suchen (Kamera fliegt mit), Enter = hin (100 %), Shift+Enter = Fenster herholen, Esc = zurück,
-  Pfeile = Fenster in der Richtung, Strg+0 = alle zeigen, Strg+A = nach App aufräumen, Strg+Z = rückgängig, **Strg+, = Aussehen
-  live einstellen** (speichert in `phantomat-tuning.lua`), F1 = alle Tasten. Maus: Mittelklick ziehen = Fläche schieben,
-  Strg + Mausrad = zoomen, Klick = hin, Ziehen = Fenster verschieben. Vollbild (Super+F/F11) nimmt nur den eigenen Bildschirm.
-- **Dateien:** Quelltext `~/.local/opt/phantomat` (Commit `d62ba67`, 2026-10-01), installiert `~/.local/share/hyprland/plugins/phantomat.so`,
-  Einstellungen `hypr/phantomat.lua` (ersetzt die Omarchy-Beispielkonfig des Projekts – die würde Alt+Tab, Super+O/G/L/T, die
-  Pfeil- und Workspace-Tasten überschreiben), Skript `scripts/phantomat.sh`. **Nicht** benutzt: `scripts/install.sh` des Projekts
-  (hängt Zeilen an hyprland.lua an und legt `spatialoverview.lua` an).
-- **Intern heisst es noch „spatialoverview“:** Einstellungen `plugin.spatialoverview.*`, Lua `hl.plugin.spatialoverview.*`,
-  Zustand `hyprctl spatialoverview` (JSON; `"screens": []` = Fläche zu), Plugin-Name in `hyprctl plugin list`.
-- **Laden:** `hl.plugin.load(PHANTOM_SO)` in hyprland.lua (nur wenn die Datei existiert), danach `pcall(dofile, phantomat.lua)` –
-  Fehler darin → Hyprland-Meldung, der Rest der Konfiguration läuft weiter. phantomat.lua kehrt sofort zurück, solange das Plugin
-  noch nicht geladen ist (erster Durchgang). Beim Laden hängt es sich nur in `CXWM::handleClientMessage` – alle anderen Hooks erst
-  beim Öffnen der Fläche, beim Schließen werden sie wieder gelöst → **zu = kein Mehraufwand**.
-- **Konflikt mit HyprWindowShade:** beide hängen sich in `CGLElementRenderer::draw(CTexPassElement)`. Ist HyprWindowShade geladen,
-  scheitert das Öffnen mit „failed enabling overview hooks (is other overview plugin enabled?)“. Darum laufen Super+P/Super+Strg+P
-  über `phantomat.sh an|aus`: `an` entlädt HyprWindowShade (Merker `$XDG_RUNTIME_DIR/phantomat-shade.<instanz>`) und öffnet dann;
-  `aus` schließt, wartet bis `"screens": []` (Hooks gelöst), lädt HyprWindowShade per `windowshade.sh load` + `hyprctl reload`
-  (Shader-Tags neu lesen). **Auf der Fläche also kein Goldstaub, kein Abdunkeln, kein Fokus-Glanz.** Lock-Datei
-  `$XDG_RUNTIME_DIR/phantomat.lock` gegen Doppeldrücken. Wackelfenster laufen auf der Fläche mit (getestet).
-- **Tasten auf der Fläche** (`phantom_or(aktion, normal)` gleich nach `local mod` in hyprland.lua): Workspace-Tasten
-  (Super+1…0, Super+Shift+1…0, Super+Shift+Tab, Super+Mausrad), Super+V, Super+J, Super+Shift+P und Super+O tun dort **nichts** –
-  ein Workspace-Wechsel zeigt sonst einen leeren Bildschirm (Fenster bleiben auf dem alten Workspace), „geordnet“ würde Fenster
-  der Fläche einreihen. Super+Pfeile → `navigate`, Super+Shift+Pfeile → `nudge`. Alt+Tab/Super+Tab/Taskleiste funktionieren
-  unverändert (`golden.focus_window` → Kamera fährt zum Fenster). 3-Finger-Wischen (Workspace) ist **nicht** abgefangen.
-- **Lua-Fallstrick:** `hl.plugin.spatialoverview.canvas(…)`/`overview(…)` laufen nur **innerhalb eines Tastenkürzels** sofort
-  (und werfen dann bei Misserfolg einen Fehler); sonst (z. B. `hyprctl eval`) geben sie nur einen Dispatcher zurück. Darum benutzt
-  hyprland.lua `hl.plugin.spatialoverview._dispatch(name, arg)` – läuft immer sofort. „Ist die Fläche offen?“ =
-  `pcall(_dispatch, "canvas", "noop")` (gelingt nur bei offener Fläche). `navigate` meldet auch ohne Fläche Erfolg → vorher prüfen.
-- **Beim Ausschalten** stellt das Plugin den alten Zustand jedes Fensters her (Workspace, schwebend/gekachelt, Vollbild); die
-  **Reihenfolge der Kacheln** kann sich dabei ändern (dwindle reiht neu ein).
-- **Bauen** nach jedem Hyprland-Update: `scripts/phantomat.sh build` (prüft hyprland-devel = laufende Version, baut mit `make`
-  ~30 s, installiert über `.neu` + `mv`, tauscht ein geladenes Plugin über das Hilfs-Plugin `safe-unload` des Projekts aus).
-  Neue Version holen: `phantomat.sh update`. Falsche Version → das Plugin verweigert selbst den Start (rote Meldung), kein Absturz.
-  Notbremse bei Problemen: `phantomat.sh unload` (entlädt, Fenster zurück, Fenster-Shader wieder an). Ganz entfernen: Abschnitt
-  „Phantom“ + `phantom_*`-Helfer in hyprland.lua raus, `.so` löschen.
-- **Getestet** (2026-10-08, verschachteltes Hyprland mit der echten hyprland.lua ohne Autostart, zwei Bildschirme, auch
-  Skalierung 1,667, zusammen mit Wackelfenster + HyprWindowShade): an/aus 3× hintereinander, Suche/HUD, Zoom, Super+3 auf der
-  Fläche ohne Wirkung, Nudge, Fensterwechsel, Wackeln auf der Fläche. Auf dem echten Desktop bisher nur geladen (Fläche noch nie
-  geöffnet) – das erste echte Super+P macht der Benutzer.
-
 ## HyprWindowShade – Fenster-Shader (Hyprland-Plugin)
 
 Fragment-Shader pro Fenster/Ebene/Klasse, auch Öffnen-/Schließen-Animationen ([GitHub](https://github.com/ManofJELLO/HyprWindowShade)).
@@ -109,7 +62,6 @@ Fragment-Shader pro Fenster/Ebene/Klasse, auch Öffnen-/Schließen-Animationen (
 - **Fallstrick:** Regel entfernen nimmt den Tag offenen Fenstern **nicht** weg (auch nicht beim Neuladen) → von Hand: `hyprctl dispatch 'hl.dsp.window.tag({ tag = "-<tag>*", window = "address:0x…" })'` (mit `*` am Ende = von einer Regel gesetzter Tag), danach `hyprctl reload`, damit das Plugin die Tags neu liest.
 - **Allgemein:** Fensterregel mit Tag `+shader:/pfad.glsl` (auch `shader_active`, `shader_inactive`, `shader_open`, `shader_close`, `shader_floating`, `shader_fullscreen` …) oder Lua `hl.plugin.HyprWindowShade.classshader(klasse, pfad|"clear")`, `…togglewindowshader(pfad)`, `…layershader(namespace, pfad)`, `…reloadshaders()` – Aufrufe nur in `hyprland.start`-Callbacks/Binds (beim Parsen ist das Plugin noch nicht geladen).
 - Shader: GLSL ES 3.20 (`#version 320 es`, `in vec2 v_texcoord`, `out vec4 fragColor`, `uniform sampler2D tex`), vormultipliziertes Alpha. Hängt sich in `CHyprOpenGLImpl::draw/useShader` und die Fade-out-Funktionen ein; fremde Shader (z. B. vom Wackelfenster-Plugin) laufen unverändert durch. Prüfen: `hyprctl plugin list`.
-- **Verträgt sich nicht mit Phantomat** (gleiche Zeichenfunktion) → wird entladen, solange die Phantom-Fläche offen ist (siehe „Phantom“ oben).
 
 Shader-Dateien:
 ```

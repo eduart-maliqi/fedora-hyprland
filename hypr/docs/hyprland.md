@@ -28,8 +28,8 @@
    **Aktuell:** global 0 (Touchpad), per `hl.device`: `logitech-usb-laser-mouse` **−0.3**,
    `logitech-mx-vertical-advanced-ergonomic-mouse` (MX Vertical, Arbeit) **−0.55**. Neue Maus → eigener `hl.device`-Block, sonst gilt 0. Werte pro Gerät lassen sich nicht per
    `hyprctl getoption` abfragen – nur `hyprctl configerrors` prüfen.
-8. **Tastenkürzel** + Lua-Hilfsfunktionen (`golden.*`), darin auch das Laden der Plugins Wackelfenster und Phantomat
-   (`hl.plugin.load`). Gleich nach `local mod` stehen `phantom_dispatch`/`phantom_open`/`phantom_or` (siehe `docs/plugins.md` → „Phantom“)
+8. **Tastenkürzel** + Lua-Hilfsfunktionen (`golden.*`), darin auch das Laden der Plugins Wackelfenster
+   (`hl.plugin.load`)
 9. **Fenster- & Layer-Regeln**
 
 ## Lua-Syntax – wichtig, weil anders als die alte `hyprland.conf`
@@ -67,8 +67,6 @@ Prüfen: `systemctl --user show-environment`, bzw. `/proc/$(pgrep -x nautilus)/e
 | `golden.focus_window(addr)` | zu Fenster wechseln (holt versteckte auf den aktuellen Workspace zurück, bringt es nach vorn) |
 | `golden.toggle_window_mode()` | Super+O: Fenstermodus geordnet ↔ frei (siehe unten) |
 | `golden.toggle_wobbly()` | Super+G: Wackelfenster an/aus (siehe `docs/plugins.md`); Plugin nicht geladen → Hinweis „build.sh ausführen“ |
-| `golden.phantom()` | Super+P: Fläche zu → `scripts/phantomat.sh an`; offen → rauszoomen ↔ 100 % (siehe `docs/plugins.md` → „Phantom“) |
-| `golden.phantom_off()` | Super+Strg+P: Fläche offen → `scripts/phantomat.sh aus` |
 | `golden.dropdown_terminal()` | Super+Shift+Enter: kitty-Klasse `dropterm` auf dem Special-Workspace `dropterm` ein-/ausblenden (gibt es das Fenster noch nicht, startet es); beim Einblenden wird der Fokus ausdrücklich gesetzt – Hyprland tut das nicht von selbst |
 | `golden.apply_theme(name)` | Farbthema (golden, glut, kohle, purpur, mond): Fensterrand, Glühen, Hintergrund (ruft `scripts/thema.sh` auf) |
 

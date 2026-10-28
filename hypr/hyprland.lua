@@ -248,27 +248,6 @@ hl.gesture({
 
 local mod = "SUPER"
 
--- Phantom (SUPER+P, Plugin Phantomat – Abschnitt „Phantom“ weiter unten): auf der unendlichen Fläche würden
--- Tiling- und Workspace-Tasten alles durcheinanderbringen (Workspace wechseln = Bildschirm plötzlich leer).
--- phantom_or(aktion, normal): Fläche offen → Phantom-Aktion ("noop" = nichts tun), sonst das normale Kürzel.
--- _dispatch läuft immer sofort (die öffentlichen Funktionen nur innerhalb eines Tastenkürzels) – so geht es
--- auch über `hyprctl eval`.
-local function phantom_dispatch(name, arg)
-    return pcall(function() return hl.plugin.spatialoverview._dispatch(name, arg) end)
-end
-local function phantom_open()
-    return (phantom_dispatch("canvas", "noop"))   -- klappt nur, solange eine Fläche offen ist
-end
-local function phantom_or(action, normal)
-    return function()
-        if phantom_open() then
-            if action ~= "noop" then phantom_dispatch("canvas", action) end
-        else
-            hl.dispatch(normal)
-        end
-    end
-end
-
 -- Apps
 hl.bind(mod .. " + Return",      hl.dsp.exec_cmd(terminal))
 hl.bind(mod .. " + Space",       hl.dsp.exec_cmd(menu))
@@ -320,21 +299,17 @@ hl.bind(mod .. " + Q",           hl.dsp.window.close())
 -- → Browser behalten Tabs + Adressleiste. Echtes Vollbild der App: F11 bzw. Video-Vollbild.
 hl.bind(mod .. " + F",           hl.dsp.window.fullscreen_state({ internal = 2, client = 0, action = "toggle" }))
 hl.bind(mod .. " + SHIFT + F",   hl.dsp.window.fullscreen({ mode = "maximized" }))
--- Schweben/Pseudo/Teilung sind Tiling – auf der Phantom-Fläche schwebt ohnehin alles → dort nichts tun
-hl.bind(mod .. " + V",           phantom_or("noop", hl.dsp.window.float({ action = "toggle" })))
+hl.bind(mod .. " + V",           hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mod .. " + C",           hl.dsp.window.center())
-hl.bind(mod .. " + SHIFT + P",   phantom_or("noop", hl.dsp.window.pseudo()))   -- war SUPER+P (jetzt Phantom)
-hl.bind(mod .. " + J",           phantom_or("noop", hl.dsp.layout("togglesplit")))
+hl.bind(mod .. " + SHIFT + P",   hl.dsp.window.pseudo())
+hl.bind(mod .. " + J",           hl.dsp.layout("togglesplit"))
 -- mit Strg abgesichert: liegt sonst direkt neben Super+M (Musik), ein Vertipper würde die Sitzung beenden
 hl.bind(mod .. " + CTRL + SHIFT + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 
 -- Fokus / Verschieben mit Pfeiltasten
--- (auf der Phantom-Fläche: nächstes Fenster in der Richtung, Kamera fährt mit / Fenster einen Rasterschritt schieben)
 for _, dir in ipairs({ "left", "right", "up", "down" }) do
-    hl.bind(mod .. " + " .. dir, function()
-        if phantom_open() then phantom_dispatch("navigate", dir) else hl.dispatch(hl.dsp.focus({ direction = dir })) end
-    end)
-    hl.bind(mod .. " + SHIFT + " .. dir,     phantom_or("nudge " .. dir, hl.dsp.window.move({ direction = dir })))
+    hl.bind(mod .. " + " .. dir,             hl.dsp.focus({ direction = dir }))
+    hl.bind(mod .. " + SHIFT + " .. dir,     hl.dsp.window.move({ direction = dir }))
     hl.bind(mod .. " + CTRL + " .. dir,      hl.dsp.window.resize({
         x = (dir == "left" and -40) or (dir == "right" and 40) or 0,
         y = (dir == "up" and -40) or (dir == "down" and 40) or 0,
@@ -342,18 +317,18 @@ for _, dir in ipairs({ "left", "right", "up", "down" }) do
     }), { repeating = true })
 end
 
--- Workspaces 1–10 (die Sterne in der Leiste) – auf der Phantom-Fläche gibt es keine Workspaces → nichts tun
+-- Workspaces 1–10 (die Sterne in der Leiste)
 for i = 1, 10 do
     local key = i % 10
-    hl.bind(mod .. " + " .. key,         phantom_or("noop", hl.dsp.focus({ workspace = i })))
-    hl.bind(mod .. " + SHIFT + " .. key, phantom_or("noop", hl.dsp.window.move({ workspace = i })))
+    hl.bind(mod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
+    hl.bind(mod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
 end
 
 -- Super+Tab: Aufgabenansicht wie unter Windows (Anzeige: ~/.config/quickshell/TaskView.qml)
 hl.bind(mod .. " + Tab",           hl.dsp.global("quickshell:taskviewToggle"))
-hl.bind(mod .. " + SHIFT + Tab",   phantom_or("noop", hl.dsp.focus({ workspace = "e-1" })))
-hl.bind(mod .. " + mouse_down",    phantom_or("noop", hl.dsp.focus({ workspace = "e+1" })))
-hl.bind(mod .. " + mouse_up",      phantom_or("noop", hl.dsp.focus({ workspace = "e-1" })))
+hl.bind(mod .. " + SHIFT + Tab",   hl.dsp.focus({ workspace = "e-1" }))
+hl.bind(mod .. " + mouse_down",    hl.dsp.focus({ workspace = "e+1" }))
+hl.bind(mod .. " + mouse_up",      hl.dsp.focus({ workspace = "e-1" }))
 
 golden = {}
 
@@ -537,10 +512,7 @@ function golden.toggle_window_mode()
     write_free_mode(golden.free_mode)
 end
 
--- auf der Phantom-Fläche nichts tun: dort schwebt alles, und „geordnet“ würde Fenster der Fläche einreihen
-hl.bind(mod .. " + O", function()
-    if not phantom_open() then golden.toggle_window_mode() end
-end)
+hl.bind(mod .. " + O", golden.toggle_window_mode)
 
 -- beim Start / Neuladen der Konfiguration: gespeicherten Modus übernehmen (Fenster schweben dann schon);
 -- fehlt die Datei, anlegen – Quickshell kann nur eine vorhandene Datei beobachten
@@ -618,56 +590,6 @@ do
 end
 
 hl.bind(mod .. " + G", golden.toggle_wobbly)
-
--- Phantom (SUPER+P): unendliche Arbeitsfläche statt Workspaces – Plugin Phantomat (github.com/kaolti/phantomat).
---   SUPER+P        erster Druck: alle Fenster kommen auf eine gemeinsame Fläche und es wird rausgezoomt
---                  (tippen = Fenster suchen, Enter = hin, Esc = zurück); danach: rauszoomen ↔ zurück auf 100 %
---   SUPER+CTRL+P   Phantom ganz aus → Fenster zurück auf ihre Workspaces (gekachelt; die Reihenfolge kann sich ändern)
---   Auf der Fläche: Mittelklick ziehen = verschieben, Strg + Mausrad = zoomen, SUPER+Pfeile = Fenster in der Richtung.
---   Einstellungen: ~/.config/hypr/phantomat.lua · Bauen nach jedem Hyprland-Update: scripts/phantomat.sh build
---   Ein- und Ausschalten läuft über scripts/phantomat.sh an|aus: HyprWindowShade (Fenster-Shader) hängt an derselben
---   Zeichenfunktion wie Phantomat und wird solange entladen – auf der Fläche also kein Goldstaub/Abdunkeln.
-local PHANTOM_SO = os.getenv("HOME") .. "/.local/share/hyprland/plugins/phantomat.so"
-
-local function phantom_loaded()
-    for _, p in ipairs(hl.get_loaded_plugins()) do
-        if p.name == "spatialoverview" then return true end
-    end
-    return false
-end
-
-function golden.phantom()
-    if not phantom_loaded() then
-        hl.notification.create({ text = "Phantom: Plugin nicht geladen – ~/.config/hypr/scripts/phantomat.sh build ausführen", timeout = 8000 })
-        return
-    end
-    if phantom_open() then
-        phantom_dispatch("overview", "toggle all")      -- rauszoomen ↔ zurück
-    else
-        hl.exec_cmd(scripts .. "/phantomat.sh an")       -- Shader-Plugin weg, dann Fläche öffnen
-    end
-end
-
-function golden.phantom_off()
-    if phantom_open() then hl.exec_cmd(scripts .. "/phantomat.sh aus") end
-end
-
-do
-    local f = io.open(PHANTOM_SO, "r")
-    if f then
-        f:close()
-        hl.plugin.load(PHANTOM_SO)
-    end
-end
--- Einstellungen (greifen erst, wenn das Plugin geladen ist – Hyprland liest die Konfiguration danach nochmal);
--- pcall, damit ein Fehler darin nicht die Tastenkürzel weiter unten abbricht
-do
-    local ok, err = pcall(dofile, os.getenv("HOME") .. "/.config/hypr/phantomat.lua")
-    if not ok then hl.notification.create({ text = "Phantom: Fehler in phantomat.lua – " .. tostring(err), timeout = 10000 }) end
-end
-
-hl.bind(mod .. " + P",        golden.phantom)
-hl.bind(mod .. " + CTRL + P", golden.phantom_off)
 
 -- Alt+Tab: Fensterwechsler (Anzeige: Aufgabenansicht mit Live-Vorschau, ~/.config/quickshell/TaskView.qml)
 --   Alt halten + Tab → weiter, Shift+Tab → zurück, Alt loslassen → wechseln, Alt+Esc → abbrechen

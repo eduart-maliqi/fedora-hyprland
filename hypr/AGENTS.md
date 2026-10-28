@@ -37,7 +37,7 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 | Datei | Lesen, wenn es um … geht |
 |---|---|
 | `docs/hyprland.md` | `hyprland.lua`: Aufbau, Monitore, Autostart, Maus/Touchpad, Lua-Syntax & `hyprctl`, `golden.*`-Funktionen, Fenstermodus (Super+O), Verstecken, Fenster- & Layer-Regeln, D-Bus-Umgebung |
-| `docs/plugins.md` | Wackelfenster (`wobbly`, eigenes C++), Phantom (Phantomat, Super+P), HyprWindowShade + `shaders/`, Neubauen nach Hyprland-Updates |
+| `docs/plugins.md` | Wackelfenster (`wobbly`, eigenes C++), HyprWindowShade + `shaders/`, Neubauen nach Hyprland-Updates |
 | `docs/quickshell.md` | QML-Grundlagen & -Fallstricke, Fenster/Ebenen/Namespaces, `Ui.qml`, Leiste, Kontrollzentrum, Aufgabenansicht/Alt+Tab, Super+I-Übersicht, IPC-Befehle |
 | `docs/musik.md` | Musik-Panel, Spotify Web API, Songtexte (`lyrics.py`: lrclib/NetEase/KI), yt-dlp |
 | `docs/wallpaper.md` | Wallpaper-Bilder, **Galerie (Super+W)**, **Farbthemen** (`thema.sh`, `themen/`), Masken, lebendiges Wallpaper (Shader) |
@@ -81,8 +81,6 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 ├── hyprlock.conf          ← Sperrbildschirm (Farben per `source` aus themen/aktiv)
 ├── themen/                ← Farbthemen: golden/, glut/, kohle/, purpur/, lila/, mond/, silber/ + eigene; je **farben.json** (die eine Quelle)
 │                            + daraus erzeugt hyprlock.conf, mako, rofi.rasi, kitty.conf, hypr.lua; `aktiv` = Symlink aufs aktive Thema → docs/wallpaper.md
-├── phantomat.lua          ← Einstellungen fürs Plugin Phantomat (Super+P); `phantomat-tuning.lua` (entsteht beim
-│                            Live-Einstellen mit Strg+, in der Phantom-Ansicht) gewinnt darüber → docs/plugins.md
 ├── grub-ghost/            ← Bootmenü (GRUB) + Ladebildschirm (Plymouth) im Stil von Ghost of Tsushima:
 │                            Bild-/Schrift-Generatoren, Themes, installieren.sh, rueckgaengig.sh, Test-VM → docs/grub.md
 ├── plugins/wobbly/        ← eigenes Hyprland-Plugin „Wackelfenster“ (Super+G): main.cpp, build.sh, wobbly.so → docs/plugins.md
@@ -115,7 +113,6 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 │   ├── wallpaper.sh       ← Wallpaper wechseln (`next` oder Pfad, `weg <pfad>` = in den Papierkorb, `neu <bild> <thema>` = zuschneiden + ablegen,
 │   │                        `thema <bild> <thema>` = umbenennen) → Symlink + Quickshell-IPC + Verlauf + Farbthema aus dem Dateinamen
 │   ├── windowshade.sh     ← Plugin HyprWindowShade: `build`, `update`, `load` (Autostart, mit Versions-/Prüfsummen-Check), `unload`
-│   ├── phantomat.sh       ← Plugin Phantomat: `build`, `update`, `an`/`aus` (von Super+P / Super+Strg+P, tauscht dabei
 │   │                        HyprWindowShade aus), `unload` (Notbremse) → docs/plugins.md
 │   └── wifi.sh            ← WLAN-Auswahl per rofi + nmcli (älter; im Kontrollzentrum gibt es jetzt eine eigene Liste)
 └── wallpapers/            ← <thema>-<name>.jpg (golden-, glut-, kohle-, mond-, purpur-, silber-; Name vor dem „-“ = Farbthema), `current` = Symlink aufs aktive Bild,
@@ -171,12 +168,9 @@ Weitere Konfigurationen im selben Stil:
 ~/.config/kitty/kitty.conf   ← Terminal (Deckkraft 0.74; Grundfarben include themen/aktiv/kitty.conf)
 ~/.config/kitty/smart_paste.py ← Strg+V: Text → kitty fügt ein; Bild → geht ans Programm (z. B. Claude Code)
 ~/.cache/golden-backups/     ← Sicherungen (tar.gz) vor größeren Änderungen
-~/.local/opt/phantomat/      ← Quelltext Phantomat (git, github.com/kaolti/phantomat), gebaut nach
-                               ~/.local/share/hyprland/plugins/phantomat.so (intern heisst das Plugin „spatialoverview“)
 ~/.local/opt/agent-control/  ← agentControl (git): Claude-Code-Agenten im Raster, CLI `ac` → docs/system.md
 ~/.local/opt/hypr-computer/ ← MCP-Server hypr-computer (git, venv): Claude-Agenten mit eigenem Desktop, Zuschauer auf Workspace 4–0 → docs/system.md
 ~/.local/opt/omdrop-plugin/   ← AirDrop-CLI `omdrop` (git), ~/.local/opt/omdrop-owl/ ← Funk-Teil (git, gebaut als RPM → /usr/lib/omdrop) → docs/system.md
-~/.local/state/spatial-overview/canvas-memory.tsv ← Phantom merkt sich Fensterplätze + Kamera (über Neustarts)
 ~/.local/state/8155/  ← gespeicherter Zustand: nachtmodus.json (an/aus + Wärme), fenstermodus.json ({"free": true|false}),
                                wallpaper.json ({"animated": true|false}, „an“ erst nach 60 s Laufzeit gespeichert),
                                wallpaper-verlauf (Pfade, zuletzt genutztes oben – für die Galerie, schreibt wallpaper.sh),
@@ -217,8 +211,6 @@ wer ein Kürzel neu anlegt, ändert oder entfernt, muss es **auch dort** nachtra
 | **Super+W** | **Wallpaper-Galerie** (Waben, zuletzt genutzt zuerst; Pfeile/Maus wählen, Enter/Klick übernehmen, **Strg+Entf löscht** (Papierkorb), Esc zu) – das **Farbthema wechselt mit**. Wabe **„seide“** = bewegtes Wallpaper (Shader), Enter → Farbe wählen |
 | **Super+Shift+W** | **lebendiges Wallpaper** an/aus (Wolken ziehen, Gras/Bäume im Wind, Wasser glitzert) |
 | **Super+G** | **Wackelfenster** an/aus (Fenster wackeln beim Verschieben wie Wackelpudding, Plugin `wobbly`) |
-| **Super+P** | **Phantom** (Plugin Phantomat): erster Druck = alle Fenster auf eine unendliche Fläche + rauszoomen (tippen = Fenster suchen, Enter = hin, Esc = zurück); danach rauszoomen ↔ 100 %. Siehe docs/plugins.md |
-| **Super+Strg+P** | **Phantom aus** → Fenster zurück auf ihre Workspaces (gekachelt) |
 | Super+M | Musik-Panel auf dem **Bildschirm unter der Maus** über die Fenster holen / zurück auf den Desktop; liegt es auf einem anderen Bildschirm oben → wechselt dorthin; liegt es dort schon frei sichtbar: ausblenden. Bind ist eine Lua-Funktion (`hl.get_monitor_at_cursor()` → `qs ipc call music toggleOn <name>`) |
 | **Super+F7** / Anzeige-Taste | **Präsentation**: externe Bildschirme spiegeln ↔ erweitern (wie F7 bei Windows, `scripts/praesentation.sh`) |
 | **Strg+1 / Strg+2** | Bildschirm unter der Maus **reinzoomen / rauszoomen** (0,5er-Schritte, 1×–8×; `cursor:zoom_factor`). Überdeckt Strg+1/2 in Apps (z. B. Browser-Tabs) |
@@ -243,8 +235,8 @@ wer ein Kürzel neu anlegt, ändert oder entfernt, muss es **auch dort** nachtra
 | Super+Shift+P | pseudo-tiling (bis 2026-10-08 Super+P) |
 | Super+J | Teilung umschalten |
 | **Super+O** | **Fenstermodus** umschalten: geordnet (Tiling) ↔ frei (alle Fenster schweben, wie bei Windows) |
-| Super+Pfeile | Fokus bewegen (auf der Phantom-Fläche: nächstes Fenster in der Richtung, Kamera fährt mit) |
-| Super+Shift+Pfeile | Fenster verschieben (auf der Phantom-Fläche: einen Rasterschritt, 80 px) |
+| Super+Pfeile | Fokus bewegen |
+| Super+Shift+Pfeile | Fenster verschieben |
 | Super+Strg+Pfeile | Größe ändern (wiederholend) |
 | Super+linke Maus ziehen | Fenster verschieben |
 | Super+rechte Maus ziehen | Größe ändern |
@@ -254,7 +246,7 @@ wer ein Kürzel neu anlegt, ändert oder entfernt, muss es **auch dort** nachtra
 
 | Kürzel | Aktion |
 |---|---|
-| Super+1…0 | zu Workspace 1–10 (wie alle Workspace-Tasten und Super+V/J/O/Shift+P: auf der Phantom-Fläche **ohne Wirkung**) |
+| Super+1…0 | zu Workspace 1–10  |
 | Super+Shift+1…0 | Fenster auf Workspace 1–10 schieben |
 | **Super+Tab** | **Aufgabenansicht** (alle Fenster mit Live-Vorschau, `TaskView.qml`) |
 | Super+Shift+Tab | vorheriger belegter Workspace |
@@ -282,8 +274,8 @@ Medien vor/zurück/Play-Pause. Alle funktionieren auch bei gesperrtem Bildschirm
   `scripts/thema-bauen.py` (nicht von Hand ändern). → docs/wallpaper.md
 - **Neues Tastenkürzel** → auch in `KeysHelp.qml` (Eigenschaft `columns`) eintragen, die Super+I-Liste ist von Hand gepflegt.
 - **Neues Quickshell-Panel mit Glas-Look** → Namespace in die Layer-Regel `^golden-(…)$` in `hyprland.lua`, sonst kein Blur.
-- **Plugins** (wobbly, Phantomat, HyprWindowShade) nach **jedem Hyprland-Update neu bauen**; eine geladene `.so` nie direkt
-  überschreiben (Absturz). HyprWindowShade und Phantomat vertragen sich nicht – `phantomat.sh an|aus` tauscht sie aus.
+- **Plugins** (wobbly, HyprWindowShade) nach **jedem Hyprland-Update neu bauen**; eine geladene `.so` nie direkt
+  überschreiben (Absturz). 
 - **Shader/QML-Effekte nie mit `grabToImage` auf der echten GPU testen** (GPU-Hang am 2026-10-01 → Hyprland weg) – nur mit
   Software-Rendering. Plugins nur im verschachtelten Test-Hyprland ausprobieren. → docs/testen.md
 - **Nie `pkill -f "<muster>"`**, wenn das Muster in der eigenen Befehlszeile steht (beendet die eigene Shell).
