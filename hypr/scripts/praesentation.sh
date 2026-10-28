@@ -2,6 +2,7 @@
 # Präsentationsmodus: externe Bildschirme spiegeln/erweitern (wie F7 / Win+P) und zoomen.
 #   praesentation.sh toggle|spiegeln|erweitern
 #   praesentation.sh zoom in|out|reset
+#   praesentation.sh zeiger          (grosser Mauszeiger an/aus)
 set -u
 laptop=eDP-1
 
@@ -29,10 +30,18 @@ zoom() {
     hyprctl eval "hl.config({ cursor = { zoom_factor = $neu } })" >/dev/null
 }
 
+# Marker statt Abfrage: hyprctl kennt die aktuelle Zeigergrösse nicht
+zeiger() {
+    local marker="${XDG_RUNTIME_DIR:-/tmp}/grosser-zeiger"
+    if [ -e "$marker" ]; then rm "$marker"; hyprctl setcursor WhiteSur-cursors 24 >/dev/null
+    else touch "$marker"; hyprctl setcursor WhiteSur-cursors 72 >/dev/null; fi
+}
+
 case "${1:-toggle}" in
     spiegeln)  spiegeln ;;
     erweitern) erweitern ;;
     toggle)    if gespiegelt; then erweitern; else spiegeln; fi ;;
     zoom)      zoom "${2:-}" ;;
-    *) echo "Aufruf: $0 toggle|spiegeln|erweitern|zoom in|out|reset" >&2; exit 1 ;;
+    zeiger)    zeiger ;;
+    *) echo "Aufruf: $0 toggle|spiegeln|erweitern|zoom in|out|reset|zeiger" >&2; exit 1 ;;
 esac

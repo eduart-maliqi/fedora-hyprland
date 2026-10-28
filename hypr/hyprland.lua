@@ -265,6 +265,7 @@ hl.bind(mod .. " + F7",           hl.dsp.exec_cmd(scripts .. "/praesentation.sh 
 hl.bind("XF86Display",            hl.dsp.exec_cmd(scripts .. "/praesentation.sh toggle"))
 hl.bind("CTRL + 1",               hl.dsp.exec_cmd(scripts .. "/praesentation.sh zoom in"))  -- Bildschirm unter der Maus reinzoomen
 hl.bind("CTRL + 2",               hl.dsp.exec_cmd(scripts .. "/praesentation.sh zoom out"))
+hl.bind(mod .. " + F8",           hl.dsp.exec_cmd(scripts .. "/praesentation.sh zeiger"))   -- grosser Mauszeiger an/aus
 
 -- 8155 Shell (Quickshell IPC)
 hl.bind(mod .. " + W",           hl.dsp.global("quickshell:galleryToggle"))   -- Wallpaper-Galerie (WallpaperGallery.qml)
