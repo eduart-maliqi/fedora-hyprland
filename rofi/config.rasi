@@ -11,7 +11,7 @@ configuration {
     font:                "JetBrainsMono Nerd Font 10.5";
 }
 
-// Farben (accent, accent-soft, cream, muted, faint, ink, hairline, panel) aus dem aktiven Farbthema,
+// Farben (accent, accent-soft, cream, muted, faint, ink, on-accent, hairline, panel) aus dem aktiven Farbthema,
 // umgeschaltet von ~/.config/hypr/scripts/thema.sh
 @import "~/.config/hypr/themen/aktiv/rofi.rasi"
 
@@ -50,6 +50,8 @@ prompt {
 }
 
 entry {
+    // ohne eigene Farbe gilt normal-foreground aus rofis Standardthema (dunkel, auf Glas unsichtbar)
+    text-color:        @cream;
     placeholder:       "suchen …";
     placeholder-color: @faint;
     cursor-color:      @accent-soft;
@@ -86,7 +88,7 @@ element normal.normal, element alternate.normal, element normal.active, element 
 
 element selected.normal, element selected.active {
     background-color: @accent;
-    text-color:       @ink;
+    text-color:       @on-accent;
 }
 
 element-icon {

@@ -125,7 +125,7 @@ Gleicher Shader wie der Hintergrund des Songtext-Bildschirms (`quickshell/shader
 onAccentMuted, red` (#rrggbb), `base`/`hover` (Glas, 3 Zahlen 0–1), `hair` (4 Zahlen), optional `clockDate`, dazu für die Programme
 `panel` (mako/rofi), `term`/`termInk`/`termTab` (kitty), `rofiHair` (#rrggbbaa), `lockBrightness` (hyprlock).
 `scripts/thema-bauen.py bauen <name>` erzeugt daraus `hyprlock.conf`, `mako`, `rofi.rasi`, `kitty.conf`, `hypr.lua` (**nicht von Hand
-ändern**, werden überschrieben); `speichern <name>` (JSON von stdin), `vorschlag <bild>`, `loeschen <name>`, `liste`, `--test`
+ändern**, werden überschrieben; `on-accent` in `rofi.rasi` = `ink` oder `cream`, je nachdem, was auf `accent` besser lesbar ist); `speichern <name>` (JSON von stdin), `vorschlag <bild>`, `loeschen <name>`, `liste`, `--test`
 (Selbsttest: erzeugte Dateien = vorhandene). `Theme.qml` liest alle per `liste` (golden fest als Rückfall bis dahin),
 `hyprland.lua` lädt `themen/<name>/hypr.lua` in `golden.apply_theme`, `seide-standbild.py` liest `farben.json`.
 Bearbeiten am einfachsten in der App „Wallpaper“ (oben).

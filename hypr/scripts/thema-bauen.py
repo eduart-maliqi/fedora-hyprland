@@ -33,6 +33,16 @@ def pruefen(name, f):
         raise SystemExit("lockBrightness: Zahl 0…1 erwartet")
 
 
+def auf_akzent(f):
+    # ink passt nur auf helle Akzente, auf kräftigem Lila ist es kaum lesbar → besserer WCAG-Kontrast gewinnt
+    def hell(c):
+        r, g, b = (int(c[i:i + 2], 16) / 255 for i in (1, 3, 5))
+        r, g, b = (x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in (r, g, b))
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    a = hell(f["accent"])
+    return max((f["ink"], f["cream"]), key=lambda c: (max(hell(c), a) + 0.05) / (min(hell(c), a) + 0.05))
+
+
 def dateien(name, f):
     h = lambda k: f[k][1:]
     return {
@@ -76,6 +86,7 @@ progress-color=over {f['accent']}44
     muted:       {f['muted']};
     faint:       {f['faint']};
     ink:         {f['ink']};
+    on-accent:   {auf_akzent(f)};
     hairline:    {f['rofiHair']};
     panel:       {f['panel']}b8;
 }}
@@ -142,6 +153,8 @@ def selbsttest():
             for datei in ("hyprlock.conf", "mako", "rofi.rasi", "kitty.conf", "hypr.lua"):
                 with open(f"{tmp}/{name}/{datei}") as a, open(f"{DIR}/{name}/{datei}") as b:
                     assert a.read() == b.read(), f"{name}/{datei} weicht ab"
+    assert auf_akzent({"accent": "#a100ff", "ink": "#100820", "cream": "#ece6f5"}) == "#ece6f5", "lila: cream erwartet"
+    assert auf_akzent({"accent": "#e3a142", "ink": "#12181e", "cream": "#ede6d6"}) == "#12181e", "golden: ink erwartet"
     for falsch in ("Gross", "a", "x;rm", "../x"):
         try:
             pruefen(falsch, {})

@@ -6,6 +6,7 @@
     muted:       #b5a3b6;
     faint:       #7c6b80;
     ink:         #12071a;
+    on-accent:   #12071a;
     hairline:    #ffe6ff17;
     panel:       #170a20b8;
 }
