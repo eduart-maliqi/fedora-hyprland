@@ -242,6 +242,10 @@ hl.gesture({
     action    = "workspace",
 })
 
+-- 3 Finger hoch/runter → Aufgabenansicht öffnen/schliessen (runter wirkt wie Esc)
+hl.gesture({ fingers = 3, direction = "up",   action = function() hl.dispatch(hl.dsp.global("quickshell:taskviewToggle")) end })
+hl.gesture({ fingers = 3, direction = "down", action = function() hl.exec_cmd("qs ipc call taskview close") end })
+
 ----------------------
 ---- TASTENKÜRZEL ----
 ----------------------
@@ -403,10 +407,6 @@ end
 hl.bind(mod .. " + S",       golden.toggle_hidden)
 hl.bind(mod .. " + H",       hl.dsp.window.move({ workspace = "special:" .. HIDDEN, follow = false }))
 hl.bind(mod .. " + ALT + S", hl.dsp.window.move({ workspace = "special:" .. HIDDEN, follow = false }))
-
--- steht hier statt bei der 4-Finger-Geste, weil golden.toggle_hidden erst oben definiert wird
-hl.gesture({ fingers = 3, direction = "up",   action = function() hl.dispatch(hl.dsp.global("quickshell:taskviewToggle")) end })
-hl.gesture({ fingers = 3, direction = "down", action = golden.toggle_hidden })
 
 -- Dropdown-Terminal (SUPER+SHIFT+Return): kitty mit Klasse „dropterm“ liegt auf dem Special-Workspace „dropterm“
 -- (Fensterregel unten) und wird nur ein-/ausgeblendet – Shell und Verlauf bleiben erhalten.
