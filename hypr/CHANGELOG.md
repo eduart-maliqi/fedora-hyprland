@@ -3,6 +3,16 @@
 Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änderung wichtig ist (z. B. Fehlersuche).
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
+- **2026-11-11** – Workspace-Wischgeste von 3 auf 4 Finger (`hyprland.lua`, `AGENTS.md`) – Wunsch des Benutzers.
+- **2026-11-09** – Diktieren per Super+T (`scripts/diktat.py`, `hyprland.lua`, `KeysHelp.qml`, `docs/system.md`) – Wunsch des Benutzers; nutzt Whisper-Aufruf und Key aus `lyrics.py`.
+- **2026-11-09** – `earlyoom` statt `systemd-oomd` (`/etc/default/earlyoom`, `docs/system.md`) – oomd beendet ganze cgroups, Hyprland + kitty liegen aber alle in `session-1.scope`.
+- **2026-11-09** – Backup auf Google Drive vorbereitet: `restic` + `rclone`, Einstellungen in `~/.config/restic/` (`docs/system.md`) – vor dem Fedora-Upgrade; erster Lauf abgebrochen, zu langsames Netz, noch **kein** vollständiges Backup.
+- **2026-11-09** – Bluetooth: Xbox-Controller dauerhaft gesperrt (`bluetoothctl block`, `docs/system.md`) – Wunsch des Benutzers, soll sich nie verbinden.
+- **2026-11-09** – rofi: Suchtext in `@cream`, markierter Eintrag in neuem `@on-accent` (`rofi/config.rasi`, `thema-bauen.py`, `themen/*/rofi.rasi`) – beides war auf Lila kaum lesbar.
+- **2026-10-30** – Super+Tab gruppiert die Fenster nach Desktop mit Kopfzeile + Linie (`TaskView.qml`, `docs/quickshell.md`) – Wunsch des Benutzers; Alt+Tab bleibt „zuletzt benutzt“.
+- **2026-10-30** – Leiste zeigt winzig die Nummer des aktiven Desktops links vom Kontrollzentrum (`Bar.qml`, `docs/quickshell.md`) – Wunsch des Benutzers.
+- **2026-10-29** – WhatsApp als Brave-App-Fenster mit eigenem Profil (`whatsapp.desktop`, `docs/system.md`) – Wunsch des Benutzers, gleiche Bauart wie Outlook.
+- **2026-10-29** – hypr-computer darf auf deinem echten Desktop klicken/tippen (`HYPR_COMPUTER_ALLOW_HOST_INPUT=1` im MCP-Eintrag, `docs/system.md`) – Wunsch des Benutzers, geht so schneller.
 - **2026-10-28** – AirDrop (omdrop) entfernt, LocalSend (Flatpak) statt dessen – AirDrop trennte das WLAN; Leisten-Kapsel startet jetzt LocalSend.
 - **2026-10-28** – Super+Z: Ring um den Mauszeiger (`PointerRing.qml`, `zeiger-position.py`) statt grossem Zeiger – `hyprctl setcursor` wirkte nicht. Docker-Build-Cache geleert (10 GB).
 - **2026-10-28** – Snapper (Schnappschüsse root + home, vor/nach jedem dnf-Update) und tägliche Update-Meldung `updates-pruefen.sh` – Rückweg bei kaputten Updates; Energie macht schon tuned-ppd.

@@ -12,6 +12,7 @@ Plugins: `docs/plugins.md` · Songtexte/yt-dlp: `docs/musik.md` · GRUB-Bootmen�
 | kitty | Terminal, `smart_paste.py` für Strg+V; `kitty help` zeigt die Kürzel (`help.sh`, Funktion in `~/.bashrc.d/kitty.sh`); Grundfarben/Auswahl/Cursor/Tabs per `include` aus `themen/aktiv/kitty.conf` (`thema.sh` → `pkill -USR1 -x kitty` lädt neu), ANSI-Farben fest in kitty.conf |
 | hyprshot | Screenshots → `~/bildschirmfotos` |
 | wf-recorder | Bildschirmaufnahme (Strg+Druck, `scripts/aufnahme.sh`: Bereich wählen, erneut drücken = Ende) → `~/videos/bildschirmaufzeichnungen` |
+| diktat.py | Diktieren (Super+T: `pw-record` → OpenAI `whisper-1`, Key und Aufruf aus `lyrics.py` → `wtype`). Aufnahme nur in `$XDG_RUNTIME_DIR`, danach gelöscht, stoppt spätestens nach 10 Min. Getippt wird ins **beim Fertigwerden** aktive Fenster; klappt `wtype` nicht, liegt der Text in der Zwischenablage. Selbsttest: `diktat.py --test` |
 | cliphist | Zwischenablage-Verlauf (Text + Bilder) |
 | blueman-applet | Bluetooth-Agent (für Kopplungs-Anfragen) |
 | hyprpolkitagent | Passwort-Dialoge (auch für `pkexec`) |
@@ -69,6 +70,10 @@ Die Hardware-Uhr (RTC) läuft wegen Windows in **Ortszeit** (`timedatectl`: „R
 
 Geschäfts-Mail (Microsoft 365; Adresse steht nicht hier, weil die Doku öffentlich im Git liegt). Outlook im Web als eigenes Brave-App-Fenster (`--app`) mit **eigenem Profil** `~/.local/share/outlook-arbeit` (Anmeldung kollidiert nicht mit anderen Microsoft-Konten im normalen Brave, bleibt gespeichert). Desktop-Eintrag `~/.local/share/applications/outlook-arbeit.desktop` (Name „Outlook“, Symbol `ms-outlook`), Fensterklasse `brave-outlook.office.com__mail_-Default` = `StartupWMClass` → Taskleiste findet das Symbol. `--class` wirkt unter Wayland nicht. Benachrichtigungen nur, solange das Fenster offen ist. Im Exec muss die URL in Anführungszeichen stehen (`?` ist reserviert).
 
+## WhatsApp
+
+WhatsApp Web als eigenes Brave-App-Fenster (`--app=https://web.whatsapp.com/`) mit **eigenem Profil** `~/.local/share/whatsapp` (Anmeldung per QR-Code am Handy, bleibt gespeichert). Desktop-Eintrag `~/.local/share/applications/whatsapp.desktop` (Symbol `whatsapp` aus WhiteSur), Fensterklasse `brave-web.whatsapp.com__-Default` = `StartupWMClass`. Benachrichtigungen nur, solange das Fenster offen ist. Kein Flatpak/Native-Client: Meta bietet für Linux keinen.
+
 ## Clawd on Desk 1.2.0
 
 Desktop-Pet, das Claude-Code-Sessions anzeigt ([GitHub](https://github.com/rullerzhou-afk/clawd-on-desk)). Entpacktes AppImage in `~/.local/opt/clawd-on-desk`, Starter `~/.local/bin/clawd-on-desk` (`--no-sandbox`; **kein Autostart mehr**, nur per Hand/rofi starten), Desktop-Eintrag `~/.local/share/applications/clawd-on-desk.desktop`. Startet sich selbst unter XWayland neu (sonst nicht ziehbar). Trägt beim Start seine Hooks in `~/.claude/settings.json` ein (Zustands-Server `127.0.0.1:23333`) – **am 2026-10-13 alle 15 Hooks entfernt**
@@ -85,7 +90,7 @@ Die Fensterregel `clawd-on-desk-pet` und `Ui.skipWindow()` sind noch da, tun abe
 
 [github.com/zinoos/hypr-computer](https://github.com/zinoos/hypr-computer) (gleicher Kollege, MIT). MCP-Server: Claude kann Screenshots, OCR, Maus/Tastatur, Fenster, Barrierefreiheits-Baum nutzen. Quelltext `~/.local/opt/hypr-computer` (git), venv `.venv` (mit System-Paketen: PyGObject, evdev, Pillow), eingetragen per `claude mcp add --scope user hypr-computer` (steht in `~/.claude.json`). Pakete dafür: `uv tesseract wtype python3-evdev` (+ schon da: grim, wl-clipboard, at-spi2-core).
 - **Jeder Agent bekommt einen eigenen verschachtelten Hyprland** (headless, eigene Konfiguration aus `agentdesk.py`, **nicht** unsere hyprland.lua) mit eigenem Cursor/Fokus/Zwischenablage. Ein Zuschauer-Fenster (Klasse `dev.hypr_computer.viewer`, nur Anzeige) kommt auf den ersten freien **Workspace 4–9/0** → Super+4 … zeigt den Agenten. Fenster zu = Agenten-Desktop beendet.
-- Dein echter Desktop: nur lesen (`use_host`); Eingaben dort sind aus (`HYPR_COMPUTER_ALLOW_HOST_INPUT` nicht gesetzt, keine uinput-Rechte).
+- Dein echter Desktop (`use_host`): Maus/Tastatur gehen dort seit 2026-10-29 auch (`HYPR_COMPUTER_ALLOW_HOST_INPUT=1` im `env` des MCP-Eintrags in `~/.claude.json`; `/dev/uinput` hat per ACL `user:edu:rw`). Bei gesperrtem Bildschirm verweigert der Server Eingaben. Wieder aus: `claude mcp remove hypr-computer -s user` und ohne `-e` neu anlegen.
 - `contrib/agent-places.lua` **nicht** eingebunden (gehört zu seinem `CanvasTiling`); ohne sie landet der Zuschauer einfach auf Workspace N.
 - Lokaler Branch `smaller-after-shots` (Benutzer ist Collaborator): `screenshot_after` liefert nur 900 px lange Kante (`HYPR_COMPUTER_AFTER_EDGE`) → ~56 % weniger Bild-Tokens; Anweisung nennt a11y/`wait(until_text)` zuerst. `git pull` auf master geht weiter.
 - Test: `OUT=<ordner> .venv/bin/python tests/agent_live.py` (bricht ab, wenn in der Zwischenablage ein Bild liegt – Fehler im Testskript).
@@ -132,6 +137,20 @@ Dateikonflikten der i686-Pakete mit den alten x86_64-Einträgen. Gelöst mit
 `/var/lib/rpmdb-sicherung-20261008-*.tar.gz` (kann weg, wenn alles läuft). Prüfen: `dnf check`, Duplikate:
 `rpm -qa --qf '%{NAME}.%{ARCH}\n' | sort | uniq -d`.
 
+
+## Speicher voll: earlyoom
+
+Beendet bei fast vollem RAM + Swap das einzelne Programm mit dem höchsten Verbrauch. Einstellungen in `/etc/default/earlyoom` (`--avoid`: Hyprland, qs, hyprlock, dnf, Systemdienste …; Regex **ohne Leerzeichen und Anführungszeichen**, weil systemd `$EARLYOOM_ARGS` an Leerzeichen trennt). **`systemd-oomd` nicht einschalten:** Es beendet ganze cgroups, und ohne uwsm liegen Hyprland, Quickshell und kitty zusammen in `session-1.scope` → ganze Sitzung weg. Eingriffe nachlesen: `journalctl -u earlyoom`.
+
+## Backup (restic → Google Drive)
+
+Repo `rclone:gdrive:laptop-backup`, Passwort `~/.config/restic/passwort`, Ausnahmen `~/.config/restic/ausnahmen` (Caches, Steam, Flatpak, Arbeitsordner), Google-Zugang `~/.config/rclone/rclone.conf` (Bereich `drive.file`) – alle drei nicht im Git. **Stand 2026-11-09: noch kein vollständiger Snapshot.** Starten:
+`RESTIC_REPOSITORY=rclone:gdrive:laptop-backup RESTIC_PASSWORD_FILE=~/.config/restic/passwort systemd-inhibit --what=sleep:idle:handle-lid-switch restic backup ~ --exclude-file ~/.config/restic/ausnahmen --one-file-system`
+Die geteilte rclone-App-Kennung wird von Google gedrosselt (403 Quota) → falls zu langsam, eigene OAuth-Client-ID. Nach Standby kann die Uhr 1 h falsch gehen (RTC in Ortszeit), dann hält rclone ein abgelaufenes Token für gültig (`authError`), bis die Stunde um ist.
+
+## Bluetooth: gesperrte Geräte
+
+Der Xbox-Controller ist per `bluetoothctl block <MAC>` gesperrt (bleibt über Neustarts) und kann sich nicht verbinden. Wieder erlauben: `bluetoothctl unblock <MAC>`. Neue Controller müssen erst gekoppelt werden und sind nicht automatisch gesperrt.
 
 ## iPhone spiegeln & bedienen (UxPlay + Bluetooth-HID)
 

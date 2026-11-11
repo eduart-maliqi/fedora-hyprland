@@ -90,7 +90,8 @@ Dazu die Funktion `Ui.skipWindow(t)`: `true` für Fenster, die Taskleiste, Alt+T
     versteckte ganz rechts und noch blasser; zwischen Workspaces ein kleiner Stern
   - keine Fenster offen → ein leuchtender Stern in der Mitte
   - Mausrad über der Leiste → Workspaces wechseln
-- **Rechts:** Kapsel mit WLAN-/Bluetooth-/Lautstärke-Symbol + 󰅀 → öffnet das Kontrollzentrum. Zusätzlich grünes Blatt,
+- **Rechts:** ganz links in der rechten Gruppe steht winzig (10 px) die Nummer des aktiven Desktops dieses Bildschirms.
+  Dann Kapsel mit WLAN-/Bluetooth-/Lautstärke-Symbol + 󰅀 → öffnet das Kontrollzentrum. Zusätzlich grünes Blatt,
   solange Stromsparen an ist, Fenster-Symbol 󰖲 im freien Fenstermodus und Mond, solange der Nachtmodus an ist.
   **LocalSend-Kapsel 󰀃** (zwischen Kontrollzentrum und Akku): Klick startet LocalSend. Akku-Kapsel (Klick → Kontrollzentrum). Uhr-Kapsel (Klick → Desktop-Uhr an/aus).
   Bluetooth-Symbol grün = Gerät verbunden.
@@ -141,6 +142,9 @@ Vollbild-Overlay mit abgedunkeltem, geblurrtem Hintergrund. Alle Fenster (auch v
 **Live-Vorschau** (`ScreencopyView`), Symbol, Titel und Workspace, in „zuletzt benutzt“-Reihenfolge. Anordnung wie
 Windows 11: gleiche Höhe, Breite nach Fensterform, zeilenweise zentriert, Größe passt sich der Anzahl an.
 - **Super+Tab** (`quickshell:taskviewToggle`): bleibt offen, holt sich die Tastatur (`Exclusive`).
+  Fenster sind **nach Desktop gruppiert** (Kopfzeile „desktop N“ + feine Linie, versteckte als „versteckt“ zuletzt;
+  `layout.heads`), darin zuletzt benutzt zuerst; beim Öffnen ist das aktive Fenster markiert. Alt+Tab bleibt eine flache
+  „zuletzt benutzt“-Liste (Sortierung hängt an `altTab`).
   Klick/Enter = wechseln · ✕/Mittelklick/Entf = schließen · Pfeile/Tab = auswählen · Esc/Super+Tab/Klick daneben = zu.
 - **Alt+Tab** = Fensterwechsler in derselben Ansicht (`altTab = true`). Hyprland meldet Next/Prev/Commit/Cancel als
   globale Kürzel (`quickshell:switcher…`); Commit kommt beim Loslassen von Alt (Release-Bind mit `transparent = true`).

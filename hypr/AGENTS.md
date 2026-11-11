@@ -3,7 +3,7 @@
 Kern-Doku des Desktop-Setups (Hyprland + Quickshell + Hilfsprogramme). Diese Datei wird **immer** geladen und enthält
 nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/` und wird **nur bei Bedarf** gelesen.
 
-**Stand:** 2026-10-28
+**Stand:** 2026-11-11
 
 ---
 
@@ -89,6 +89,7 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 │   ├── aufnahme.sh        ← Bildschirmaufnahme an/aus (wf-recorder + slurp), Strg+Druck → docs/system.md
 │   ├── bt-pair.sh         ← Bluetooth-Gerät koppeln + vertrauen + verbinden (Arg: MAC)
 │   ├── clipboard.sh       ← Zwischenablage-Verlauf (cliphist + rofi)
+│   ├── diktat.py          ← Diktieren per Super+T (pw-record → Whisper → wtype), `--test` → docs/system.md
 │   ├── explorer-modus.py  ← Nautilus: Lesezeichen Windows/Linux je nach aktivem Tab (Dienst; `status`, `linux`, `windows`)
 │   ├── gnome-sperren.sh   ← unter GNOME nach der Autoanmeldung sofort sperren (Autostart `~/.config/autostart/8155-gnome-sperren.desktop`)
 │   ├── lyrics.py          ← Songtexte suchen (Cache → lrclib → NetEase → KI per YouTube-Audio + OpenAI Whisper):
@@ -202,6 +203,7 @@ wer ein Kürzel neu anlegt, ändert oder entfernt, muss es **auch dort** nachtra
 | Super+E | Dateimanager (nautilus) |
 | Super+B | Browser (brave-browser) |
 | Super+Shift+V | Zwischenablage-Verlauf (`scripts/clipboard.sh`): Auswahl wird kopiert **und** per Strg+V ins aktive Fenster eingefügt |
+| **Super+T** | **Diktieren** an/aus (`scripts/diktat.py`): sprechen, nochmal drücken → Text wird ins aktive Fenster getippt (OpenAI Whisper) → docs/system.md |
 | Super+Esc | Power-Menü (`scripts/powermenu.sh`) |
 | Super+L | Bildschirm sperren |
 | Super+N | alle Benachrichtigungen schließen |
@@ -247,10 +249,10 @@ wer ein Kürzel neu anlegt, ändert oder entfernt, muss es **auch dort** nachtra
 |---|---|
 | Super+1…0 | zu Workspace 1–10  |
 | Super+Shift+1…0 | Fenster auf Workspace 1–10 schieben |
-| **Super+Tab** | **Aufgabenansicht** (alle Fenster mit Live-Vorschau, `TaskView.qml`) |
+| **Super+Tab** | **Aufgabenansicht** (alle Fenster mit Live-Vorschau, nach Desktop gruppiert, `TaskView.qml`) |
 | Super+Shift+Tab | vorheriger belegter Workspace |
 | Super+Mausrad | Workspaces durchblättern |
-| 3 Finger wischen (horizontal) | Workspace wechseln |
+| 4 Finger wischen (horizontal) | Workspace wechseln |
 | Alt+Tab / Alt+Shift+Tab | Fensterwechsler vor/zurück (gleiche Ansicht wie Super+Tab, mit Live-Vorschau), Alt loslassen = wechseln, Alt+Esc = abbrechen |
 | Super+H / Super+Alt+S | aktives Fenster verstecken („minimieren“) |
 | Super+S | versteckte Fenster anzeigen / ausgewähltes zurückholen |

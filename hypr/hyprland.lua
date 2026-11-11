@@ -235,9 +235,9 @@ hl.device({
     sensitivity = -0.55,
 })
 
--- 3 Finger wischen → Workspace wechseln
+-- 4 Finger wischen → Workspace wechseln
 hl.gesture({
-    fingers   = 3,
+    fingers   = 4,
     direction = "horizontal",
     action    = "workspace",
 })
@@ -255,6 +255,7 @@ hl.bind(mod .. " + D",           hl.dsp.exec_cmd(menu))
 hl.bind(mod .. " + E",           hl.dsp.exec_cmd(fileManager))
 hl.bind(mod .. " + B",           hl.dsp.exec_cmd(browser))
 hl.bind(mod .. " + SHIFT + V",   hl.dsp.exec_cmd(scripts .. "/clipboard.sh"))
+hl.bind(mod .. " + T",           hl.dsp.exec_cmd(scripts .. "/diktat.py"))
 hl.bind(mod .. " + Escape",      hl.dsp.exec_cmd(scripts .. "/powermenu.sh"))
 hl.bind(mod .. " + L",           hl.dsp.exec_cmd("loginctl lock-session"))
 hl.bind(mod .. " + N",           hl.dsp.exec_cmd("makoctl dismiss --all"))
