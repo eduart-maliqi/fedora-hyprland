@@ -253,6 +253,8 @@ wer ein Kürzel neu anlegt, ändert oder entfernt, muss es **auch dort** nachtra
 | Super+Shift+Tab | vorheriger belegter Workspace |
 | Super+Mausrad | Workspaces durchblättern |
 | 4 Finger wischen (horizontal) | Workspace wechseln |
+| 3 Finger nach oben wischen | Aufgabenansicht (wie Super+Tab) |
+| 3 Finger nach unten wischen | versteckte Fenster zeigen / ausblenden (wie Super+S) |
 | Alt+Tab / Alt+Shift+Tab | Fensterwechsler vor/zurück (gleiche Ansicht wie Super+Tab, mit Live-Vorschau), Alt loslassen = wechseln, Alt+Esc = abbrechen |
 | Super+H / Super+Alt+S | aktives Fenster verstecken („minimieren“) |
 | Super+S | versteckte Fenster anzeigen / ausgewähltes zurückholen |

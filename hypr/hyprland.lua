@@ -404,6 +404,10 @@ hl.bind(mod .. " + S",       golden.toggle_hidden)
 hl.bind(mod .. " + H",       hl.dsp.window.move({ workspace = "special:" .. HIDDEN, follow = false }))
 hl.bind(mod .. " + ALT + S", hl.dsp.window.move({ workspace = "special:" .. HIDDEN, follow = false }))
 
+-- steht hier statt bei der 4-Finger-Geste, weil golden.toggle_hidden erst oben definiert wird
+hl.gesture({ fingers = 3, direction = "up",   action = function() hl.dispatch(hl.dsp.global("quickshell:taskviewToggle")) end })
+hl.gesture({ fingers = 3, direction = "down", action = golden.toggle_hidden })
+
 -- Dropdown-Terminal (SUPER+SHIFT+Return): kitty mit Klasse „dropterm“ liegt auf dem Special-Workspace „dropterm“
 -- (Fensterregel unten) und wird nur ein-/ausgeblendet – Shell und Verlauf bleiben erhalten.
 function golden.dropdown_terminal()

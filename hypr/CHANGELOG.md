@@ -3,6 +3,7 @@
 Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änderung wichtig ist (z. B. Fehlersuche).
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
+- **2026-11-11** – 3 Finger hoch = Aufgabenansicht, runter = versteckte Fenster (`hyprland.lua`, `AGENTS.md`) – Wunsch des Benutzers; `action` braucht eine Lua-Funktion, kein `hl.dsp.*`.
 - **2026-11-11** – Workspace-Wischgeste von 3 auf 4 Finger (`hyprland.lua`, `AGENTS.md`) – Wunsch des Benutzers.
 - **2026-11-09** – Diktieren per Super+T (`scripts/diktat.py`, `hyprland.lua`, `KeysHelp.qml`, `docs/system.md`) – Wunsch des Benutzers; nutzt Whisper-Aufruf und Key aus `lyrics.py`.
 - **2026-11-09** – `earlyoom` statt `systemd-oomd` (`/etc/default/earlyoom`, `docs/system.md`) – oomd beendet ganze cgroups, Hyprland + kitty liegen aber alle in `session-1.scope`.
