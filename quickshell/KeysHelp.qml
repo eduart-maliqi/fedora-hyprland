@@ -74,6 +74,7 @@ PanelWindow {
                 ["super + e",              "dateimanager"],
                 ["super + b",              "browser"],
                 ["super + shift + v",      "zwischenablage-verlauf"],
+                ["super + t",              "diktieren an/aus (text wird getippt)"],
                 ["super + n",              "mitteilungen schließen"],
                 ["super + l",              "bildschirm sperren"],
                 ["super + esc",            "power-menü"],

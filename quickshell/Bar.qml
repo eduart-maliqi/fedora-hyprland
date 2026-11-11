@@ -159,6 +159,15 @@ PanelWindow {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 9
 
+        // Nummer des aktiven Desktops; steht in der Row, damit die Sternenlinie davor endet
+        Text {
+            anchors.verticalCenter: parent.verticalCenter
+            text: bar.hyprMonitor?.activeWorkspace?.id ?? ""
+            color: Theme.muted
+            font.family: Theme.mono
+            font.pixelSize: 10
+        }
+
         // Kontrollzentrum: WLAN · Bluetooth · Ton (+ Blatt = Stromsparen, Mond = Nachtmodus, Fenster = freier Fenstermodus) – Klick klappt alles auf (ControlCenter.qml)
         Rectangle {
             id: control

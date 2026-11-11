@@ -87,6 +87,8 @@ Prüfen: `systemctl --user show-environment`, bzw. `/proc/$(pgrep -x nautilus)/e
 ## „Verstecken“ = Minimieren
 Es gibt kein echtes Minimieren. Versteckte Fenster liegen auf dem Spezial-Workspace **`special:minimized`**.
 Taskleiste, Alt+Tab und Super+Tab zeigen sie (blasser) mit an und holen sie beim Auswählen zurück.
+Super+Tab zeigt sie unter dem Desktop, auf dem sie zuletzt waren (merkt sich `TaskView.qml` zur Laufzeit; Fenster,
+die schon vor dem Quickshell-Start versteckt waren, landen in der Gruppe „versteckt“).
 Die Versteckt-Ansicht (Super+S) schließt sich, sobald ein anderer Bildschirm den Fokus bekommt (`hl.on("monitor.focused")`) –
 sonst bliebe sie dort offen, und jedes neu versteckte Fenster erschiene sichtbar auf jenem Bildschirm. Das Ereignis kommt,
 **bevor** der Fokus umgestellt ist (`hl.get_active_monitor()` = noch der alte Bildschirm). Notfalls von Hand schließen:

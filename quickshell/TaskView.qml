@@ -46,13 +46,31 @@ Scope {
     function isHidden(t) {
         return wsName(t) === "special:minimized"
     }
-    // immer aktuell (auch bei geschlossener Ansicht), damit schon ein kurzes Alt+Tab das richtige Fenster trifft
+    // letzter normaler Desktop je Fenster – Hyprland vergisst ihn beim Verstecken, Super+Tab gruppiert versteckte dort
+    property var homeWs: ({})
+    function home(t) {
+        if (!tv.isHidden(t)) {
+            const ws = { name: tv.wsName(t), id: t.workspace?.id ?? t.lastIpcObject?.workspace?.id ?? 1e5 }
+            tv.homeWs[t.address] = ws
+            return ws
+        }
+        // shortcut: vor dem Quickshell-Start versteckte Fenster kennen ihren Desktop nicht → eigene Gruppe „versteckt“
+        return tv.homeWs[t.address] ?? { name: "special:minimized", id: 1e6 }
+    }
+    function wsOrder(t) {
+        return tv.home(t).id
+    }
+    function hist(t) { return t.lastIpcObject?.focusHistoryID ?? 999 }
+    // immer aktuell (auch bei geschlossener Ansicht), damit schon ein kurzes Alt+Tab das richtige Fenster trifft.
+    // Alt+Tab: zuletzt benutzt zuerst; Super+Tab: nach Desktop gruppiert (versteckte zuletzt)
     readonly property var list: Hyprland.toplevels.values
         .filter(t => {
             const ws = tv.wsName(t)
-            return ws !== "" && (!ws.startsWith("special:") || ws === "special:minimized") && !Ui.skipWindow(t)
+            const ok = ws !== "" && (!ws.startsWith("special:") || ws === "special:minimized") && !Ui.skipWindow(t)
+            if (ok) tv.home(t)   // merkt den Desktop auch, wenn nur ein Fenster da ist (dann läuft sort nicht)
+            return ok
         })
-        .sort((a, b) => (a.lastIpcObject?.focusHistoryID ?? 999) - (b.lastIpcObject?.focusHistoryID ?? 999))
+        .sort((a, b) => (tv.altTab ? 0 : tv.wsOrder(a) - tv.wsOrder(b)) || tv.hist(a) - tv.hist(b))
     // Karten immer vorhalten (Vorschauen laufen trotzdem nur bei offener Ansicht, siehe win.capturing)
     ScriptModel {
         id: windows
@@ -66,6 +84,7 @@ Scope {
     readonly property int gap: 22
     readonly property int pad: 8
     readonly property int headerH: 30
+    readonly property int groupH: 26        // Kopfzeile je Desktop (nur Super+Tab)
     readonly property int minCardW: 230
     readonly property int maxThumbH: 380
     readonly property var layout: {
@@ -77,22 +96,36 @@ Scope {
             return Math.max(0.55, Math.min(2.4, a))
         })
 
+        const keys = windows.values.map(t => tv.altTab ? "" : tv.home(t).name)
+
         function pack(h) {
-            const rows = []
-            let row = [], rw = 0
+            const ch = h + 2 * pad + headerH
+            const rows = [], heads = []
+            let y = 0, row = [], rw = 0, key = null
+            const flush = () => {
+                if (row.length === 0) return
+                rows.push({ items: row, w: rw, y: y })
+                y += ch + gap
+                row = []; rw = 0
+            }
             for (let i = 0; i < ars.length; i++) {
-                const cw = Math.max(minCardW, ars[i] * h + 2 * pad)
-                if (row.length > 0 && rw + gap + cw > aw) {
-                    rows.push({ items: row, w: rw })
-                    row = []; rw = 0
+                if (keys[i] !== key) {
+                    flush()
+                    key = keys[i]
+                    if (key !== "") {
+                        if (heads.length > 0) y += 16
+                        heads.push({ name: key, y: y })
+                        y += groupH + 8
+                    }
                 }
+                const cw = Math.max(minCardW, ars[i] * h + 2 * pad)
+                if (row.length > 0 && rw + gap + cw > aw) flush()
                 rw += (row.length > 0 ? gap : 0) + cw
                 row.push({ i: i, w: cw })
             }
-            if (row.length > 0) rows.push({ items: row, w: rw })
-            const ch = h + 2 * pad + headerH
-            const th = rows.length * ch + (rows.length - 1) * gap
-            return { rows: rows, ch: ch, th: th, fits: th <= ah && rows.every(r => r.w <= aw) }
+            flush()
+            const th = Math.max(0, y - gap)
+            return { rows: rows, heads: heads, ch: ch, th: th, fits: th <= ah && rows.every(r => r.w <= aw) }
         }
 
         let h = Math.min(maxThumbH, ah - 2 * pad - headerH)
@@ -101,16 +134,14 @@ Scope {
 
         const gw = Math.max(0, ...p.rows.map(r => r.w))
         const pos = []
-        let y = 0
         p.rows.forEach((r, ri) => {
             let x = (gw - r.w) / 2
             for (const it of r.items) {
-                pos[it.i] = { x: x, y: y, w: it.w, row: ri }
+                pos[it.i] = { x: x, y: r.y, w: it.w, row: ri }
                 x += it.w + gap
             }
-            y += p.ch + gap
         })
-        return { pos: pos, rows: p.rows, w: gw, h: Math.max(0, p.th), cardH: p.ch, thumbH: h }
+        return { pos: pos, rows: p.rows, heads: p.heads, w: gw, h: p.th, cardH: p.ch, thumbH: h }
     }
 
     function iconFor(cls) {
@@ -127,7 +158,7 @@ Scope {
         safety.stop()
         targetScreen = focusedScreen()
         altTab = false
-        sel = 0
+        sel = Math.max(0, list.findIndex(t => hist(t) === 0))
         openedAt = Date.now()
         showTimer.restart()
         open = true
@@ -378,6 +409,31 @@ Scope {
                     anchors.verticalCenterOffset: 10
                     width: tv.layout.w
                     height: tv.layout.h
+
+                    // Kopfzeile je Desktop: Name, dahinter eine feine Linie
+                    Repeater {
+                        model: tv.layout.heads
+
+                        delegate: Item {
+                            required property var modelData
+                            y: modelData.y
+                            width: tv.layout.w
+                            height: tv.groupH
+
+                            Text {
+                                id: groupLabel
+                                text: modelData.name.startsWith("special:") ? "versteckt" : "desktop " + modelData.name
+                                color: Theme.accentSoft
+                                font.family: Theme.mono
+                                font.pixelSize: 12
+                            }
+                            Rectangle {
+                                anchors { left: groupLabel.right; leftMargin: 12; right: parent.right; verticalCenter: parent.verticalCenter }
+                                height: 1
+                                color: Theme.hairline
+                            }
+                        }
+                    }
 
                     Repeater {
                         // auf jedem Bildschirm vorbereitet (unsichtbar, solange zu)
