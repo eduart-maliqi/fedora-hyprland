@@ -3,6 +3,7 @@
 Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änderung wichtig ist (z. B. Fehlersuche).
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
+- **2026-11-11** – Super+Tab: versteckte Fenster stehen unter ihrem letzten Desktop statt in Gruppe „versteckt“ (`TaskView.qml`, `docs/hyprland.md`) – Wunsch des Benutzers.
 - **2026-11-11** – Backup über eigene Google-OAuth-Client-ID, neues Repo `gdrive:restic-backup` (`rclone.conf`, `backup.service`, `docs/system.md`) – geteilte rclone-Kennung gedrosselt; `drive.file` sieht das alte Repo nicht mehr.
 - **2026-11-11** – Backup: automatischer Neuversuch nach 10 min + `--pack-size 64` (`backup.service`, `docs/system.md`) – erster Lauf scheiterte an Googles Drosselung der geteilten rclone-App (403/500).
 - **2026-11-11** – Tägliches Backup nach Google Drive (`~/.config/systemd/user/backup.{service,timer}`, `docs/system.md`) – Wunsch des Benutzers, bisher gab es kein vollständiges Backup.
