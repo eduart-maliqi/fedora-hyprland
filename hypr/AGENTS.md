@@ -212,7 +212,7 @@ wer ein Kürzel neu anlegt, ändert oder entfernt, muss es **auch dort** nachtra
 | Super+M | Musik-Panel auf dem **Bildschirm unter der Maus** über die Fenster holen / zurück auf den Desktop; liegt es auf einem anderen Bildschirm oben → wechselt dorthin; liegt es dort schon frei sichtbar: ausblenden. Bind ist eine Lua-Funktion (`hl.get_monitor_at_cursor()` → `qs ipc call music toggleOn <name>`) |
 | **Super+P** / Anzeige-Taste | **Präsentation**: externe Bildschirme spiegeln ↔ erweitern (wie F7 bei Windows, `scripts/praesentation.sh`) |
 | **Super+Z** | **Ring um den Mauszeiger** an/aus (farbig, Themenfarbe, folgt der Maus, klick-durchlässig) – Zeiger beim Präsentieren sichtbar (`PointerRing.qml`) |
-| **Strg+1 / Strg+2** | Bildschirm unter der Maus **reinzoomen / rauszoomen** (0,5er-Schritte, 1×–8×; `cursor:zoom_factor`). Überdeckt Strg+1/2 in Apps (z. B. Browser-Tabs) |
+| **Super+Strg+1 / Super+Strg+2** | Bildschirm unter der Maus **reinzoomen / rauszoomen** (0,5er-Schritte, 1×–8×; `cursor:zoom_factor`) |
 | Strg+Shift+Leertaste | Musik pausieren / weiter (`playerctl play-pause`, wie die Medientaste; auch bei gesperrtem Bildschirm) |
 | Strg+Shift+←/→ | voriges / nächstes Lied (`playerctl previous/next`) – überdeckt kitty-Tabwechsel und Wortauswahl in Textfeldern |
 | Super+Alt+←/→ | Musik 5 s zurück / vor (`playerctl position 5-/5+`, ein Druck = 5 s) |
