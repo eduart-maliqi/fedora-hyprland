@@ -3,6 +3,9 @@
 Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änderung wichtig ist (z. B. Fehlersuche).
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
+- **2026-11-18** – Audit-Fixes: GNOME meldet ab statt offen zu bleiben, wenn Sperren scheitert (`gnome-sperren.sh`); iPhone-HID lässt nach der ersten Kopplung keine weitere zu (`iphone-hid.py`, `iphone-le.sh`); `wifi.sh` (unbenutzt) und Debug-Log in `aufnahme.sh` entfernt; hyprlock startet Python nur bei laufender Musik (`nowplaying.sh`).
+- **2026-11-12** – MCP `brave-host`: KI arbeitet bei Bedarf im echten Brave (Playwright-Erweiterung, Hintergrund) statt mit der echten Maus – nur auf Ansage.
+- **2026-11-12** – hypr-computer: Host-Eingabe wieder aus (`HYPR_COMPUTER_ALLOW_HOST_INPUT` entfernt) – KI soll auf ihrem eigenen Desktop arbeiten und den Benutzer nicht stören.
 - **2026-11-11** – Super+Tab: versteckte Fenster stehen unter ihrem letzten Desktop statt in Gruppe „versteckt“ (`TaskView.qml`, `docs/hyprland.md`) – Wunsch des Benutzers.
 - **2026-11-11** – Backup über eigene Google-OAuth-Client-ID, neues Repo `gdrive:restic-backup` (`rclone.conf`, `backup.service`, `docs/system.md`) – geteilte rclone-Kennung gedrosselt; `drive.file` sieht das alte Repo nicht mehr.
 - **2026-11-11** – Backup: automatischer Neuversuch nach 10 min + `--pack-size 64` (`backup.service`, `docs/system.md`) – erster Lauf scheiterte an Googles Drosselung der geteilten rclone-App (403/500).

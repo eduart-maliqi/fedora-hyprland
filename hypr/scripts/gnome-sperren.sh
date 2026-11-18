@@ -6,4 +6,5 @@ for i in $(seq 40); do
         --method org.gnome.ScreenSaver.Lock >/dev/null 2>&1 && exit 0
     sleep 0.5
 done
-exit 1
+# Sperren ging nicht → lieber abmelden, als den Desktop ohne Passwort offen zu lassen
+exec loginctl terminate-session "$XDG_SESSION_ID"

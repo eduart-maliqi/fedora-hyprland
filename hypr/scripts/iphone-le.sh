@@ -10,7 +10,7 @@ pid=$1 irk=$2 log=$3
 [[ $pid =~ ^[0-9]+$ && $irk =~ ^[0-9a-fA-F]{32}$ ]] || exit 1
 m() { btmgmt --index 0 "$@" >/dev/null; }
 # ssp on: das Abschalten von BR/EDR löscht auch SSP, bredr on bringt es nicht zurück
-restore() { [[ -n $bt ]] && kill "$bt"; m power off; m privacy off; m static-addr 00:00:00:00:00:00; m bredr on; m ssp on; m power on; exit 0; }
+restore() { [[ -n $bt ]] && kill "$bt"; m power off; m privacy off; m static-addr 00:00:00:00:00:00; m bredr on; m ssp on; m bondable on; m power on; exit 0; }
 trap restore TERM INT HUP
 
 [[ -n $log ]] && { btmon -T >"$log" 2>&1 & bt=$!; }

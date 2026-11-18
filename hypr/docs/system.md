@@ -8,7 +8,7 @@ Plugins: `docs/plugins.md` · Songtexte/yt-dlp: `docs/musik.md` · GRUB-Bootmen�
 | hypridle | 4 min abdunkeln (10 %) → 5 min sperren → 5,5 min Bildschirm aus → 30 min Bereitschaft |
 | hyprlock | Sperrbildschirm, auch direkt nach dem Booten (siehe „Anmeldung“): Wallpaper (`wallpapers/current`) geblurrt, „★ 8155“ (Cormorant kursiv 42, `lnum`), große Uhr, Datum, Passwortfeld, aktueller Song. Farben per `source =` aus `themen/aktiv/hyprlock.conf` (Variablen `$akzent`, `$uhrfarbe` …, auch `$helligkeit`) |
 | mako | Benachrichtigungen oben rechts, 6 s; Farben per `include=` aus `themen/aktiv/mako` (`thema.sh` → `makoctl reload`) |
-| rofi | App-Starter, Power-Menü, WLAN (wifi.sh), Zwischenablage; Farben per `@import` aus `themen/aktiv/rofi.rasi` |
+| rofi | App-Starter, Power-Menü, Zwischenablage; Farben per `@import` aus `themen/aktiv/rofi.rasi` |
 | kitty | Terminal, `smart_paste.py` für Strg+V; `kitty help` zeigt die Kürzel (`help.sh`, Funktion in `~/.bashrc.d/kitty.sh`); Grundfarben/Auswahl/Cursor/Tabs per `include` aus `themen/aktiv/kitty.conf` (`thema.sh` → `pkill -USR1 -x kitty` lädt neu), ANSI-Farben fest in kitty.conf |
 | hyprshot | Screenshots → `~/bildschirmfotos` |
 | wf-recorder | Bildschirmaufnahme (Strg+Druck, `scripts/aufnahme.sh`: Bereich wählen, erneut drücken = Ende) → `~/videos/bildschirmaufzeichnungen` |
@@ -27,7 +27,7 @@ in die zuletzt gewählte Session (AccountsService `/var/lib/AccountsService/user
 verlangt erst der **8155-Sperrbildschirm**: `hyprlock` ist die erste Zeile im Autostart von `hyprland.lua` (seit 2026-10-08).
 Stürzt hyprlock ab, bleibt Hyprland trotzdem gesperrt (Session-Lock-Protokoll). Wird GNOME gewählt, sperrt
 `~/.config/autostart/8155-gnome-sperren.desktop` (`OnlyShowIn=GNOME`) → `scripts/gnome-sperren.sh` (D-Bus
-`org.gnome.ScreenSaver.Lock`, bis zu 20 s Wiederholung) – unter GNOME noch nicht ausprobiert.
+`org.gnome.ScreenSaver.Lock`, bis zu 20 s Wiederholung; klappt es nicht, meldet es ab statt offen zu lassen) – unter GNOME noch nicht ausprobiert.
 Nachteil der Autoanmeldung: Der GNOME-Schlüsselbund wird nicht per PAM entsperrt (`/etc/pam.d/hyprlock` → `login` hat kein
 `pam_gnome_keyring`). Stattdessen GDM-Passwort: `AutomaticLoginEnable=False` + hyprlock-Zeile raus (Sicherung der Datei:
 `~/.cache/golden-backups/gdm-custom.conf.vor-passwort-20261008`). **Nie `systemctl restart gdm`** in der laufenden Sitzung.
@@ -90,7 +90,8 @@ Die Fensterregel `clawd-on-desk-pet` und `Ui.skipWindow()` sind noch da, tun abe
 
 [github.com/zinoos/hypr-computer](https://github.com/zinoos/hypr-computer) (gleicher Kollege, MIT). MCP-Server: Claude kann Screenshots, OCR, Maus/Tastatur, Fenster, Barrierefreiheits-Baum nutzen. Quelltext `~/.local/opt/hypr-computer` (git), venv `.venv` (mit System-Paketen: PyGObject, evdev, Pillow), eingetragen per `claude mcp add --scope user hypr-computer` (steht in `~/.claude.json`). Pakete dafür: `uv tesseract wtype python3-evdev` (+ schon da: grim, wl-clipboard, at-spi2-core).
 - **Jeder Agent bekommt einen eigenen verschachtelten Hyprland** (headless, eigene Konfiguration aus `agentdesk.py`, **nicht** unsere hyprland.lua) mit eigenem Cursor/Fokus/Zwischenablage. Ein Zuschauer-Fenster (Klasse `dev.hypr_computer.viewer`, nur Anzeige) kommt auf den ersten freien **Workspace 4–9/0** → Super+4 … zeigt den Agenten. Fenster zu = Agenten-Desktop beendet.
-- Dein echter Desktop (`use_host`): Maus/Tastatur gehen dort seit 2026-10-29 auch (`HYPR_COMPUTER_ALLOW_HOST_INPUT=1` im `env` des MCP-Eintrags in `~/.claude.json`; `/dev/uinput` hat per ACL `user:edu:rw`). Bei gesperrtem Bildschirm verweigert der Server Eingaben. Wieder aus: `claude mcp remove hypr-computer -s user` und ohne `-e` neu anlegen.
+- Dein echter Desktop (`use_host`): **nur anschauen** (Screenshots, OCR, Fensterliste), keine Maus/Tastatur. War vom 2026-10-29 bis 2026-11-12 per `HYPR_COMPUTER_ALLOW_HOST_INPUT=1` erlaubt – wieder entfernt, weil die KI dann auf dem echten Desktop arbeitete und den Benutzer blockierte. `/dev/uinput`-ACL `user:edu:rw` ist noch gesetzt (harmlos ohne den Schalter).
+- **Dein echter Brave mit Logins:** eigener MCP `brave-host` (`@playwright/mcp --extension --background --executable-path /usr/bin/brave-browser --user-data-dir ~/.config/BraveSoftware/Brave-Browser`). Braucht die Erweiterung „Playwright Extension“ (Chrome Web Store, ID `mmlmfjhmonkocbjadbfplnigmagldckm`) im Brave. Beim Verbinden öffnet sich ein Tab, in dem du den Tab auswählst, den die KI steuern darf; sie arbeitet per CDP im Tab, nicht mit deiner Maus/Tastatur, `--background` holt den Tab nicht nach vorn. Regel in `~/.claude/CLAUDE.md`: nur auf ausdrücklichen Wunsch.
 - `contrib/agent-places.lua` **nicht** eingebunden (gehört zu seinem `CanvasTiling`); ohne sie landet der Zuschauer einfach auf Workspace N.
 - Lokaler Branch `smaller-after-shots` (Benutzer ist Collaborator): `screenshot_after` liefert nur 900 px lange Kante (`HYPR_COMPUTER_AFTER_EDGE`) → ~56 % weniger Bild-Tokens; Anweisung nennt a11y/`wait(until_text)` zuerst. `git pull` auf master geht weiter.
 - Test: `OUT=<ordner> .venv/bin/python tests/agent_live.py` (bricht ab, wenn in der Zwischenablage ein Bild liegt – Fehler im Testskript).
@@ -181,7 +182,7 @@ Deshalb ruft `iphone.sh steuern` per **pkexec** (ein Passwort-Dialog) `scripts/i
 Steuerfenster zu ist (oder der Helfer beendet wird) zurück: `privacy off`, `bredr on`, **`ssp on`** (BR/EDR aus löscht SSP mit).
 **Keine statische Adresse** (`static-addr`): sie wird zur Identität der LE-Verbindung, bluetoothd lauscht für GATT aber auf der
 öffentlichen Adresse → das iPhone bekam auf „Exchange MTU“ keine Antwort, der Kernel trennte nach 4 s (btmon, 2026-10-14). **Solange gesteuert wird, gehen klassische Geräte (Kopfhörer WH-CH720N) nicht.**
-Eine polkit-Regel für passwortloses Umschalten wurde bewusst nicht angelegt. Erst danach startet `iphone-hid.service`.
+Eine polkit-Regel für passwortloses Umschalten wurde bewusst nicht angelegt. Erst danach startet `iphone-hid.service`. Sein Agent nimmt Kopplungen ohne Rückfrage an – deshalb setzt er nach der ersten Kopplung `Pairable=false` (bis der Dienst endet; `iphone-le.sh` stellt `bondable on` wieder her).
 Der Dienst registriert einen eigenen BlueZ-Agenten (`NoInputNoOutput`, Just Works), setzt während er läuft den Alias
 „8155-Laptop-HID“ (= GAP-Gerätename) und protokolliert Verbinden/Koppeln/Abonnieren im Journal (`journalctl --user -u iphone-hid`).
 Geräteinformation (PnP-ID) liefert BlueZ selbst (DeviceID in der EIR) – kein eigener 180A-Dienst. Prüfen: `btmgmt info` (ohne Root)

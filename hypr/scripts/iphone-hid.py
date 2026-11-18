@@ -252,6 +252,10 @@ def main():
         for k in ("Connected", "Paired", "ServicesResolved"):
             if k in changed:
                 print(path.rsplit("/", 1)[-1], k, bool(changed[k]))
+        # Der Agent unten nimmt jede Kopplung an → nach der ersten keine weitere zulassen (sonst könnte ein fremdes
+        # Gerät in der Nähe still koppeln und die ans iPhone getippten Tasten mitlesen)
+        if changed.get("Paired"):
+            ap.Set("org.bluez.Adapter1", "Pairable", False)
 
     bus.add_signal_receiver(on_device, dbus_interface=OBJ_PROPS, signal_name="PropertiesChanged",
                             arg0="org.bluez.Device1", path_keyword="path")
@@ -272,6 +276,7 @@ def main():
         loop.run()
     finally:
         mgr.UnregisterAgent(dbus.ObjectPath(agent.__dbus_object_path__))
+        ap.Set("org.bluez.Adapter1", "Pairable", True)
         ap.Set("org.bluez.Adapter1", "Alias", old_alias)
         if os.path.exists(SOCK):
             os.unlink(SOCK)

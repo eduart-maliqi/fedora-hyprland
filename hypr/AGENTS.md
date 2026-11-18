@@ -3,7 +3,7 @@
 Kern-Doku des Desktop-Setups (Hyprland + Quickshell + Hilfsprogramme). Diese Datei wird **immer** geladen und enthält
 nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/` und wird **nur bei Bedarf** gelesen.
 
-**Stand:** 2026-11-11
+**Stand:** 2026-11-18
 
 ---
 
@@ -114,9 +114,7 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 │   ├── thema-bauen.py     ← Themen aus farben.json: `bauen`, `speichern` (stdin), `vorschlag <bild>`, `loeschen`, `liste`, `--test` → docs/wallpaper.md
 │   ├── wallpaper.sh       ← Wallpaper wechseln (`next` oder Pfad, `weg <pfad>` = in den Papierkorb, `neu <bild> <thema>` = zuschneiden + ablegen,
 │   │                        `thema <bild> <thema>` = umbenennen) → Symlink + Quickshell-IPC + Verlauf + Farbthema aus dem Dateinamen
-│   ├── windowshade.sh     ← Plugin HyprWindowShade: `build`, `update`, `load` (Autostart, mit Versions-/Prüfsummen-Check), `unload`
-│   │                        HyprWindowShade aus), `unload` (Notbremse) → docs/plugins.md
-│   └── wifi.sh            ← WLAN-Auswahl per rofi + nmcli (älter; im Kontrollzentrum gibt es jetzt eine eigene Liste)
+│   └── windowshade.sh     ← Plugin HyprWindowShade: `build`, `update`, `load` (Autostart, mit Versions-/Prüfsummen-Check), `unload` → docs/plugins.md
 └── wallpapers/            ← <thema>-<name>.jpg (golden-, glut-, kohle-, mond-, purpur-, silber-; Name vor dem „-“ = Farbthema), `current` = Symlink aufs aktive Bild,
                              masken/ (lebendiges Wallpaper), seide/ (Standbilder des bewegten Wallpapers „seide“), aussortiert/ → docs/wallpaper.md
 
