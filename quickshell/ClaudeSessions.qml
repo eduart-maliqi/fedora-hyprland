@@ -1,12 +1,13 @@
 pragma Singleton
 
 import QtQuick
+import Qt.labs.folderlistmodel
 import Quickshell
 import Quickshell.Io
 
 // Claude-Code-Sitzungen, die fertig sind und auf dich warten (Kapsel in der Leiste, Bar.qml)
 //   Die Auswertung macht ~/.config/hypr/scripts/claude-sessions.py (liest ~/.claude/sessions/*.json); hier wird sie
-//   nur alle 2 s abgefragt. `waiting` = [{ pid, name, dir, address, since }, …], älteste zuerst.
+//   nur alle 5 s abgefragt – und nur, solange dort eine Sitzung liegt (Claude Code löscht seine .json beim Beenden). `waiting` = [{ pid, name, dir, address, since }, …], älteste zuerst.
 //   Klick auf die Kapsel → focusFirst(), Rechtsklick → clear() (alle als gesehen markieren).
 Singleton {
     id: root
@@ -47,9 +48,17 @@ Singleton {
         stdout: StdioCollector { onStreamFinished: root.parse(text) }
     }
 
+    FolderListModel {
+        id: sessions
+        folder: "file://" + Theme.home + "/.claude/sessions"
+        nameFilters: ["*.json"]
+        showDirs: false
+        onCountChanged: if (count === 0) { root.waiting = []; root.busy = 0 }
+    }
+
     Timer {
-        interval: 2000
-        running: true
+        interval: 5000
+        running: sessions.count > 0
         repeat: true
         triggeredOnStart: true
         onTriggered: if (!poll.running) poll.running = true

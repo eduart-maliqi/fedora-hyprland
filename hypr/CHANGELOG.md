@@ -3,6 +3,7 @@
 Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änderung wichtig ist (z. B. Fehlersuche).
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
+- **2026-11-18** – Backup meldet jeden Fehlversuch auf dem Bildschirm (`backup.service` ExecStopPost); Claude-Leiste fragt nur bei laufender Sitzung und alle 5 s (`ClaudeSessions.qml`); Songtext-Sperren nach `$XDG_RUNTIME_DIR` (`lyrics.py`); Super+I-Liste korrigiert (`KeysHelp.qml`) – zweites Audit.
 - **2026-11-18** – Zoom von Strg+1/2 auf Super+Strg+1/2 (`hyprland.lua`, Doku) – Strg+1/2 gehört wieder den Apps (Browser-Tabs).
 - **2026-11-18** – Audit-Fixes: GNOME meldet ab statt offen zu bleiben, wenn Sperren scheitert (`gnome-sperren.sh`); iPhone-HID lässt nach der ersten Kopplung keine weitere zu (`iphone-hid.py`, `iphone-le.sh`); `wifi.sh` (unbenutzt) und Debug-Log in `aufnahme.sh` entfernt; hyprlock startet Python nur bei laufender Musik (`nowplaying.sh`).
 - **2026-11-12** – MCP `brave-host`: KI arbeitet bei Bedarf im echten Brave (Playwright-Erweiterung, Hintergrund) statt mit der echten Maus – nur auf Ansage.

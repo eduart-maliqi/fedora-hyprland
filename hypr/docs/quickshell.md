@@ -97,7 +97,7 @@ Dazu die Funktion `Ui.skipWindow(t)`: `true` für Fenster, die Taskleiste, Alt+T
   Bluetooth-Symbol grün = Gerät verbunden.
 - **Claude-Kapsel 󰚩** (links vom Akku, nur sichtbar, wenn eine Claude-Code-Sitzung fertig und noch nicht angesehen ist):
   zeigt den Ordnernamen der Sitzung, bei mehreren „N fertig“. Klick → zum ältesten wartenden Fenster springen
-  (`golden.focus_window`), Rechtsklick → alle als gesehen markieren. Daten: `ClaudeSessions.qml` fragt alle 2 s
+  (`golden.focus_window`), Rechtsklick → alle als gesehen markieren. Daten: `ClaudeSessions.qml` fragt alle 5 s (nur solange `~/.claude/sessions/*.json` existiert)
   `scripts/claude-sessions.py` ab, das `~/.claude/sessions/<pid>.json` (`status` busy/idle) auswertet – **keine Hooks nötig**.
   „Gesehen“ = das Fenster der Sitzung war zu einem Abfragezeitpunkt aktiv (Zuordnung Sitzung → kitty-Fenster über die
   Elternprozesse); Zustand in `~/.local/state/8155/claude-gesehen.json`. Sitzungen ohne kitty-Fenster (IntelliJ-Terminal)

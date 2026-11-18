@@ -435,7 +435,8 @@ def find(raw_artist, raw_title, album="", dur=0.0):
     if hit:
         return emit({"source": hit.get("source", ""), "lrc": hit.get("lrc", "")})
 
-    with open(path + ".lock", "w") as lock:
+    # Sperre im RAM-Ordner: im Cache blieben pro Lied leere .lock-Dateien für immer liegen
+    with open(os.path.join(os.environ.get("XDG_RUNTIME_DIR") or CACHE_DIR, "8155-lyrics-" + os.path.basename(path) + ".lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)               # gleiches Lied läuft schon → warten, dann Ergebnis nehmen
         hit = cache_get(path, ai)
         if hit:

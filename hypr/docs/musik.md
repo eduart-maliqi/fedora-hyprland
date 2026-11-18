@@ -53,7 +53,7 @@ Fenster/Ebenen und `Ui.qml`-Zustand: `docs/quickshell.md`.
   **Reihenfolge der Quellen:**
   1. Cache `~/.cache/8155/lyrics/<sha1>.json` (Schlüssel = bereinigter Interpret + Titel). Treffer für immer;
      „nichts“ ohne KI 1 Tag (oder bis ein Key da ist), „nichts“ nach KI-Versuch 30 Tage. Netzfehler werden nie gespeichert.
-     Pro Lied eine `.lock`-Datei (`flock`), damit dasselbe Lied nicht doppelt gesucht/bezahlt wird.
+     Pro Lied eine `.lock`-Datei in `$XDG_RUNTIME_DIR` (`flock`), damit dasselbe Lied nicht doppelt gesucht/bezahlt wird.
   2. **lrclib.net** – erst `api/get` exakt, dann `api/search` (Titel ähnlich, Länge < 8 s daneben). Bei Überlastung
      (503 kam am 2026-10-06 vor) bis zu 2 Wiederholungen. `instrumental` → keine KI. Nur unsynchronisierter Text da →
      dient der KI als Hinweis (`prompt`).

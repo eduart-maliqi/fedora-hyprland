@@ -79,7 +79,7 @@ PanelWindow {
                 ["super + l",              "bildschirm sperren"],
                 ["super + esc",            "power-menü"],
                 ["super + p",              "präsentation: spiegeln ↔ erweitern"],
-                ["strg + 1 / 2",           "bildschirm rein- / rauszoomen"],
+                ["super + strg + 1 / 2",   "bildschirm rein- / rauszoomen"],
                 ["super + z",              "ring um den mauszeiger an/aus"],
                 ["super + strg + shift + m", "abmelden"],
                 ["super + i",              "diese übersicht"],
@@ -124,7 +124,8 @@ PanelWindow {
                 ["super + linke maus",     "fenster ziehen"],
                 ["super + rechte maus",    "größe ziehen"],
                 ["super + mausrad",        "workspaces blättern"],
-                ["3 finger wischen",       "workspace wechseln"],
+                ["4 finger wischen",       "workspace wechseln"],
+                ["3 finger hoch / runter", "aufgabenansicht auf / zu"],
                 ["klick aufs wallpaper",   "panels zu / verstecken"],
             ] },
             { title: "bildschirmfoto", keys: [
