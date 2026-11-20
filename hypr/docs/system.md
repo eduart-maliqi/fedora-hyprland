@@ -192,6 +192,7 @@ Geräteinformation (PnP-ID) liefert BlueZ selbst (DeviceID in der EIR) – kein 
 `iphone-steuern.py` (Super+Alt+A): **unsichtbares** SDL-Fenster (Fensterregel `iphone-steuern`, Deckkraft 0,02 – **bei 0 bekommt es in
 Hyprland keine Maus**) liegt genau über dem
 Spiegelfenster (`uxplay`, folgt per `hyprctl` alle 0,3 s; Super+Maus aufs Steuerfenster verschiebt das Spiegelbild mit).
+PySDL2 kommt ab Fedora 45 per pip nach `/usr/local/lib/python3.X/site-packages` (Paket `python3-pysdl2` gibt es dort nicht mehr; `~/.local` geht nicht, weil `iphone.sh` mit `python3 -I` startet) → bei neuem Python-Minor neu installieren.
 **Klick aufs Spiegelbild fängt die Maus ein** (SDL-Relativmodus = Wayland-Pointer-Lock, Hinweis per Benachrichtigung): der iPhone-Zeiger
 springt an die Klickstelle und folgt; Klick, Mausrad, Tastatur gehen ans iPhone. **Strg+Alt** gibt frei (auch Fokusverlust). Der
 Einfang-Klick selbst geht nicht ans iPhone. Nur Darüberfahren tut nichts (Wunsch: nicht aus Versehen rein- oder rausrutschen). Super+Q beendet.

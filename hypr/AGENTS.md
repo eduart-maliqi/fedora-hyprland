@@ -52,11 +52,11 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 
 | | |
 |---|---|
-| System | Fedora 43, Laptop, Wayland |
+| System | Fedora 45 (ab 2026-11-20, vorher 43), Laptop, Wayland |
 | Bildschirm | `eDP-1`, 2880×1800 @120 Hz, Skalierung 1.666667 → logisch **1728×1080** |
 | Externe Monitore | über ein **DisplayLink-Dock** („USB 3.0 Dual 4K Dock“, USB `17e9:6000`) → Treiber `displaylink` + Kernelmodul `evdi` (siehe `docs/system.md`). Zwei Samsung 24" 1920×1200 @60, Skalierung 1. Anordnung stellt der Benutzer selbst ein (Stand 2026-10-06 14:28: **S24C450 links**, **Laptop in der Mitte** etwas tiefer, **S24E650 rechts** – genaue Werte in `monitors.lua`). Ausgänge heissen `DVI-I-1`/`DVI-I-2` (Nummern können tauschen) → per `desc:` angesprochen. **Einstellen: App „Bildschirme“ (nwg-displays)** → schreibt `~/.config/hypr/monitors.lua` |
-| Compositor | **Hyprland 0.56.2** mit **Lua-Konfiguration** (`hyprland.lua`, *nicht* `hyprland.conf`) |
-| Shell / Oberfläche | **Quickshell 0.3.1** (Leiste, Panels, Wallpaper, Uhr, Songtexte, Fensterwechsler) |
+| Compositor | **Hyprland 0.57.2** mit **Lua-Konfiguration** (`hyprland.lua`, *nicht* `hyprland.conf`) |
+| Shell / Oberfläche | **Quickshell 0.3.2** (Leiste, Panels, Wallpaper, Uhr, Songtexte, Fensterwechsler) |
 | Session | `hyprland.desktop` (ohne uwsm). GNOME 49 ist als zweite Session installiert – einige Werte sind „wie unter GNOME“ gewählt |
 | Thema | „8155“: Glas-Flächen mit Blur, Sterne als Leitmotiv. **Farbthemen je nach Wallpaper:** `golden` (Tintenblau + Amber/Gold, helle Bilder), `glut` (Schwarz + Glutrot), `kohle` (Anthrazit + Sonnengelb), `purpur` (Violett + Neonpink), `mond` (Nachtblau + Mondlicht-Blau), `silber` (Schwarz + Silberweiß) → docs/wallpaper.md |
 | Tastatur | Schweizerdeutsch (`kb_layout = "ch"`) |

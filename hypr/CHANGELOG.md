@@ -3,6 +3,7 @@
 Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änderung wichtig ist (z. B. Fehlersuche).
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
+- **2026-11-20** – Upgrade auf Fedora 45 vorbereitet; PySDL2 systemweit per pip (`/usr/local/lib/python3.15`, `docs/system.md`) – Fedora 45 hat kein `python3-pysdl2` mehr, `iphone.sh` nutzt `python3 -I`. Plugins nach dem Neustart neu bauen (Hyprland 0.57.2). `nodejs-libs` vorher per `rpm -e --nodeps` entfernt (Obsoletes in F45 greift nur bis 22.22.0-4 → Dateikonflikt `libnode.so.127`).
 - **2026-11-20** – Zoom Super+Strg+1/2 wiederholt beim Gedrückthalten (`hyprland.lua`, `repeating = true`) – nicht mehr einzeln drücken müssen.
 - **2026-11-18** – Backup meldet jeden Fehlversuch auf dem Bildschirm (`backup.service` ExecStopPost); Claude-Leiste fragt nur bei laufender Sitzung und alle 5 s (`ClaudeSessions.qml`); Songtext-Sperren nach `$XDG_RUNTIME_DIR` (`lyrics.py`); Super+I-Liste korrigiert (`KeysHelp.qml`) – zweites Audit.
 - **2026-11-18** – Zoom von Strg+1/2 auf Super+Strg+1/2 (`hyprland.lua`, Doku) – Strg+1/2 gehört wieder den Apps (Browser-Tabs).
