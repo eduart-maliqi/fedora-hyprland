@@ -28,8 +28,14 @@ verlangt erst der **8155-Sperrbildschirm**: `hyprlock` ist die erste Zeile im Au
 Stürzt hyprlock ab, bleibt Hyprland trotzdem gesperrt (Session-Lock-Protokoll). Wird GNOME gewählt, sperrt
 `~/.config/autostart/8155-gnome-sperren.desktop` (`OnlyShowIn=GNOME`) → `scripts/gnome-sperren.sh` (D-Bus
 `org.gnome.ScreenSaver.Lock`, bis zu 20 s Wiederholung; klappt es nicht, meldet es ab statt offen zu lassen) – unter GNOME noch nicht ausprobiert.
-Nachteil der Autoanmeldung: Der GNOME-Schlüsselbund wird nicht per PAM entsperrt (`/etc/pam.d/hyprlock` → `login` hat kein
-`pam_gnome_keyring`). Stattdessen GDM-Passwort: `AutomaticLoginEnable=False` + hyprlock-Zeile raus (Sicherung der Datei:
+**Schlüsselbund (seit Fedora 45 `oo7-daemon` statt gnome-keyring):** User-Dienst `oo7-daemon.service` (per `systemctl --user enable`,
+war nach dem Upgrade aus → Brave/VS Code/Obsidian fanden ihre Schlüssel nicht, Brave-Sync „Verschlüsselungscode anders“). Wegen der
+Autoanmeldung entsperrt **hyprlock** ihn: `/etc/pam.d/hyprlock` hat zusätzlich `auth optional pam_exec.so quiet expose_authtok
+/usr/local/libexec/oo7-hyprlock-unlock` (Sicherung `hyprlock.vor-oo7-20261120`) → Skript gibt das Passwort an `oo7-daemon-login` und startet
+oo7 neu, das es beim Start abholt; nur solange `login` gesperrt ist. Ein Passwort-Dialog geht mit oo7 0.7-beta nicht (wählt immer den
+fehlenden CLI-Prompter). Apps, die vor dem ersten Entsperren starten, nehmen einen Ersatzschlüssel → neu starten. Alter gnome-keyring-Bund
+bleibt in `~/.local/share/keyrings/login.keyring` (oo7 hat ihn nach v1 migriert).
+Alternative GDM-Passwort: `AutomaticLoginEnable=False` + hyprlock-Zeile raus (Sicherung der Datei:
 `~/.cache/golden-backups/gdm-custom.conf.vor-passwort-20261008`). **Nie `systemctl restart gdm`** in der laufenden Sitzung.
 
 ## PipeWire + WirePlumber 0.5

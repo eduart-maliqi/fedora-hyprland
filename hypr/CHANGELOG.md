@@ -3,6 +3,8 @@
 Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änderung wichtig ist (z. B. Fehlersuche).
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
+- **2026-11-20** – Brave-Sync kaputt: F45 ersetzt gnome-keyring durch oo7-daemon (war aus). Aktiviert + Entsperren über hyprlock-PAM
+  (`/usr/local/libexec/oo7-hyprlock-unlock`, `docs/system.md`), weil Autoanmeldung und kein Prompter.
 - **2026-11-20** – Nach F45-Upgrade durchgetestet: xdg-desktop-portal lief nicht (`hyprland-session.target`); Wackelfenster jetzt Hyprlands eingebautes `decoration.wobble` (Plugin `plugins/wobbly` gelöscht); HyprWindowShade auf 0.57 aktualisiert;
   Plymouth dauerhaft mit `plymouth.use-simpledrm=0` (fc45 Standard); `iphone.sh` `python3 -E -P` statt `-I` (PySDL2 sonst unsichtbar); venvs von hypr-computer/grub-ghost + graphify neu.
 - **2026-11-20** – Upgrade auf Fedora 45 vorbereitet; PySDL2 systemweit per pip (`/usr/local/lib/python3.15`, `docs/system.md`) – Fedora 45 hat kein `python3-pysdl2` mehr, `iphone.sh` nutzt `python3 -I`. Plugins nach dem Neustart neu bauen (Hyprland 0.57.2). `nodejs-libs` vorher per `rpm -e --nodeps` entfernt (Obsoletes in F45 greift nur bis 22.22.0-4 → Dateikonflikt `libnode.so.127`).
