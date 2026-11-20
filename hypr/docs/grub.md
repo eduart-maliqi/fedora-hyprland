@@ -71,10 +71,12 @@ vm-lauf.py tippt (z. B. in der GRUB-Konsole `c`). Bilder: `~/.cache/grub-ghost-t
   Dauer-Ebenen, Bilder in voller Auflösung, Zeit aus `SetBootProgressFunction` (echte Uhr). `DeviceScale=1`, sonst 1440×900.
 - Bewegtes Gras aus Videobildern sah blockig aus und lief hin und zurück → entfernt (Wunsch).
 - Ein angehängtes zweites cpio hinter dem zstd-initramfs übernimmt der Kernel nicht → in Tests `dracut --include`.
-- `grub2-tools`-Update kann `10_linux`/`30_uefi-firmware` wieder ausführbar machen → doppelte Einträge → `installieren.sh`
-  nochmal. `grub2-mkconfig` **mit** aktivem 10_linux schreibt die `options` aller BLS-Einträge neu.
+- `grub2-tools`-Update (auch das Upgrade auf Fedora 45 am 2026-11-20) macht `10_linux`/`30_uefi-firmware` wieder ausführbar →
+  doppelte Einträge → `chmod -x` beide + `grub2-mkconfig` (oder `installieren.sh` – baut aber **alle** initramfs neu). `grub2-mkconfig` **mit** aktivem 10_linux schreibt die `options` aller BLS-Einträge neu.
 - `fwsetup --is-supported` nie als eigene Zeile – ohne die Option startet das sofort die Firmware; wie Fedora `if [ … ]`.
 - Ausgabe von `pkexec …/installieren.sh` **nie pipen** (SIGPIPE bricht mitten in grub2-mkconfig ab) → `> datei 2>&1`.
 - `tr`-Zeichenklassen: `-` ans Ende (`'A-Za-z0-9._\n-'`), sonst Bereichsfehler → 15_ghost_menu bricht ab.
 - Sicherungen: `/etc/default/grub.vor-ghost-20261008-*`, `/boot/grub2/grub.cfg.vor-ghost-20261008-*`,
   `/etc/plymouth/plymouthd.conf.vor-ghost-20261008-*`.
+- **Notfallmenü:** `/boot/efi/EFI/fedora/grub-notfall.cfg` (feste Einträge fc45/fc43/Windows/UEFI, ohne Theme). Aus der GRUB-Konsole
+  (`c`): `configfile ($root)/EFI/fedora/grub-notfall.cfg` geht nur von der EFI-Partition aus – sonst Datei nach `grub.cfg` kopieren.
