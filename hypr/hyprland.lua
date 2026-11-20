@@ -55,7 +55,8 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprlock")
     -- Umgebung für Programme, die über D-Bus/systemd starten (z. B. Nautilus → „Öffnen mit …“).
     -- Ohne ELECTRON_OZONE_PLATFORM_HINT/XDG_SESSION_TYPE hängen Electron-Apps (VS Code) von dort ohne Fenster.
-    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE HYPRLAND_INSTANCE_SIGNATURE ELECTRON_OZONE_PLATFORM_HINT QT_QPA_PLATFORM")
+    -- Danach graphical-session.target starten: ab Fedora 45 verweigert xdg-desktop-portal sonst den Start (Requisite).
+    hl.exec_cmd("dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE HYPRLAND_INSTANCE_SIGNATURE ELECTRON_OZONE_PLATFORM_HINT QT_QPA_PLATFORM && systemctl --user start hyprland-session.target")
     hl.exec_cmd("systemctl --user start hyprpolkitagent")
     hl.exec_cmd("qs")          -- Quickshell: Wallpaper, Leiste, Uhr-Widget, Lyrics, Musik-Karte
     hl.exec_cmd("hypridle")
@@ -528,12 +529,9 @@ do
 end
 
 -- Wackelfenster (SUPER+G an/aus): Fenster verformen sich beim Verschieben wie Wackelpudding und schwingen nach.
---   Eigenes Plugin ~/.config/hypr/plugins/wobbly (Quelltext main.cpp). Nach jedem Hyprland-Update neu bauen:
---   ~/.config/hypr/plugins/wobbly/build.sh – passt die .so nicht zur Version, lädt Hyprland sie nicht (Hinweis oben rechts).
---   Feinschliff: hl.config({ plugin = { wobbly = { stiffness = 180, damping = 7, strength = 1 } } })
+--   Seit Hyprland 0.57 eingebaut (decoration.wobble), vorher eigenes Plugin plugins/wobbly.
 --   Zustand in ~/.local/state/8155/wackelfenster.json (übersteht Neustarts); Quickshell zeigt beim
 --   Umschalten einen kurzen Hinweis (ModeOsd.qml).
-local WOBBLY_SO   = os.getenv("HOME") .. "/.config/hypr/plugins/wobbly/wobbly.so"
 local WOBBLY_FILE = MODE_DIR .. "/wackelfenster.json"
 
 local function read_wobbly()
@@ -553,37 +551,14 @@ local function write_wobbly(on)
     end
 end
 
-local function wobbly_loaded()
-    for _, p in ipairs(hl.get_loaded_plugins()) do
-        if p.name == "wobbly" then return true end
-    end
-    return false
-end
-
--- die Einstellung plugin:wobbly:enabled gibt es erst, wenn das Plugin geladen ist. Hyprland lädt Plugins nach dem
--- ersten Einlesen und liest die Konfiguration danach noch einmal – beim zweiten Mal greift das hier.
 local function apply_wobbly()
-    if wobbly_loaded() then
-        hl.config({ plugin = { wobbly = { enabled = golden.wobbly } } })
-    end
+    hl.config({ decoration = { wobble = { enabled = golden.wobbly } } })
 end
 
 function golden.toggle_wobbly()
-    if not wobbly_loaded() then
-        hl.notification.create({ text = "Wackelfenster: Plugin nicht geladen – ~/.config/hypr/plugins/wobbly/build.sh ausführen", timeout = 8000 })
-        return
-    end
     golden.wobbly = not golden.wobbly
     apply_wobbly()
     write_wobbly(golden.wobbly)
-end
-
-do
-    local f = io.open(WOBBLY_SO, "r")
-    if f then
-        f:close()
-        hl.plugin.load(WOBBLY_SO)
-    end
 end
 
 golden.wobbly = read_wobbly()
@@ -689,6 +664,7 @@ hl.window_rule({
     border_size = 0,
     rounding    = 0,
     no_anim     = true,
+    no_wobble   = true,
 })
 
 -- Kleine Tools schwebend und mittig
@@ -754,6 +730,7 @@ hl.window_rule({
     border_size = 0,
     rounding    = 0,
     no_anim     = true,
+    no_wobble   = true,
 })
 
 -- Fenster-Shader (Plugin HyprWindowShade, geladen im Autostart über scripts/windowshade.sh):

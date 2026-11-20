@@ -38,7 +38,7 @@ case "${1:-toggle}" in
         systemctl --user restart iphone-hid.service && le_only &&
             notify -t 20000 "iphone steuern bereit" "Maus übers Spiegelbild = iPhone bedienen (erstes Mal: unter Bluetooth „8155-Laptop-HID“ koppeln) · Super+Q beendet"
         # Exit 75 = neu laden (SIGUSR1 ans Fenster), ohne Bluetooth umzuschalten
-        while python3 -I "$dir/iphone-steuern.py" 9>&-; [[ $? == 75 ]]; do :; done
+        while python3 -E -P "$dir/iphone-steuern.py" 9>&-; [[ $? == 75 ]]; do :; done
         systemctl --user stop iphone-hid.service ;;
     *)      echo "Aufruf: $0 an|aus|toggle|status|passwort|steuern" >&2; exit 1 ;;
 esac

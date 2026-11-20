@@ -44,7 +44,8 @@ numpy fehlt im System → venv `~/.cache/grub-ghost/venv` (numpy, fonttools): `~
   `/etc/default/grub`: `GRUB_THEME=…/ghost/theme.txt`, `GRUB_GFXMODE=2880x1800,auto`, `GRUB_DISABLE_OS_PROBER=true`,
   `GRUB_TIMEOUT=-1`; grubenv: `gfxmode=2880x1800,auto`; `/etc/grub.d/10_linux` + `30_uefi-firmware` sind `chmod -x`.
 - **Plymouth:** Paket `plymouth-plugin-script`, Theme `/usr/share/plymouth/themes/ghost/`, `/etc/plymouth/plymouthd.conf`
-  = `Theme=ghost` + `DeviceScale=1`; das Theme steckt im initramfs (~64 MB) → kommt bei Kernel-Updates von selbst mit.
+  = `Theme=ghost` + `DeviceScale=1`; Kernel-Option **`plymouth.use-simpledrm=0`** nötig (seit Fedora 45/Plymouth 26: mit `rhgb quiet` und simpledrm
+  hing der Start schwarz) – steht in `/etc/default/grub`, `/etc/kernel/cmdline` (neue Kernel) und dem BLS-Eintrag; das Theme steckt im initramfs (~64 MB) → kommt bei Kernel-Updates von selbst mit.
 - **Einträge:** `FEDORA LINUX` (Untermenü mit `timeout=0` + `blscfg` → startet sofort den Standard-Kernel), `WINDOWS`
   (chainloader `bootmgfw.efi`, Id `osprober-efi-DEDC-28B7` → `grub2-reboot` geht weiter), `LOAD GAME` (feste Liste aller
   Kernel inkl. Rettungssystem, Theme `load.txt`), `OPTIONS` (UEFI, `fwsetup`), `QUIT GAME` (aus, `halt`).

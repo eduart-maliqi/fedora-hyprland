@@ -37,7 +37,7 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 | Datei | Lesen, wenn es um … geht |
 |---|---|
 | `docs/hyprland.md` | `hyprland.lua`: Aufbau, Monitore, Autostart, Maus/Touchpad, Lua-Syntax & `hyprctl`, `golden.*`-Funktionen, Fenstermodus (Super+O), Verstecken, Fenster- & Layer-Regeln, D-Bus-Umgebung |
-| `docs/plugins.md` | Wackelfenster (`wobbly`, eigenes C++), HyprWindowShade + `shaders/`, Neubauen nach Hyprland-Updates |
+| `docs/plugins.md` | Wackelfenster (eingebaut, `decoration.wobble`), HyprWindowShade + `shaders/`, Neubauen nach Hyprland-Updates |
 | `docs/quickshell.md` | QML-Grundlagen & -Fallstricke, Fenster/Ebenen/Namespaces, `Ui.qml`, Leiste, Kontrollzentrum, Aufgabenansicht/Alt+Tab, Super+I-Übersicht, IPC-Befehle |
 | `docs/musik.md` | Musik-Panel, Spotify Web API, Songtexte (`lyrics.py`: lrclib/NetEase/KI), yt-dlp |
 | `docs/wallpaper.md` | Wallpaper-Bilder, **Galerie (Super+W)**, **Farbthemen** (`thema.sh`, `themen/`), Masken, lebendiges Wallpaper (Shader) |
@@ -57,7 +57,7 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 | Externe Monitore | über ein **DisplayLink-Dock** („USB 3.0 Dual 4K Dock“, USB `17e9:6000`) → Treiber `displaylink` + Kernelmodul `evdi` (siehe `docs/system.md`). Zwei Samsung 24" 1920×1200 @60, Skalierung 1. Anordnung stellt der Benutzer selbst ein (Stand 2026-10-06 14:28: **S24C450 links**, **Laptop in der Mitte** etwas tiefer, **S24E650 rechts** – genaue Werte in `monitors.lua`). Ausgänge heissen `DVI-I-1`/`DVI-I-2` (Nummern können tauschen) → per `desc:` angesprochen. **Einstellen: App „Bildschirme“ (nwg-displays)** → schreibt `~/.config/hypr/monitors.lua` |
 | Compositor | **Hyprland 0.57.2** mit **Lua-Konfiguration** (`hyprland.lua`, *nicht* `hyprland.conf`) |
 | Shell / Oberfläche | **Quickshell 0.3.2** (Leiste, Panels, Wallpaper, Uhr, Songtexte, Fensterwechsler) |
-| Session | `hyprland.desktop` (ohne uwsm). GNOME 49 ist als zweite Session installiert – einige Werte sind „wie unter GNOME“ gewählt |
+| Session | `hyprland.desktop` (ohne uwsm; Autostart startet `hyprland-session.target` → `graphical-session.target`, sonst kein xdg-desktop-portal). GNOME 49 ist als zweite Session installiert – einige Werte sind „wie unter GNOME“ gewählt |
 | Thema | „8155“: Glas-Flächen mit Blur, Sterne als Leitmotiv. **Farbthemen je nach Wallpaper:** `golden` (Tintenblau + Amber/Gold, helle Bilder), `glut` (Schwarz + Glutrot), `kohle` (Anthrazit + Sonnengelb), `purpur` (Violett + Neonpink), `mond` (Nachtblau + Mondlicht-Blau), `silber` (Schwarz + Silberweiß) → docs/wallpaper.md |
 | Tastatur | Schweizerdeutsch (`kb_layout = "ch"`) |
 | Pakete | Hyprland-Ökosystem aus COPR `sdegler/hyprland` (auch `hyprland-devel` für Plugins), Quickshell aus COPR `errornointernet/quickshell` |
@@ -83,7 +83,6 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 │                            + daraus erzeugt hyprlock.conf, mako, rofi.rasi, kitty.conf, hypr.lua; `aktiv` = Symlink aufs aktive Thema → docs/wallpaper.md
 ├── grub-ghost/            ← Bootmenü (GRUB) + Ladebildschirm (Plymouth) im Stil von Ghost of Tsushima:
 │                            Bild-/Schrift-Generatoren, Themes, installieren.sh, rueckgaengig.sh, Test-VM → docs/grub.md
-├── plugins/wobbly/        ← eigenes Hyprland-Plugin „Wackelfenster“ (Super+G): main.cpp, build.sh, wobbly.so → docs/plugins.md
 ├── shaders/               ← Fenster-Shader (GLSL) fürs Plugin HyprWindowShade, Regeln in hyprland.lua → docs/plugins.md
 ├── scripts/
 │   ├── aufnahme.sh        ← Bildschirmaufnahme an/aus (wf-recorder + slurp), Strg+Druck → docs/system.md
@@ -208,7 +207,7 @@ wer ein Kürzel neu anlegt, ändert oder entfernt, muss es **auch dort** nachtra
 | **Super+I** | **Tastenkürzel-Übersicht** oben rechts an/aus (`KeysHelp.qml`) |
 | **Super+W** | **Wallpaper-Galerie** (Waben, zuletzt genutzt zuerst; Pfeile/Maus wählen, Enter/Klick übernehmen, **Strg+Entf löscht** (Papierkorb), Esc zu) – das **Farbthema wechselt mit**. Wabe **„seide“** = bewegtes Wallpaper (Shader), Enter → Farbe wählen |
 | **Super+Shift+W** | **lebendiges Wallpaper** an/aus (Wolken ziehen, Gras/Bäume im Wind, Wasser glitzert) |
-| **Super+G** | **Wackelfenster** an/aus (Fenster wackeln beim Verschieben wie Wackelpudding, Plugin `wobbly`) |
+| **Super+G** | **Wackelfenster** an/aus (Fenster wackeln beim Verschieben wie Wackelpudding, in Hyprland eingebaut, `decoration.wobble`) |
 | Super+M | Musik-Panel auf dem **Bildschirm unter der Maus** über die Fenster holen / zurück auf den Desktop; liegt es auf einem anderen Bildschirm oben → wechselt dorthin; liegt es dort schon frei sichtbar: ausblenden. Bind ist eine Lua-Funktion (`hl.get_monitor_at_cursor()` → `qs ipc call music toggleOn <name>`) |
 | **Super+P** / Anzeige-Taste | **Präsentation**: externe Bildschirme spiegeln ↔ erweitern (wie F7 bei Windows, `scripts/praesentation.sh`) |
 | **Super+Z** | **Ring um den Mauszeiger** an/aus (farbig, Themenfarbe, folgt der Maus, klick-durchlässig) – Zeiger beim Präsentieren sichtbar (`PointerRing.qml`) |
@@ -275,7 +274,7 @@ Medien vor/zurück/Play-Pause. Alle funktionieren auch bei gesperrtem Bildschirm
   `scripts/thema-bauen.py` (nicht von Hand ändern). → docs/wallpaper.md
 - **Neues Tastenkürzel** → auch in `KeysHelp.qml` (Eigenschaft `columns`) eintragen, die Super+I-Liste ist von Hand gepflegt.
 - **Neues Quickshell-Panel mit Glas-Look** → Namespace in die Layer-Regel `^golden-(…)$` in `hyprland.lua`, sonst kein Blur.
-- **Plugins** (wobbly, HyprWindowShade) nach **jedem Hyprland-Update neu bauen**; eine geladene `.so` nie direkt
+- **Plugin** HyprWindowShade nach **jedem Hyprland-Update neu bauen**; eine geladene `.so` nie direkt
   überschreiben (Absturz). 
 - **Shader/QML-Effekte nie mit `grabToImage` auf der echten GPU testen** (GPU-Hang am 2026-10-01 → Hyprland weg) – nur mit
   Software-Rendering. Plugins nur im verschachtelten Test-Hyprland ausprobieren. → docs/testen.md

@@ -50,6 +50,12 @@ hl.dsp.window.move({ window = "address:0x…", workspace = "special:minimized", 
   `…resize({ x = B, y = H, window = sel })` und `…move({ x = X, y = Y, window = sel })` (exakt, logische Pixel),
   `…tag({ tag = "+name"|"-name", window = sel })`; Abfrage `hl.get_windows({ tag = "name" })`.
 
+## Fallstrick: graphical-session.target (ab Fedora 45)
+`xdg-desktop-portal` hat `Requisite=graphical-session.target` – ohne aktives Target startet es nicht (Datei-Dialoge, Bildschirmfreigabe,
+Dark-Mode-Abfrage der Apps fehlen; `qs log`: „Could not activate … portal.Desktop“). Hyprland ohne uwsm startet das Target nicht selbst →
+`~/.config/systemd/user/hyprland-session.target` (`BindsTo=graphical-session.target`), gestartet in derselben Autostart-Zeile nach
+`dbus-update-activation-environment` (Reihenfolge wichtig: Portal braucht die Umgebung schon).
+
 ## Fallstrick: Umgebung für Programme, die über D-Bus/systemd starten
 Programme wie **Nautilus** (und alles, was man dort mit „Öffnen mit …“ startet) bekommen **nicht** die Umgebung von Hyprland,
 sondern die von `systemd --user`. Diese füllt die erste Autostart-Zeile per `dbus-update-activation-environment --systemd …`
@@ -66,7 +72,7 @@ Prüfen: `systemctl --user show-environment`, bzw. `/proc/$(pgrep -x nautilus)/e
 | `golden.toggle_hidden()` | Super+S: Versteckt-Ansicht zeigen, oder ausgewähltes verstecktes Fenster zurückholen |
 | `golden.focus_window(addr)` | zu Fenster wechseln (holt versteckte auf den aktuellen Workspace zurück, bringt es nach vorn) |
 | `golden.toggle_window_mode()` | Super+O: Fenstermodus geordnet ↔ frei (siehe unten) |
-| `golden.toggle_wobbly()` | Super+G: Wackelfenster an/aus (siehe `docs/plugins.md`); Plugin nicht geladen → Hinweis „build.sh ausführen“ |
+| `golden.toggle_wobbly()` | Super+G: Wackelfenster an/aus (`decoration.wobble.enabled`, siehe `docs/plugins.md`) |
 | `golden.dropdown_terminal()` | Super+Shift+Enter: kitty-Klasse `dropterm` auf dem Special-Workspace `dropterm` ein-/ausblenden (gibt es das Fenster noch nicht, startet es); beim Einblenden wird der Fokus ausdrücklich gesetzt – Hyprland tut das nicht von selbst |
 | `golden.apply_theme(name)` | Farbthema (golden, glut, kohle, purpur, mond): Fensterrand, Glühen, Hintergrund (ruft `scripts/thema.sh` auf) |
 

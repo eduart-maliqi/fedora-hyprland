@@ -3,6 +3,8 @@
 Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änderung wichtig ist (z. B. Fehlersuche).
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
+- **2026-11-20** – Nach F45-Upgrade durchgetestet: xdg-desktop-portal lief nicht (`hyprland-session.target`); Wackelfenster jetzt Hyprlands eingebautes `decoration.wobble` (Plugin `plugins/wobbly` gelöscht); HyprWindowShade auf 0.57 aktualisiert;
+  Plymouth dauerhaft mit `plymouth.use-simpledrm=0` (fc45 Standard); `iphone.sh` `python3 -E -P` statt `-I` (PySDL2 sonst unsichtbar); venvs von hypr-computer/grub-ghost + graphify neu.
 - **2026-11-20** – Upgrade auf Fedora 45 vorbereitet; PySDL2 systemweit per pip (`/usr/local/lib/python3.15`, `docs/system.md`) – Fedora 45 hat kein `python3-pysdl2` mehr, `iphone.sh` nutzt `python3 -I`. Plugins nach dem Neustart neu bauen (Hyprland 0.57.2). `nodejs-libs` vorher per `rpm -e --nodeps` entfernt (Obsoletes in F45 greift nur bis 22.22.0-4 → Dateikonflikt `libnode.so.127`).
 - **2026-11-20** – Zoom Super+Strg+1/2 wiederholt beim Gedrückthalten (`hyprland.lua`, `repeating = true`) – nicht mehr einzeln drücken müssen.
 - **2026-11-20** – Nach Upgrade auf Fedora 45: Ghost-Menü repariert (10_linux/30_uefi-firmware wieder `-x`, EFI-Stub zurück, Notfallmenü als `grub-notfall.cfg`); fc45-Kernel blieb schwarz → initramfs neu, Testeintrag ohne `rhgb quiet`, Standard vorerst fc43.

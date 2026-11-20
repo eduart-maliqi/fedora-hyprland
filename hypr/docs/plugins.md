@@ -1,56 +1,18 @@
-# Hyprland-Plugins: Wackelfenster, HyprWindowShade
+# Hyprland-Plugins: HyprWindowShade (+ eingebautes Wackelfenster)
 
 > Teil der 8155-Doku. Kern (Regeln, Tastenkürzel, Dateistruktur): `~/.config/hypr/AGENTS.md`.
 
-Beide hängen an der genauen Hyprland-Version → **nach jedem Hyprland-Update neu bauen**:
-`~/.config/hypr/plugins/wobbly/build.sh`, `scripts/windowshade.sh build`
+HyprWindowShade hängt an der genauen Hyprland-Version → **nach jedem Hyprland-Update neu bauen**: `scripts/windowshade.sh build`
+(passt der Quelltext nicht mehr zu den Headern: `scripts/windowshade.sh update`)
 (`hyprland-devel` muss dieselbe Version wie `hyprland` haben: `rpm -q hyprland hyprland-devel`).
 
-## Wackelfenster (Super+G) – eigenes Plugin `wobbly`
-Fenster verformen sich beim Verschieben wie Wackelpudding und schwingen nach (wie „wobbly windows“ von Compiz).
-Ein fertiges Plugin für Hyprland 0.56 gibt es nicht (WiggleWobble ist seit 2025 verwaist) → selbst geschrieben,
-Quelltext `~/.config/hypr/plugins/wobbly/main.cpp`.
-
-```
-~/.config/hypr/
-├── plugins/
-│   └── wobbly/            ← eigenes Hyprland-Plugin „Wackelfenster“ (Super+G), siehe „Wackelfenster“:
-│       ├── main.cpp       ← Quelltext (C++, Kommentare deutsch)
-│       ├── build.sh       ← bauen + im laufenden Hyprland neu laden (`--nur` = nur bauen); nach jedem Hyprland-Update!
-│       └── wobbly.so      ← gebautes Plugin, lädt hyprland.lua per hl.plugin.load
-```
-
-- **Funktionsweise:** Vor jedem Bild (`Event::bus()` → `render.pre`) wird geprüft, ob sich ein Fenster bewegt hat
-  (`positionAnimation()`). Über jedem Fenster liegt ein Gitter 12×12; bei einer Bewegung bleiben die Gitterpunkte zurück –
-  je weiter weg vom **Griffpunkt**, desto mehr (Griff = Maus beim Ziehen mit Super+linke Maus, sonst Fenstermitte mit halber
-  Stärke, z. B. bei Tiling-Animationen). Jeder Punkt hängt an einer gedämpften Feder (weiter außen weicher → schwingt versetzt nach).
-  Solange ein Fenster wackelt, hängt ein `Render::IWindowTransformer` in `CWindow::m_transformers`: Hyprland zeichnet das
-  Fenster dann in einen bildschirmgroßen Puffer, `transform()` zeichnet ihn als verformtes Gitter neu (eigener Shader).
-  In Ruhe wird der Transformer wieder entfernt → **im Leerlauf kein Mehraufwand**, keine Extra-Bilder.
-- **Bilder selbst antreiben:** Solange etwas wackelt, läuft ein `CEventLoopTimer` (8 ms) und beschädigt die Fensterfläche – nur so
-  kommen nach dem Ende von Hyprlands eigener Fensteranimation weiter Bilder. Schaden aus `render.pre` allein (oder `scheduleFrame`
-  dort) lieferte nur 2–4 fps → das Wackeln lief ~5 s in Zeitlupe nach. Die Physik-Zeit pro Bild ist auf 1/15 s gekappt (`MAX_DT`).
-- Wackelt **nicht**: Vollbild-Fenster, Fenster mit Regel `no_anim` (Clawd-Pet), Sprünge > 600 px pro Bild (z. B. auf
-  anderen Bildschirm geschoben), beim Größe-Ändern per Maus. Popups/Menüs bleiben gerade (Transformer gelten nur fürs Hauptfenster),
-  ebenso Screenshots/Live-Vorschauen (Aufgabenansicht), weil Hyprland die „standalone“ zeichnet.
-- **Einstellungen** (in `hyprland.lua`, gibt es erst nach dem Laden des Plugins):
-  `hl.config({ plugin = { wobbly = { enabled = true, stiffness = 180, damping = 7, strength = 1 } } })` –
-  `stiffness` höher = schneller zurück, `damping` höher = weniger Nachschwingen, `strength` 0–2 = wie stark es beim Ziehen zurückbleibt.
-  Prüfen: `hyprctl getoption plugin:wobbly:enabled`.
-- **An/aus:** `golden.toggle_wobbly()` (Super+G) setzt `plugin.wobbly.enabled` und schreibt `wackelfenster.json`;
-  beim Laden der Konfiguration wird der gespeicherte Zustand übernommen (Standard: an). `ModeOsd.qml` zeigt „wackelfenster: an/aus“.
-- **Laden:** `hl.plugin.load(…/wobbly.so)` in `hyprland.lua` (nur wenn die Datei existiert). Hyprland lädt Plugins erst
-  **nach** dem ersten Einlesen und liest die Konfiguration dann nochmal – deshalb setzt `apply_wobbly()` den Wert nur,
-  wenn `hl.get_loaded_plugins()` schon `wobbly` enthält (sonst Fehler „unbekannte Option“).
-- **Nach jedem Hyprland-Update neu bauen:** `~/.config/hypr/plugins/wobbly/build.sh` (braucht `hyprland-devel` in **derselben**
-  Version wie `hyprland`; baut in `wobbly.so.neu` und benennt dann um – eine geladene `.so` nie direkt überschreiben,
-  sonst stürzt Hyprland ab). Passt die `.so` nicht zur Version, verweigert das Plugin den Start mit Hinweis.
-- **Fallstricke beim Programmieren** (für Änderungen an `main.cpp`):
-  `CMonitor::resources()` ist ein WP auf ein **UP** → niemals `.lock()` (Assertion „tried to lock a CWeakPointer over a
-  CUniquePointer“ → Absturz), direkt `->` benutzen. `g_pHyprOpenGL` liegt im Namensraum `Render::GL`. GL-Zustand nur über
-  Hyprlands Cache ändern (`useShader`, `blend`, `scissor`), sonst stimmt der Cache nicht mehr. Dasselbe Plugin nie unter zwei
-  Pfaden gleichzeitig laden: die zweite Kopie bekommt ihre Einstellungen nicht registriert (Namenskollision) und tut nichts.
-  Erst im **verschachtelten Test-Hyprland** ausprobieren (siehe `docs/testen.md`) – ein Absturz dort trifft den Desktop nicht.
+## Wackelfenster (Super+G) – in Hyprland eingebaut
+Fenster verformen sich beim Verschieben wie Wackelpudding und schwingen nach. Seit **Hyprland 0.57** eingebaut
+(`decoration.wobble`: `enabled`, `stiffness` 200, `damping` 12, `mass` 1, `intensity` 0.2, `mesh` 12) – das eigene Plugin
+`plugins/wobbly` (bis 2026-11-20, liegt noch in der Git-Geschichte) ist gelöscht, nichts mehr neu zu bauen.
+- **An/aus:** `golden.toggle_wobbly()` (Super+G) setzt `decoration.wobble.enabled` und schreibt `~/.local/state/8155/wackelfenster.json`
+  (Standard: an); `ModeOsd.qml` zeigt „wackelfenster: an/aus“. Prüfen: `hyprctl getoption decoration.wobble.enabled`.
+- **Ausnehmen:** Fensterregel `no_wobble = true` (gesetzt bei Clawd-Pet und `iphone-steuern`). Steht nicht in den Lua-Stubs, wird aber angenommen.
 
 ## HyprWindowShade – Fenster-Shader (Hyprland-Plugin)
 

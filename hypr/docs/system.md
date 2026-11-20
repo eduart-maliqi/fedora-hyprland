@@ -192,7 +192,7 @@ Geräteinformation (PnP-ID) liefert BlueZ selbst (DeviceID in der EIR) – kein 
 `iphone-steuern.py` (Super+Alt+A): **unsichtbares** SDL-Fenster (Fensterregel `iphone-steuern`, Deckkraft 0,02 – **bei 0 bekommt es in
 Hyprland keine Maus**) liegt genau über dem
 Spiegelfenster (`uxplay`, folgt per `hyprctl` alle 0,3 s; Super+Maus aufs Steuerfenster verschiebt das Spiegelbild mit).
-PySDL2 kommt ab Fedora 45 per pip nach `/usr/local/lib/python3.X/site-packages` (Paket `python3-pysdl2` gibt es dort nicht mehr; `~/.local` geht nicht, weil `iphone.sh` mit `python3 -I` startet) → bei neuem Python-Minor neu installieren.
+PySDL2 kommt ab Fedora 45 per pip nach `/usr/local/lib/python3.X/site-packages` (Paket `python3-pysdl2` gibt es dort nicht mehr; `iphone.sh` startet mit `python3 -E -P` – **nicht `-I`**: in Fedora 45 hängt `/usr/local/…/site-packages` an der User-Site, `-I`/`-s` blendet es aus) → bei neuem Python-Minor neu installieren. Ebenso venvs neu bauen (`hypr-computer/.venv`, `~/.cache/grub-ghost/venv`); `graphify` (uv-Tool) läuft auf uv-Python 3.14, weil tree-sitter für 3.15 nicht baut.
 **Klick aufs Spiegelbild fängt die Maus ein** (SDL-Relativmodus = Wayland-Pointer-Lock, Hinweis per Benachrichtigung): der iPhone-Zeiger
 springt an die Klickstelle und folgt; Klick, Mausrad, Tastatur gehen ans iPhone. **Strg+Alt** gibt frei (auch Fokusverlust). Der
 Einfang-Klick selbst geht nicht ans iPhone. Nur Darüberfahren tut nichts (Wunsch: nicht aus Versehen rein- oder rausrutschen). Super+Q beendet.
@@ -206,7 +206,7 @@ SDL-Ereignis bremste iOS fast auf null (Zeiger kroch nur). Der Root-Helfer häng
 `kill -USR1 <fenster-pid>` lädt `iphone-steuern.py` neu (Exit 75), ohne Bluetooth umzuschalten oder nach dem Passwort zu fragen.
 **Nur eine Sitzung** (`flock` auf `$XDG_RUNTIME_DIR/iphone-steuern.lock`): zwei Steuerfenster kämpften um die Ebene (Zeiger sprang
 alle ~0,8 s in die Ecke), ein zweiter Helfer trennte das iPhone. Super+Alt+A während einer Sitzung beendet sie. Testen ohne Bluetooth:
-`IPHONE_HID_SOCK=/tmp/x.sock IPHONE_DEBUG=1 python3 -I scripts/iphone-steuern.py` und dort mitlesen (Ereignisse auf stderr).
+`IPHONE_HID_SOCK=/tmp/x.sock IPHONE_DEBUG=1 python3 -E -P scripts/iphone-steuern.py` und dort mitlesen (Ereignisse auf stderr).
 **Achtung:** `hyprctl dispatch 'hl.dsp.cursor.move(…)'` erzeugt nur Ein-/Austritt, **keine** Bewegungsereignisse – Bewegung nur mit echter Maus testbar.
 Ohne Spiegelfenster wandert das Steuerfenster auf den Special-Workspace `iphone-steuern` (sonst finge es unsichtbar Klicks ab).
 **WLAN:** Der Laptop fiel zweimal aus dem iPhone-Hotspot (Kernel: `missed beacons`) zurück ins Gast-WLAN → Spiegelung weg; am iPhone
