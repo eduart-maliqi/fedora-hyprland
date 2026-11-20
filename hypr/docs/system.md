@@ -230,7 +230,7 @@ normale WLAN, Internet bleibt an. Flatpak `org.localsend.localsend_app` (User, F
 
 - **Super+P** / Anzeige-Taste (`XF86Display`): `toggle` – externe Bildschirme zeigen das Laptop-Bild (`hl.monitor{ mirror = "eDP-1" }`, Auflösung `preferred`) ↔ erweitert. „Erweitern“ ist `hyprctl reload`, das liest `monitors.lua` neu (also die eigene Anordnung).
 - Gespiegelte Monitore fehlen in `hyprctl monitors`, stehen aber in `monitors all` mit `mirrorOf != "none"` – darauf prüft das Skript.
-- **Super+Strg+1 / Super+Strg+2**: `zoom in|out` ändert `cursor:zoom_factor` um 0,5 (1×–8×), gezoomt wird der Bildschirm unter der Maus. Mit Super, damit Strg+1/2 in Apps (Browser-Tabs) frei bleibt. Ein `hyprctl reload` setzt den Zoom zurück; `zoom reset` ebenso.
+- **Super+Strg+1 / Super+Strg+2**: `zoom in|out` ändert `cursor:zoom_factor` um 0,5 (1×–8×); gedrückt halten wiederholt nach kurzer Pause (`repeating = true`, Tasten-Wiederholrate), gezoomt wird der Bildschirm unter der Maus. Mit Super, damit Strg+1/2 in Apps (Browser-Tabs) frei bleibt. Ein `hyprctl reload` setzt den Zoom zurück; `zoom reset` ebenso.
 
 ## Schnappschüsse (Snapper) & Update-Meldung
 
