@@ -3,6 +3,7 @@
 Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änderung wichtig ist (z. B. Fehlersuche).
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
+- **2026-11-24** – `render.cm_auto_hdr = 0` (`hyprland.lua`): Super+F/Super+H bei Brave/VS Code machte das Panel 1–2 s schwarz (Auto-HDR-Umschaltung).
 - **2026-11-20** – Brave-Sync kaputt: F45 ersetzt gnome-keyring durch oo7-daemon (war aus). Aktiviert + Entsperren über hyprlock-PAM
   (`/usr/local/libexec/oo7-hyprlock-unlock`, `docs/system.md`), weil Autoanmeldung und kein Prompter.
 - **2026-11-20** – Nach F45-Upgrade durchgetestet: xdg-desktop-portal lief nicht (`hyprland-session.target`); Wackelfenster jetzt Hyprlands eingebautes `decoration.wobble` (Plugin `plugins/wobbly` gelöscht); HyprWindowShade auf 0.57 aktualisiert;

@@ -56,6 +56,10 @@ Dark-Mode-Abfrage der Apps fehlen; `qs log`: „Could not activate … portal.De
 `~/.config/systemd/user/hyprland-session.target` (`BindsTo=graphical-session.target`), gestartet in derselben Autostart-Zeile nach
 `dbus-update-activation-environment` (Reihenfolge wichtig: Portal braucht die Umgebung schon).
 
+## Fallstrick: Schwarzes Bild bei Super+F / Super+H (ab Fedora 45)
+`render.cm_auto_hdr = 0` (MISC-Block). Mit dem Standard `1` schaltet Hyprland das HDR-fähige `eDP-1` auf HDR, sobald eine
+Chromium-App (Brave, VS Code) im Vollbild oder wieder eingeblendet ist → Panel 1–2 s schwarz (gemessen: ~1,1 s kein Frame).
+
 ## Fallstrick: Umgebung für Programme, die über D-Bus/systemd starten
 Programme wie **Nautilus** (und alles, was man dort mit „Öffnen mit …“ startet) bekommen **nicht** die Umgebung von Hyprland,
 sondern die von `systemd --user`. Diese füllt die erste Autostart-Zeile per `dbus-update-activation-environment --systemd …`

@@ -192,6 +192,8 @@ hl.config({
         focus_on_activate       = true,
         enable_swallow          = false,   -- sonst verschluckt jedes von Claude Code gestartete Fenster (Playwright, xdg-open …) sein Terminal
     },
+    -- sonst schaltet das Laptop-Panel bei Vollbild/Einblenden von Chromium-Apps (Brave, VS Code) auf HDR um → ~1–2 s schwarz
+    render = { cm_auto_hdr = 0 },
     cursor = {
         sync_gsettings_theme = true,
         inactive_timeout     = 6,
