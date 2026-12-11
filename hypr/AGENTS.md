@@ -3,7 +3,7 @@
 Kern-Doku des Desktop-Setups (Hyprland + Quickshell + Hilfsprogramme). Diese Datei wird **immer** geladen und enthält
 nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/` und wird **nur bei Bedarf** gelesen.
 
-**Stand:** 2026-11-24
+**Stand:** 2026-12-11
 
 ---
 
@@ -87,6 +87,7 @@ nur, was man bei jeder Arbeit am Desktop braucht. Alles Weitere steht in `docs/`
 ├── scripts/
 │   ├── aufnahme.sh        ← Bildschirmaufnahme an/aus (wf-recorder + slurp), Strg+Druck → docs/system.md
 │   ├── bt-pair.sh         ← Bluetooth-Gerät koppeln + vertrauen + verbinden (Arg: MAC)
+│   ├── kopfhoerer.sh      ← gekoppelte Kopfhörer verbinden (Super+Shift+W)
 │   ├── clipboard.sh       ← Zwischenablage-Verlauf (cliphist + rofi)
 │   ├── diktat.py          ← Diktieren per Super+T (pw-record → Whisper → wtype), `--test` → docs/system.md
 │   ├── explorer-modus.py  ← Nautilus: Lesezeichen Windows/Linux je nach aktivem Tab (Dienst; `status`, `linux`, `windows`)
@@ -206,7 +207,7 @@ wer ein Kürzel neu anlegt, ändert oder entfernt, muss es **auch dort** nachtra
 | Super+N | alle Benachrichtigungen schließen |
 | **Super+I** | **Tastenkürzel-Übersicht** oben rechts an/aus (`KeysHelp.qml`) |
 | **Super+W** | **Wallpaper-Galerie** (Waben, zuletzt genutzt zuerst; Pfeile/Maus wählen, Enter/Klick übernehmen, **Strg+Entf löscht** (Papierkorb), Esc zu) – das **Farbthema wechselt mit**. Wabe **„seide“** = bewegtes Wallpaper (Shader), Enter → Farbe wählen |
-| **Super+Shift+W** | **lebendiges Wallpaper** an/aus (Wolken ziehen, Gras/Bäume im Wind, Wasser glitzert) |
+| **Super+Shift+W** | **Kopfhörer verbinden**: gekoppelte Kopfhörer (Bluetooth) verbinden (`scripts/kopfhoerer.sh`) |
 | **Super+G** | **Wackelfenster** an/aus (Fenster wackeln beim Verschieben wie Wackelpudding, in Hyprland eingebaut, `decoration.wobble`) |
 | Super+M | Musik-Panel auf dem **Bildschirm unter der Maus** über die Fenster holen / zurück auf den Desktop; liegt es auf einem anderen Bildschirm oben → wechselt dorthin; liegt es dort schon frei sichtbar: ausblenden. Bind ist eine Lua-Funktion (`hl.get_monitor_at_cursor()` → `qs ipc call music toggleOn <name>`) |
 | **Super+P** / Anzeige-Taste | **Präsentation**: externe Bildschirme spiegeln ↔ erweitern (wie F7 bei Windows, `scripts/praesentation.sh`) |

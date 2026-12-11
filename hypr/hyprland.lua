@@ -277,7 +277,7 @@ hl.bind(mod .. " + Z",            hl.dsp.exec_cmd(scripts .. "/praesentation.sh 
 
 -- 8155 Shell (Quickshell IPC)
 hl.bind(mod .. " + W",           hl.dsp.global("quickshell:galleryToggle"))   -- Wallpaper-Galerie (WallpaperGallery.qml)
-hl.bind(mod .. " + SHIFT + W",   hl.dsp.exec_cmd("qs ipc call wallpaper animate"))   -- lebendiges Wallpaper an/aus
+hl.bind(mod .. " + SHIFT + W",   hl.dsp.exec_cmd("~/.config/hypr/scripts/kopfhoerer.sh"))   -- gekoppelte Kopfhörer verbinden
 -- Super+M: Musik-Panel auf dem Bildschirm unter der Maus (nicht dem mit dem Tastatur-Fokus)
 hl.bind(mod .. " + M", function()
     local m = hl.get_monitor_at_cursor() or hl.get_active_monitor()

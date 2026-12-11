@@ -3,6 +3,9 @@
 Wird **nicht** automatisch geladen – nur lesen, wenn die Geschichte einer Änderung wichtig ist (z. B. Fehlersuche).
 Neueste Einträge oben. Format: `JJJJ-MM-TT – was (Dateien) – warum`, **höchstens 3 Zeilen** (keine Testprotokolle, keine Zitate). Einträge bis 2026-10-08 sind noch ausführlicher.
 
+- **2026-12-11** – Super+Shift+W verbindet jetzt gekoppelte Kopfhörer (`scripts/kopfhoerer.sh`) statt lebendiges Wallpaper (nur noch per `qs ipc call wallpaper animate`) – Wunsch Benutzer.
+- **2026-12-02** – Backup lief seit 26.11. nicht (Drive 15 GB voll); Studentenangebot 400 GB, Repo repariert (`repair index`/`repair snapshots`, `docs/system.md`).
+- **2026-12-02** – Snapchat-Export aus altem Backup-Stand entfernt + Backup-Pakete im Drive-Papierkorb endgültig gelöscht (`docs/system.md`) – Wunsch: Snap nicht auf Drive.
 - **2026-11-24** – `render.cm_auto_hdr = 0` (`hyprland.lua`): Super+F/Super+H bei Brave/VS Code machte das Panel 1–2 s schwarz (Auto-HDR-Umschaltung).
 - **2026-11-20** – Brave-Sync kaputt: F45 ersetzt gnome-keyring durch oo7-daemon (war aus). Aktiviert + Entsperren über hyprlock-PAM
   (`/usr/local/libexec/oo7-hyprlock-unlock`, `docs/system.md`), weil Autoanmeldung und kein Prompter.

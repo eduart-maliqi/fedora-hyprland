@@ -59,7 +59,7 @@ nächsten Bildwechsel erkannt.
     ├── silber-goku.jpg    ← Goku mit weisser Aura, fast schwarz (5120×2880) – Thema „silber“
     │                        (diese 7 vom Benutzer aus ~/downloads/wallpaper, 2026-10-09)
     ├── kohle-feuerwache.jpg ← Firewatch-Stil: Wanderer auf Fels, gelbe Sonne, Anthrazit (wallhaven mdjrqy, 5120×2880) – Thema „kohle“
-    │                        Die neuen Bilder haben noch keine Maske (bleiben auch mit Super+Shift+W still).
+    │                        Die neuen Bilder haben noch keine Maske (bleiben auch mit `qs ipc call wallpaper animate` still).
     │                        **Der Anfang des Dateinamens bis zum ersten „-“ ist das Farbthema** (siehe „Farbthemen“).
     │                        Neue Bilder: auf 2880×1800 zuschneiden (16:10, wie der Bildschirm), z. B.
     │                        `magick in.jpg -resize 2880x1800^ -gravity center -extent 2880x1800 -strip -quality 92 golden-<name>.jpg`
@@ -115,7 +115,7 @@ Gleicher Shader wie der Hintergrund des Songtext-Bildschirms (`quickshell/shader
 - `Wallpaper.qml`: Ebene `seide` über den Bildern, blendet 1,1 s ein/aus; Farben = `Theme.accentDeep/accent/accentSoft` (das Thema
   wechselt per Dateiname mit: `seide/glut.jpg` → glut). In ½ Größe gerechnet; Uhr = `root.time` (30 Bilder/s, Runde 50 s, 2000 s
   ist ein Vielfaches → nahtlos) – absichtlich nicht pro Bildschirmbild, weil die DisplayLink-Monitore jedes neue Bild über USB schicken.
-  Bewegt sich **immer** (unabhängig von Super+Shift+W), pausiert nur unter Vollbild-Fenstern. Kostet dauernd etwas Grafik/Akku.
+  Bewegt sich **immer** (unabhängig vom lebendigen Wallpaper), pausiert nur unter Vollbild-Fenstern. Kostet dauernd etwas Grafik/Akku.
 - **Standbilder neu rechnen** (nach Änderung an `seide.frag` oder an Themenfarben; Farben kommen aus `farben.json`, Argumente = nur diese Themen):
   `python3 -m venv /tmp/v && /tmp/v/bin/pip install numpy pillow && /tmp/v/bin/python ~/.config/hypr/scripts/seide-standbild.py [name …]` (~20 s).
 - `wallpaper.sh`: Thema = Dateiname bis zum ersten „-“ **und** ohne Endung (`glut.jpg` → glut).
@@ -166,7 +166,7 @@ Werte der eingebauten Themen zur Übersicht (Stand 2026-10-21 – massgeblich is
 **Neues Bild in einem vorhandenen Thema:** einfach `glut-<name>.jpg` bzw. `mond-<name>.jpg` nennen.
 
 ## Lebendiges Wallpaper (`Wallpaper.qml` + `WallpaperScene.qml` + `shaders/wallpaper.frag`)
-Ein GPU-Shader bewegt Teile des Standbilds – kein Video. **Super+Shift+W** schaltet an/aus (Hinweis über `ModeOsd`),
+Ein GPU-Shader bewegt Teile des Standbilds – kein Video. `qs ipc call wallpaper animate` schaltet an/aus (kein Tastenkürzel mehr) (Hinweis über `ModeOsd`),
 Stärke blendet 1,5 s weich über; aus = normales `Image`, der Shader läuft dann gar nicht.
 - **Maske pro Bild** `wallpapers/masken/<name>.png` (gleiche Größe wie das Bild, RGB, kein Alpha):
   **R = Himmel** (Wolken ziehen mit dem Wind + quellen leicht; direkt an Bergkanten bleibt der Himmel stehen,

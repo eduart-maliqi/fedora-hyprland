@@ -86,7 +86,7 @@ PanelWindow {
             ] },
             { title: "desktop", keys: [
                 ["super + w",              "wallpaper-galerie"],
-                ["super + shift + w",      "lebendiges wallpaper"],
+                ["super + shift + w",      "kopfhörer verbinden"],
                 ["super + g",              "wackelfenster an/aus"],
                 ["super + m",              "musik-panel"],
                 ["super + shift + m",      "songtext-bildschirm"],
@@ -163,7 +163,7 @@ PanelWindow {
         }
     }
 
-    // eine Zeile: [super] [shift] [w]   lebendiges wallpaper
+    // eine Zeile: [super] [shift] [w]   kopfhörer verbinden
     component Entry: Item {
         id: entry
         property string combo: ""
